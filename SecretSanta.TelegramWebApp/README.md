@@ -1,9 +1,8 @@
 # Secret Santa Telegram Mini App
 
 The Mini App frontend is built with plain HTML, CSS, and JavaScript. It has no
-build step or package dependencies. It lists rooms and shows room information
-and participants from the ASP.NET Core API; room creation and other actions
-are not implemented yet.
+build step or package dependencies. It lists rooms, shows room information and
+participants, and lets each participant manage their own wishes.
 
 ## Frontend files
 
@@ -47,11 +46,16 @@ The page loads Telegram's official `telegram-web-app.js` SDK and uses it for
 rooms endpoint. It does not display unverified user identity. The rooms
 endpoints accept Telegram `initData` in the `X-Telegram-Init-Data` header and
 validate it on the server before returning the current user's rooms or room
-details. Room details are available only to participants and include their
-in-room names without Telegram user identifiers or private wish/target data.
+details. Room details are available only to participants and include the
+current participant's profile and wishes, without Telegram user identifiers or
+other participants' private wish/target data. Wishes can contain text and an
+image. Uploaded images are sent to the user's Telegram chat so the Bot API can
+return a Telegram `file_id`; only that ID is stored with the wish. The API
+retrieves the image from Telegram when displaying the wish.
 The local API
 defaults to the same LiteDB file as the bot; set `LiteDb__DatabasePath` to
-override it.
+override it. Development sample rooms are read-only previews; wish changes
+require an authenticated Telegram session.
 
 Mini App text is stored in `SecretSanta.Localization/Resources/WebAppContent.resx`
 and loaded from `/api/localization`. Ukrainian is the current supported and

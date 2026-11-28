@@ -49,10 +49,28 @@ public sealed class WebAppLocalizer(
                 ["backToRooms"] = localizer["webapp_back_to_rooms"].Value,
                 ["roomDetailsEyebrow"] = localizer["webapp_room_details_eyebrow"].Value,
                 ["participantsTitle"] = localizer["webapp_participants_title"].Value,
+                ["myProfileTitle"] = localizer["webapp_my_profile_title"].Value,
+                ["you"] = localizer["webapp_you"].Value,
+                ["usernameLabel"] = localizer["webapp_username_label"].Value,
+                ["myWishesTitle"] = localizer["webapp_my_wishes_title"].Value,
+                ["wishesEmpty"] = localizer["webapp_wishes_empty"].Value,
+                ["wishesReadOnly"] = localizer["webapp_wishes_read_only"].Value,
+                ["wishTextLabel"] = localizer["webapp_wish_text_label"].Value,
+                ["wishTextPlaceholder"] = localizer["webapp_wish_text_placeholder"].Value,
+                ["wishImageLabel"] = localizer["webapp_wish_image_label"].Value,
+                ["addWishButton"] = localizer["webapp_add_wish_button"].Value,
+                ["removeWishButton"] = localizer["webapp_remove_wish_button"].Value,
+                ["wishImageAlt"] = localizer["webapp_wish_image_alt"].Value,
                 ["statusLoadingRoom"] = localizer["webapp_status_loading_room"].Value,
                 ["statusRoomReady"] = localizer["webapp_status_room_ready"].Value,
                 ["statusRoomNotFound"] = localizer["webapp_status_room_not_found"].Value,
-                ["statusRoomError"] = localizer["webapp_status_room_error"].Value
+                ["statusRoomError"] = localizer["webapp_status_room_error"].Value,
+                ["statusWishAdded"] = localizer["webapp_status_wish_added"].Value,
+                ["statusWishImageAdded"] = localizer["webapp_status_wish_image_added"].Value,
+                ["statusWishRemoved"] = localizer["webapp_status_wish_removed"].Value,
+                ["statusSavingWish"] = localizer["webapp_status_saving_wish"].Value,
+                ["statusWishError"] = localizer["webapp_status_wish_error"].Value,
+                ["statusWishImageError"] = localizer["webapp_status_wish_image_error"].Value
             };
         }
     }

@@ -6,8 +6,20 @@ public sealed record RoomDetails(
     string Description,
     bool IsAdmin,
     bool DrawStarted,
-    IReadOnlyList<RoomParticipant> Participants);
+    IReadOnlyList<RoomParticipant> Participants,
+    RoomProfile Me,
+    bool CanManageWishes);
 
 public sealed record RoomParticipant(
     string Name,
-    bool IsAdmin);
+    bool IsAdmin,
+    bool IsMe = false);
+
+public sealed record RoomProfile(
+    string Name,
+    string? Username,
+    IReadOnlyList<RoomWish> Wishes);
+
+public sealed record RoomWish(
+    string? Message,
+    int ImageCount);

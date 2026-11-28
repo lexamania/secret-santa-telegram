@@ -49,6 +49,13 @@ public static class ApiTestData
             room.Description,
             room.IsAdmin,
             room.DrawStarted,
-            participants);
+            participants
+                .Select((participant, index) => participant with { IsMe = index == 0 })
+                .ToList(),
+            new RoomProfile(
+                "Participant 1",
+                "sample_user",
+                [new RoomWish("A cozy holiday sweater", 0)]),
+            false);
     }
 }

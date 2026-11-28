@@ -108,6 +108,42 @@
   <data name="webapp_participants_title" xml:space="preserve">
     <value>Учасники</value>
   </data>
+  <data name="webapp_my_profile_title" xml:space="preserve">
+    <value>Моя інформація</value>
+  </data>
+  <data name="webapp_you" xml:space="preserve">
+    <value>Ви</value>
+  </data>
+  <data name="webapp_username_label" xml:space="preserve">
+    <value>Telegram</value>
+  </data>
+  <data name="webapp_my_wishes_title" xml:space="preserve">
+    <value>Мої побажання</value>
+  </data>
+  <data name="webapp_wishes_empty" xml:space="preserve">
+    <value>Побажань поки немає. Додайте текст або зображення, щоб допомогти Санті з подарунком.</value>
+  </data>
+  <data name="webapp_wishes_read_only" xml:space="preserve">
+    <value>Демо-кімната доступна лише для перегляду. Відкрийте кімнату в Telegram, щоб змінити побажання.</value>
+  </data>
+  <data name="webapp_wish_text_label" xml:space="preserve">
+    <value>Що ви хотіли б отримати?</value>
+  </data>
+  <data name="webapp_wish_text_placeholder" xml:space="preserve">
+    <value>Напишіть побажання (необов’язково, якщо додаєте зображення)</value>
+  </data>
+  <data name="webapp_wish_image_label" xml:space="preserve">
+    <value>Зображення (до 10 МБ кожне, 20 МБ загалом)</value>
+  </data>
+  <data name="webapp_add_wish_button" xml:space="preserve">
+    <value>Додати побажання</value>
+  </data>
+  <data name="webapp_remove_wish_button" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="webapp_wish_image_alt" xml:space="preserve">
+    <value>Зображення побажання</value>
+  </data>
   <data name="webapp_status_loading_room" xml:space="preserve">
     <value>Завантажуємо інформацію про кімнату…</value>
   </data>
@@ -119,5 +155,23 @@
   </data>
   <data name="webapp_status_room_error" xml:space="preserve">
     <value>Не вдалося завантажити інформацію про кімнату. Спробуйте пізніше.</value>
+  </data>
+  <data name="webapp_status_wish_added" xml:space="preserve">
+    <value>Побажання додано.</value>
+  </data>
+  <data name="webapp_status_wish_image_added" xml:space="preserve">
+    <value>Побажання додано. Зображення також надіслано вам у Telegram.</value>
+  </data>
+  <data name="webapp_status_wish_removed" xml:space="preserve">
+    <value>Побажання видалено.</value>
+  </data>
+  <data name="webapp_status_saving_wish" xml:space="preserve">
+    <value>Зберігаємо побажання…</value>
+  </data>
+  <data name="webapp_status_wish_error" xml:space="preserve">
+    <value>Не вдалося оновити побажання. Перевірте дані та спробуйте ще раз.</value>
+  </data>
+  <data name="webapp_status_wish_image_error" xml:space="preserve">
+    <value>Побажання завантажено, але одне із зображень не вдалося показати.</value>
   </data>
 </root>

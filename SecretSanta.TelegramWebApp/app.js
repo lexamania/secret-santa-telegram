@@ -1,4 +1,10 @@
-import { getLocalization, getRoom, getRooms } from "./api.js";
+import {
+  addWish,
+  getLocalization,
+  getRoom,
+  getRooms,
+  removeWish,
+} from "./api.js";
 import { initializeTelegram } from "./telegram.js";
 import { renderRooms } from "./rooms.js";
 import { renderRoomDetails, showRoomDetailsView } from "./room-details.js";
@@ -14,10 +20,23 @@ function applyLocalization(localization) {
   for (const element of document.querySelectorAll("[data-i18n]")) {
     element.textContent = localization[element.dataset.i18n];
   }
+  for (const element of document.querySelectorAll("[data-i18n-placeholder]")) {
+    element.placeholder = localization[element.dataset.i18nPlaceholder];
+  }
 }
 
 function setStatus(message) {
   statusMessage.textContent = message;
+}
+
+function statusForWishError(error, localization) {
+  if (error.status === 401) {
+    return localization.statusInvalidTelegram;
+  }
+  if (error instanceof TypeError) {
+    return localization.statusConnectionError;
+  }
+  return localization.statusWishError;
 }
 
 async function startApp() {
@@ -36,13 +55,21 @@ async function startApp() {
 
   const roomId = new URLSearchParams(location.search).get("room");
   if (roomId) {
+    let wishMutationInProgress = false;
     showRoomDetailsView();
     setStatus(localization.statusLoadingRoom);
 
     try {
       const room = await getRoom(roomId, telegram?.initData);
-      renderRoomDetails(room, localization);
-      setStatus(localization.statusRoomReady);
+      const imageLoadFailed = await renderRoomDetails(
+        room,
+        localization,
+        roomId,
+        telegram?.initData,
+      );
+      setStatus(imageLoadFailed
+        ? localization.statusWishImageError
+        : localization.statusRoomReady);
     } catch (error) {
       if (error.status === 401) {
         setStatus(telegram?.initData
@@ -58,6 +85,79 @@ async function startApp() {
         setStatus(localization.statusRoomError);
       }
     }
+
+    document.querySelector("#wish-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (wishMutationInProgress) {
+        return;
+      }
+
+      const form = event.currentTarget;
+      const submitButton = form.querySelector('button[type="submit"]');
+      const message = form.elements.message.value.trim();
+      const images = Array.from(form.elements.image.files);
+
+      if (!message && images.length === 0) {
+        setStatus(localization.statusWishError);
+        return;
+      }
+
+      wishMutationInProgress = true;
+      submitButton.disabled = true;
+      setStatus(localization.statusSavingWish);
+      try {
+        await addWish(roomId, telegram?.initData, message, images);
+        form.reset();
+        const updatedRoom = await getRoom(roomId, telegram?.initData);
+        const imageLoadFailed = await renderRoomDetails(
+          updatedRoom,
+          localization,
+          roomId,
+          telegram?.initData,
+        );
+        const addedStatus = images.length > 0
+          ? localization.statusWishImageAdded
+          : localization.statusWishAdded;
+        setStatus(imageLoadFailed ? localization.statusWishImageError : addedStatus);
+      } catch (error) {
+        setStatus(statusForWishError(error, localization));
+      } finally {
+        submitButton.disabled = false;
+        wishMutationInProgress = false;
+      }
+    });
+
+    document.querySelector("#wishes-list").addEventListener("click", async event => {
+      const removeButton = event.target.closest("[data-wish-index]");
+      if (!removeButton || wishMutationInProgress) {
+        return;
+      }
+
+      wishMutationInProgress = true;
+      removeButton.disabled = true;
+      try {
+        await removeWish(
+          roomId,
+          telegram?.initData,
+          Number(removeButton.dataset.wishIndex),
+        );
+        const updatedRoom = await getRoom(roomId, telegram?.initData);
+        const imageLoadFailed = await renderRoomDetails(
+          updatedRoom,
+          localization,
+          roomId,
+          telegram?.initData,
+        );
+        setStatus(imageLoadFailed
+          ? localization.statusWishImageError
+          : localization.statusWishRemoved);
+      } catch (error) {
+        setStatus(statusForWishError(error, localization));
+        removeButton.disabled = false;
+      } finally {
+        wishMutationInProgress = false;
+      }
+    });
     return;
   }
 

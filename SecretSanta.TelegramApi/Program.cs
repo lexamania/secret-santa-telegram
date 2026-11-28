@@ -8,6 +8,7 @@ using SecretSanta.Shared.Storage;
 using SecretSanta.TelegramApi.Endpoints;
 using SecretSanta.TelegramApi.Extensions;
 using SecretSanta.TelegramApi.Middleware;
+using Telegram.Bot;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +22,12 @@ builder.Services
     .Bind(builder.Configuration.GetSection(TelegramBotOptions.SectionName))
     .Validate(TelegramBotOptions.Validation, TelegramBotOptions.ValidationError)
     .ValidateOnStart();
+
+builder.Services.AddSingleton<ITelegramBotClient>(provider =>
+{
+    var options = provider.GetRequiredService<IOptions<TelegramBotOptions>>();
+    return new TelegramBotClient(options.Value.Token);
+});
 
 builder.Services
     .AddOptions<LiteDbOptions>()
