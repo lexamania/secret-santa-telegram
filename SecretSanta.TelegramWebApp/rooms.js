@@ -16,8 +16,9 @@ export function renderRooms(rooms, localization) {
   }
 
   for (const room of rooms) {
-    const card = document.createElement("article");
+    const card = document.createElement("a");
     card.className = "room-card";
+    card.href = `?room=${encodeURIComponent(room.id)}`;
 
     const header = document.createElement("div");
     header.className = "room-card-header";

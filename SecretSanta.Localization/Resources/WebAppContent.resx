@@ -99,4 +99,25 @@
   <data name="webapp_draw_complete" xml:space="preserve">
     <value>Розподіл завершено</value>
   </data>
+  <data name="webapp_back_to_rooms" xml:space="preserve">
+    <value>← До кімнат</value>
+  </data>
+  <data name="webapp_room_details_eyebrow" xml:space="preserve">
+    <value>Ваше святкування</value>
+  </data>
+  <data name="webapp_participants_title" xml:space="preserve">
+    <value>Учасники</value>
+  </data>
+  <data name="webapp_status_loading_room" xml:space="preserve">
+    <value>Завантажуємо інформацію про кімнату…</value>
+  </data>
+  <data name="webapp_status_room_ready" xml:space="preserve">
+    <value>Інформацію про кімнату завантажено.</value>
+  </data>
+  <data name="webapp_status_room_not_found" xml:space="preserve">
+    <value>Кімнату не знайдено або у вас немає до неї доступу.</value>
+  </data>
+  <data name="webapp_status_room_error" xml:space="preserve">
+    <value>Не вдалося завантажити інформацію про кімнату. Спробуйте пізніше.</value>
+  </data>
 </root>

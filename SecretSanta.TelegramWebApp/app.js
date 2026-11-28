@@ -1,6 +1,7 @@
-import { getLocalization, getRooms } from "./api.js";
+import { getLocalization, getRoom, getRooms } from "./api.js";
 import { initializeTelegram } from "./telegram.js";
 import { renderRooms } from "./rooms.js";
+import { renderRoomDetails, showRoomDetailsView } from "./room-details.js";
 
 const statusMessage = document.querySelector("#app-status");
 
@@ -30,6 +31,33 @@ async function startApp() {
     setStatus(localization.statusInitializing);
   } catch {
     setStatus("Не вдалося завантажити переклади. Перевірте підключення та спробуйте ще раз.");
+    return;
+  }
+
+  const roomId = new URLSearchParams(location.search).get("room");
+  if (roomId) {
+    showRoomDetailsView();
+    setStatus(localization.statusLoadingRoom);
+
+    try {
+      const room = await getRoom(roomId, telegram?.initData);
+      renderRoomDetails(room, localization);
+      setStatus(localization.statusRoomReady);
+    } catch (error) {
+      if (error.status === 401) {
+        setStatus(telegram?.initData
+          ? localization.statusInvalidTelegram
+          : localization.statusOpenInTelegram);
+      } else if (error.status === 404) {
+        setStatus(localization.statusRoomNotFound);
+      } else if (error.status === 503) {
+        setStatus(localization.statusServerNotConfigured);
+      } else if (error instanceof TypeError) {
+        setStatus(localization.statusConnectionError);
+      } else {
+        setStatus(localization.statusRoomError);
+      }
+    }
     return;
   }
 

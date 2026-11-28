@@ -15,6 +15,7 @@ public static class MiniAppApi
             app.MapGet("/api/health", HealthCheck);
             app.MapGet("/api/localization", GetLocalization);
             app.MapGet("/api/rooms", GetRooms);
+            app.MapGet("/api/rooms/{roomId:guid}", GetRoom);
         }
 
         public void UseTestEndpoints()
@@ -22,6 +23,10 @@ public static class MiniAppApi
             app.MapGet("/api/health", HealthCheck);
             app.MapGet("/api/localization", GetLocalization);
             app.MapGet("/api/rooms", () => Results.Ok(ApiTestData.GetRooms()));
+            app.MapGet("/api/rooms/{roomId:guid}", (Guid roomId) =>
+                ApiTestData.GetRoom(roomId) is { } room
+                    ? Results.Ok(room)
+                    : Results.NotFound(new { error = "Room not found." }));
         }
     }
 
@@ -36,15 +41,36 @@ public static class MiniAppApi
         RoomsService roomsService,
         CancellationToken cancellationToken)
     {
-        var result = await roomsService.GetRoomsAsync(context.GetTelegramInitData(), cancellationToken);
+        var result = await roomsService.GetRoomsAsync(
+            context.GetTelegramInitData().User.Id,
+            cancellationToken);
 
+        return ToHttpResult(result);
+    }
+
+    private static async Task<IResult> GetRoom(
+        Guid roomId,
+        HttpContext context,
+        RoomsService roomsService,
+        CancellationToken cancellationToken)
+    {
+        var result = await roomsService.GetRoomAsync(
+            roomId,
+            context.GetTelegramInitData().User.Id,
+            cancellationToken);
+
+        return ToHttpResult(result);
+    }
+
+    private static IResult ToHttpResult<T>(ServiceResult<T> result)
+    {
         return result.Status switch
         {
             ServiceResultStatus.Success => Results.Ok(result.Value),
             ServiceResultStatus.NotFound => Results.NotFound(new { error = result.Error }),
             ServiceResultStatus.Conflict => Results.Conflict(new { error = result.Error }),
             ServiceResultStatus.Invalid => Results.BadRequest(new { error = result.Error }),
-            _ => throw new InvalidOperationException($"Unexpected rooms result status: {result.Status}.")
+            _ => throw new InvalidOperationException($"Unexpected service result status: {result.Status}.")
         };
     }
 

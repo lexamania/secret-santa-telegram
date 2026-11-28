@@ -1,8 +1,9 @@
 # Secret Santa Telegram Mini App
 
 The Mini App frontend is built with plain HTML, CSS, and JavaScript. It has no
-build step or package dependencies. The page currently lists rooms from the
-ASP.NET Core API; room creation and other actions are not implemented yet.
+build step or package dependencies. It lists rooms and shows room information
+and participants from the ASP.NET Core API; room creation and other actions
+are not implemented yet.
 
 ## Frontend files
 
@@ -10,7 +11,8 @@ ASP.NET Core API; room creation and other actions are not implemented yet.
 - `telegram.js` initializes the Telegram Mini App SDK and applies Telegram
   theme colors.
 - `api.js` contains shared API request helpers and error handling.
-- `rooms.js` renders the room list.
+- `rooms.js` renders the room list and links each room to its details page.
+- `room-details.js` renders room information and its participants.
 
 Add feature-specific modules (for example `wishes.js`) when those screens and
 API operations are implemented.
@@ -42,9 +44,12 @@ Telegram.
 
 The page loads Telegram's official `telegram-web-app.js` SDK and uses it for
 `ready()`, `expand()`, theme colors, and the signed `initData` needed by the
-rooms endpoint. It does not display unverified user identity. The rooms endpoint
-accepts Telegram `initData` in the `X-Telegram-Init-Data` header and validates
-it on the server before returning the current user's rooms. The local API
+rooms endpoint. It does not display unverified user identity. The rooms
+endpoints accept Telegram `initData` in the `X-Telegram-Init-Data` header and
+validate it on the server before returning the current user's rooms or room
+details. Room details are available only to participants and include their
+in-room names without Telegram user identifiers or private wish/target data.
+The local API
 defaults to the same LiteDB file as the bot; set `LiteDb__DatabasePath` to
 override it.
 

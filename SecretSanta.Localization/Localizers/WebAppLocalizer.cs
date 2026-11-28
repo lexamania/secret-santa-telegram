@@ -45,7 +45,14 @@ public sealed class WebAppLocalizer(
                 ["participantsCountFew"] = localizer["webapp_participants_count_few"].Value,
                 ["participantsCountMany"] = localizer["webapp_participants_count_many"].Value,
                 ["admin"] = localizer["webapp_admin"].Value,
-                ["drawComplete"] = localizer["webapp_draw_complete"].Value
+                ["drawComplete"] = localizer["webapp_draw_complete"].Value,
+                ["backToRooms"] = localizer["webapp_back_to_rooms"].Value,
+                ["roomDetailsEyebrow"] = localizer["webapp_room_details_eyebrow"].Value,
+                ["participantsTitle"] = localizer["webapp_participants_title"].Value,
+                ["statusLoadingRoom"] = localizer["webapp_status_loading_room"].Value,
+                ["statusRoomReady"] = localizer["webapp_status_room_ready"].Value,
+                ["statusRoomNotFound"] = localizer["webapp_status_room_not_found"].Value,
+                ["statusRoomError"] = localizer["webapp_status_room_error"].Value
             };
         }
     }

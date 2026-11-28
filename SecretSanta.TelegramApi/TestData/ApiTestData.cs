@@ -30,4 +30,25 @@ public static class ApiTestData
     ];
 
     public static IReadOnlyList<RoomListItem> GetRooms() => Rooms;
+
+    public static RoomDetails? GetRoom(Guid roomId)
+    {
+        var room = Rooms.FirstOrDefault(candidate => candidate.Id == roomId);
+        if (room is null)
+        {
+            return null;
+        }
+
+        var participants = Enumerable.Range(1, room.ParticipantCount)
+            .Select(index => new RoomParticipant($"Participant {index}", index == 1))
+            .ToList();
+
+        return new RoomDetails(
+            room.Id,
+            room.Title,
+            room.Description,
+            room.IsAdmin,
+            room.DrawStarted,
+            participants);
+    }
 }

@@ -191,11 +191,89 @@ h2 {
 }
 
 .room-card {
+  display: block;
   padding: 18px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
   box-shadow: 0 8px 20px rgb(32 44 39 / 3%);
+  text-decoration: none;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.room-card:focus-visible,
+.room-card:hover {
+  box-shadow: 0 12px 24px rgb(32 44 39 / 8%);
+  transform: translateY(-1px);
+}
+
+.room-card:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.room-details-section {
+  flex: 1;
+  padding-top: 40px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 32px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.room-details-title {
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.room-details-description {
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.room-details-meta {
+  margin-bottom: 34px;
+}
+
+.participants-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.participants-heading h2 {
+  font-size: 24px;
+}
+
+.participants-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.participant-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .room-card-header {

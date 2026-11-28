@@ -26,6 +26,28 @@ export async function getRooms(initData) {
   return rooms;
 }
 
+export async function getRoom(roomId, initData) {
+  const headers = initData
+    ? { "X-Telegram-Init-Data": initData }
+    : {};
+  const response = await fetch(`/api/rooms/${encodeURIComponent(roomId)}`, {
+    headers,
+  });
+
+  if (!response.ok) {
+    throw new ApiError(response.status);
+  }
+
+  const room = await response.json();
+  if (!room || typeof room !== "object"
+      || typeof room.title !== "string"
+      || !Array.isArray(room.participants)) {
+    throw new Error("The server returned an unexpected room response.");
+  }
+
+  return room;
+}
+
 export async function getLocalization(language) {
   const query = new URLSearchParams({ language });
   const response = await fetch(`/api/localization?${query}`);
