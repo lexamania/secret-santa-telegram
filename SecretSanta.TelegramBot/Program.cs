@@ -2,9 +2,9 @@
 
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
 
 using SecretSanta.Shared.Configurations;
-using SecretSanta.TelegramBot.Configurations;
 using SecretSanta.TelegramBot.Services;
 using SecretSanta.Shared.Storage;
 
@@ -30,34 +30,34 @@ Log.Logger = new LoggerConfiguration()
 
 builder.Services.AddSerilog();
 
-builder.Services.AddLocalizationServices();
+builder.Services
+    .AddLocalization(options => options.ResourcesPath = "Resources")
+    .AddSingleton<CultureSwitcher>()
+    .AddSingleton<BotLocalizer>();
 
 builder.Services
     .AddOptions<TelegramBotOptions>()
     .Bind(builder.Configuration.GetSection(TelegramBotOptions.SectionName))
-    .Configure(options =>
-    {
-        var databasePath = builder.Configuration["LiteDb:DatabasePath"];
-        options.DatabasePath = string.IsNullOrWhiteSpace(databasePath)
-            ? string.Empty
-            : Path.GetFullPath(databasePath, builder.Environment.ContentRootPath);
-    })
-    .Validate(
-        options => !string.IsNullOrWhiteSpace(options.Token),
-        "Configuration value 'TelegramBot:Token' is required.")
-    .Validate(
-        options => !string.IsNullOrWhiteSpace(options.DatabasePath),
-        "Configuration value 'LiteDb:DatabasePath' is required.")
+    .Validate(TelegramBotOptions.Validation, TelegramBotOptions.ValidationError)
     .ValidateOnStart();
-builder.Services.AddSingleton<BotConfiguration>();
+
+builder.Services
+    .AddOptions<LiteDbOptions>()
+    .Bind(builder.Configuration.GetSection(LiteDbOptions.SectionName))
+    .Configure(LiteDbOptions.GetConfiguration(builder.Environment.ContentRootPath))
+    .Validate(LiteDbOptions.Validation, LiteDbOptions.ValidationError)
+    .ValidateOnStart();
+
 builder.Services.AddSingleton<ISantaDatabase>(provider =>
-    new LiteDbSantaDatabase(provider.GetRequiredService<BotConfiguration>().DBPath));
+{
+    var options = provider.GetRequiredService<IOptions<LiteDbOptions>>();
+    return new LiteDbSantaDatabase(options.Value.DatabasePath);
+});
 
 builder.Services.AddRequiredServices();
 
 builder.Services.AddHostedService<HostedService>();
 
 using var app = builder.Build();
-var config = app.Services.GetRequiredService<BotConfiguration>();
 
-await app.RunAsync(config.CancellationToken);
+await app.RunAsync();

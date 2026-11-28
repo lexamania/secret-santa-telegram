@@ -3,15 +3,15 @@ using SecretSanta.TelegramBot.Enums;
 using System.Text;
 
 using SecretSanta.TelegramBot.Attributes;
-using SecretSanta.TelegramBot.Configurations;
 using SecretSanta.TelegramBot.Models.Commands.Base;
+using SecretSanta.TelegramBot.Services;
 using SecretSanta.Shared.Models;
 using SecretSanta.Shared.Storage.Entities;
 
 namespace SecretSanta.TelegramBot.Services.Helpers;
 
 [RequiredService(InjectionType.Singleton)]
-public class MessageBuilder(BotLocalizer localizer, BotConfiguration config)
+public class MessageBuilder(BotLocalizer localizer, TelegramBotService telegramBot)
 {
     public string BuildHelpMenu(IEnumerable<IBotCommand> commands, bool isAdmin)
     {
@@ -121,7 +121,7 @@ public class MessageBuilder(BotLocalizer localizer, BotConfiguration config)
 
 
     private string GetJoinLink(RoomId roomId)
-        => $"https://t.me/{config.BotName}?start={roomId}";
+        => $"https://t.me/{telegramBot.BotName}?start={roomId}";
 
     private string GetUserName(ParticipantEntity p)
         => p.Username is not null

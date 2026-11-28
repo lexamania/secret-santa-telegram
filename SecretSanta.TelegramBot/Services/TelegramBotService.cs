@@ -1,8 +1,10 @@
-using SecretSanta.TelegramBot.Enums;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
 
+using SecretSanta.Shared.Configurations;
+using SecretSanta.TelegramBot.Enums;
 using SecretSanta.TelegramBot.Attributes;
-using SecretSanta.TelegramBot.Configurations;
 using SecretSanta.TelegramBot.Services.Brokers;
 
 using Telegram.Bot;
@@ -15,29 +17,35 @@ namespace SecretSanta.TelegramBot.Services;
 public class TelegramBotService(
     CultureSwitcher cultureSwitcher,
     BotLocalizer localizer,
+    IOptions<TelegramBotOptions> options,
+    IHostApplicationLifetime applicationLifetime,
     IServiceProvider provider)
 {
     public TelegramBotClient? Bot { get; private set; }
+    public string? BotName { get; private set; }
 
     public async Task Initialize()
     {
         if (Bot is not null) return;
 
-        var config = provider.GetRequiredService<BotConfiguration>();
-
+        var cancellationToken = applicationLifetime.ApplicationStopping;
         Bot = new TelegramBotClient(
-            config.BotToken,
-            cancellationToken: config.CancellationToken);
+            options.Value.Token,
+            cancellationToken: cancellationToken);
 
-        await RegisterDefaultAsync(config.CancellationToken);
-        await RegisterAsync(config.CancellationToken);
+        await RegisterDefaultAsync(cancellationToken);
+        await RegisterAsync(cancellationToken);
 
         Bot.OnMessage += provider.GetRequiredService<MessageBroker>().OnMessage;
         Bot.OnUpdate += provider.GetRequiredService<QueryBroker>().OnUpdate;
         Bot.OnError += provider.GetRequiredService<ErrorBroker>().OnError;
     }
 
-    public Task<User> VerifyBotInfo() => Bot!.GetMe();
+    public async Task VerifyBotInfo()
+    {
+        var botInfo = await Bot!.GetMe();
+        BotName = botInfo.Username;
+    }
 
     private Task RegisterDefaultAsync(CancellationToken ct)
         => Bot!.SetMyCommands(GetCommands(), cancellationToken: ct);

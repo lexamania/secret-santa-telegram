@@ -19,20 +19,22 @@ builder.Services
 builder.Services
     .AddOptions<TelegramBotOptions>()
     .Bind(builder.Configuration.GetSection(TelegramBotOptions.SectionName))
-    .Configure(options =>
-    {
-        options.DatabasePath = Path.GetFullPath(
-            builder.Configuration["LiteDb:DatabasePath"] ?? "../SecretSanta.TelegramBot/data/secretsanta.db",
-            builder.Environment.ContentRootPath);
-    })
-    .Validate(
-        options => !string.IsNullOrWhiteSpace(options.Token),
-        "Configuration value 'TelegramBot:Token' is required.")
+    .Validate(TelegramBotOptions.Validation, TelegramBotOptions.ValidationError)
     .ValidateOnStart();
 
-builder.Services.AddSingleton<ISantaDatabase>(serviceProvider =>
-    new LiteDbSantaDatabase(
-        serviceProvider.GetRequiredService<IOptions<TelegramBotOptions>>().Value.DatabasePath));
+builder.Services
+    .AddOptions<LiteDbOptions>()
+    .Bind(builder.Configuration.GetSection(LiteDbOptions.SectionName))
+    .Configure(LiteDbOptions.GetConfiguration(builder.Environment.ContentRootPath))
+    .Validate(LiteDbOptions.Validation, LiteDbOptions.ValidationError)
+    .ValidateOnStart();
+
+builder.Services.AddSingleton<ISantaDatabase>(provider =>
+{
+    var options = provider.GetRequiredService<IOptions<LiteDbOptions>>();
+    return new LiteDbSantaDatabase(options.Value.DatabasePath);
+});
+
 builder.Services.AddRequiredServices();
 
 var app = builder.Build();
