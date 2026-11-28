@@ -1,3 +1,4 @@
+using SecretSanta.Shared.Extensions;
 using SecretSanta.Shared.Models;
 using SecretSanta.Shared.Storage;
 using SecretSanta.TelegramApi.Attributes;
@@ -31,8 +32,7 @@ public sealed class RoomsService(ISantaDatabase database)
         CancellationToken cancellationToken = default)
     {
         var room = await database.Rooms.GetByIdAsync(new RoomId(roomId), cancellationToken);
-        if (room is null || room.Participants.All(
-                participant => participant.TelegramUserId != telegramUserId))
+        if (room is null || !room.HasParticipant(telegramUserId))
         {
             return ServiceResult<RoomDetails>.NotFound("Room not found.");
         }

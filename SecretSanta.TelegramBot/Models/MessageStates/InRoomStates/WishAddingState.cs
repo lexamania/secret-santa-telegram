@@ -4,7 +4,6 @@ using SecretSanta.Shared.Extensions;
 using SecretSanta.TelegramBot.Models.Commands.General;
 using SecretSanta.TelegramBot.Models.MessageStates.Base;
 using SecretSanta.Shared.Storage.Entities;
-using SecretSanta.Shared.Utils;
 
 using Telegram.Bot.Types;
 

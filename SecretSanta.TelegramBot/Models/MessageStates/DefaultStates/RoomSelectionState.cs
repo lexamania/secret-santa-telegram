@@ -1,4 +1,5 @@
 using SecretSanta.Shared.Enums;
+using SecretSanta.Shared.Extensions;
 using SecretSanta.TelegramBot.Models.MessageStates.Base;
 using SecretSanta.TelegramBot.Models.MessageStates.Common;
 
@@ -33,7 +34,7 @@ public class RoomSelectionState : SequentialMessageStateBase
             ? await Services.Database.Rooms.GetByIdAsync(roomId.Value)
             : null;
 
-        if (room is null || !user.IsParticipant(room))
+        if (room is null || !room.HasParticipant(user.TelegramUserId))
         {
             await Services.Notifications.SendStagedMessage(
                 chat.Id, Services.Localizer.Messages.ErrRoomDoesntExist);

@@ -1,6 +1,6 @@
 using SecretSanta.Shared.Storage.Entities;
 
-namespace SecretSanta.TelegramBot.Extensions;
+namespace SecretSanta.Shared.Extensions;
 
 public static class UserExtensions
 {
@@ -17,8 +17,5 @@ public static class UserExtensions
             => room.AdminTelegramUserId == user.TelegramUserId;
         public bool IsAdmin()
             => user.SelectedRoom is { } room && user.IsAdmin(room);
-
-        public bool IsParticipant(PartyRoomEntity room)
-            => room.Participants.Any(p => p.TelegramUserId == user.TelegramUserId);
     }
 }

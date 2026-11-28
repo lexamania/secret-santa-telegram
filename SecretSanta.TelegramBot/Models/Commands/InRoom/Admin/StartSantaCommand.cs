@@ -1,5 +1,4 @@
 using SecretSanta.TelegramBot.Enums;
-using SecretSanta.Shared.Enums;
 using SecretSanta.Shared.Extensions;
 using SecretSanta.TelegramBot.Models.Commands.Base;
 using SecretSanta.Shared.Storage.Entities;
