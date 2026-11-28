@@ -11,7 +11,8 @@ public class ShowMyTargetBotCommand(ServicesContext services)
 {
     public override async Task Execute(Chat chat, MessageContext context)
     {
-        var me = context.User.GetAsParticipant()!;
+        var room = context.User.SelectedRoom!;
+        var me = room.GetParticipant(context.User.TelegramUserId);
 
         if (me.TargetUserId is null)
         {
@@ -20,8 +21,7 @@ public class ShowMyTargetBotCommand(ServicesContext services)
             return;
         }
 
-        var room = context.User.SelectedRoom!;
-        var target = room.Participants.First(x => x.TelegramUserId == me.TargetUserId.Value);
+        var target = room.GetParticipant(me.TargetUserId.Value);
             
         var message = services.MessageBuilder.BuildTargetInfo(target);
         await services.Notifications.SendMessage(chat.Id, message);

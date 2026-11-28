@@ -1,0 +1,42 @@
+<template id="profile-card-template">
+  <details class="profile-card" data-profile-card>
+    <summary class="profile-summary">
+      <span class="profile-summary-copy">
+        <span class="eyebrow" data-profile-title></span>
+        <span class="profile-name" data-profile-name></span>
+        <span class="profile-username" data-profile-username hidden>
+          <span data-i18n="usernameLabel">Telegram</span>:
+          <span data-profile-username-value></span>
+        </span>
+      </span>
+      <span class="profile-toggle-icon" aria-hidden="true">⌄</span>
+    </summary>
+    <div class="profile-content">
+      <div class="wishes-heading">
+        <h3 data-profile-wishes-title></h3>
+      </div>
+      <p class="wishes-read-only" data-profile-read-only hidden></p>
+      <p class="wishes-empty" data-profile-empty hidden></p>
+      <ul class="wishes-list" data-profile-wishes-list></ul>
+
+      <form class="wish-form" data-profile-wish-form>
+        <label data-profile-message-label data-i18n="wishTextLabel">Що ви хотіли б отримати?</label>
+        <textarea
+          data-profile-message
+          name="message"
+          maxlength="1000"
+          rows="3"
+          data-i18n-placeholder="wishTextPlaceholder"
+          placeholder="Напишіть побажання (необов’язково, якщо додаєте зображення)"
+        ></textarea>
+        <label class="wish-image-label" data-profile-image-label data-i18n="wishImageLabel">
+          Зображення (до 10 МБ кожне, 20 МБ загалом)
+        </label>
+        <input data-profile-images name="images" type="file" accept="image/*" multiple>
+        <button class="primary-button" type="submit" data-i18n="addWishButton">
+          Додати побажання
+        </button>
+      </form>
+    </div>
+  </details>
+</template>

@@ -55,7 +55,13 @@ public static class ApiTestData
             new RoomProfile(
                 "Participant 1",
                 "sample_user",
-                [new RoomWish("A cozy holiday sweater", 0)]),
+                [new RoomWish("A cozy holiday sweater", [])]),
+            room.DrawStarted
+                ? new RoomProfile(
+                    "Participant 2",
+                    "sample_friend",
+                    [new RoomWish("A good book for winter evenings", [])])
+                : null,
             false);
     }
 }

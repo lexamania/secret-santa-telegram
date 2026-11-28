@@ -12,7 +12,7 @@ public class ClearWishesBotCommand(ServicesContext services)
     public override async Task Execute(Chat chat, MessageContext context)
     {
         var room = context.User.SelectedRoom!;
-        var participant = context.User.GetAsParticipant(room)!;
+        var participant = room.GetParticipant(context.User.TelegramUserId);
 
         participant.Wishes.Clear();
         await services.Database.Rooms.UpdateAsync(room);

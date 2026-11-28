@@ -7,6 +7,7 @@ using SecretSanta.TelegramBot.Models.Commands.Base;
 using SecretSanta.TelegramBot.Services;
 using SecretSanta.Shared.Models;
 using SecretSanta.Shared.Storage.Entities;
+using SecretSanta.Shared.Extensions;
 
 namespace SecretSanta.TelegramBot.Services.Helpers;
 
@@ -57,7 +58,7 @@ public class MessageBuilder(BotLocalizer localizer, TelegramBotService telegramB
 
     public string BuildRoomInfo(PartyRoomEntity room)
     {
-        var admin = room.Participants.First(x => x.TelegramUserId == room.AdminTelegramUserId);
+        var admin = room.GetParticipant(room.AdminTelegramUserId);
         var participants = room.Participants;
 
         var strBldr = new StringBuilder();
@@ -85,9 +86,7 @@ public class MessageBuilder(BotLocalizer localizer, TelegramBotService telegramB
 
         foreach (var room in rooms)
         {
-            var adminUsername = room.Participants
-                .FirstOrDefault(participant => participant.TelegramUserId == room.AdminTelegramUserId)
-                ?.Username;
+            var adminUsername = room.GetParticipant(room.AdminTelegramUserId)?.Username;
             var admin = adminUsername is not null
                 ? $" - @{Encode(adminUsername)}"
                 : string.Empty;

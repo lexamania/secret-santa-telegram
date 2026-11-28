@@ -88,13 +88,11 @@ export async function removeWish(roomId, initData, wishIndex) {
   }
 }
 
-export async function getWishImage(roomId, wishIndex, imageIndex, initData) {
-  const response = await fetch(
-    `/api/rooms/${encodeURIComponent(roomId)}/me/wishes/${wishIndex}/images/${imageIndex}`,
-    {
-      headers: initData ? { "X-Telegram-Init-Data": initData } : {},
-    },
-  );
+export async function getImage(fileId, initData) {
+  const query = new URLSearchParams({ fileId });
+  const response = await fetch(`/api/images?${query}`, {
+    headers: initData ? { "X-Telegram-Init-Data": initData } : {},
+  });
 
   if (!response.ok) {
     throw new ApiError(response.status);

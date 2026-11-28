@@ -111,6 +111,9 @@
   <data name="webapp_my_profile_title" xml:space="preserve">
     <value>Моя інформація</value>
   </data>
+  <data name="webapp_my_target_title" xml:space="preserve">
+    <value>Мій отримувач подарунка</value>
+  </data>
   <data name="webapp_you" xml:space="preserve">
     <value>Ви</value>
   </data>
@@ -122,6 +125,12 @@
   </data>
   <data name="webapp_wishes_empty" xml:space="preserve">
     <value>Побажань поки немає. Додайте текст або зображення, щоб допомогти Санті з подарунком.</value>
+  </data>
+  <data name="webapp_target_wishes_title" xml:space="preserve">
+    <value>Побажання</value>
+  </data>
+  <data name="webapp_target_wishes_empty" xml:space="preserve">
+    <value>Учасник ще не додав побажань.</value>
   </data>
   <data name="webapp_wishes_read_only" xml:space="preserve">
     <value>Демо-кімната доступна лише для перегляду. Відкрийте кімнату в Telegram, щоб змінити побажання.</value>

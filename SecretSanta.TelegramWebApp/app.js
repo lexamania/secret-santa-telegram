@@ -7,7 +7,11 @@ import {
 } from "./api.js";
 import { initializeTelegram } from "./telegram.js";
 import { renderRooms } from "./rooms.js";
-import { renderRoomDetails, showRoomDetailsView } from "./room-details.js";
+import {
+  initializeProfileCards,
+  renderRoomDetails,
+  showRoomDetailsView,
+} from "./room-details.js";
 
 const statusMessage = document.querySelector("#app-status");
 
@@ -56,6 +60,13 @@ async function startApp() {
   const roomId = new URLSearchParams(location.search).get("room");
   if (roomId) {
     let wishMutationInProgress = false;
+    try {
+      await initializeProfileCards(localization);
+    } catch {
+      setStatus(localization.statusRoomError);
+      return;
+    }
+
     showRoomDetailsView();
     setStatus(localization.statusLoadingRoom);
 
@@ -64,7 +75,6 @@ async function startApp() {
       const imageLoadFailed = await renderRoomDetails(
         room,
         localization,
-        roomId,
         telegram?.initData,
       );
       setStatus(imageLoadFailed
@@ -86,78 +96,74 @@ async function startApp() {
       }
     }
 
-    document.querySelector("#wish-form").addEventListener("submit", async event => {
-      event.preventDefault();
-      if (wishMutationInProgress) {
-        return;
-      }
+    document.querySelector('[data-profile-card="me"] [data-profile-wish-form]')
+      .addEventListener("submit", async event => {
+        event.preventDefault();
+        if (wishMutationInProgress) {
+          return;
+        }
 
-      const form = event.currentTarget;
-      const submitButton = form.querySelector('button[type="submit"]');
-      const message = form.elements.message.value.trim();
-      const images = Array.from(form.elements.image.files);
+        const form = event.currentTarget;
+        const submitButton = form.querySelector('button[type="submit"]');
+        const message = form.elements.message.value.trim();
+        const images = Array.from(form.querySelector("[data-profile-images]").files);
 
-      if (!message && images.length === 0) {
-        setStatus(localization.statusWishError);
-        return;
-      }
+        if (!message && images.length === 0) {
+          setStatus(localization.statusWishError);
+          return;
+        }
 
-      wishMutationInProgress = true;
-      submitButton.disabled = true;
-      setStatus(localization.statusSavingWish);
-      try {
-        await addWish(roomId, telegram?.initData, message, images);
-        form.reset();
-        const updatedRoom = await getRoom(roomId, telegram?.initData);
-        const imageLoadFailed = await renderRoomDetails(
-          updatedRoom,
-          localization,
-          roomId,
-          telegram?.initData,
-        );
-        const addedStatus = images.length > 0
-          ? localization.statusWishImageAdded
-          : localization.statusWishAdded;
-        setStatus(imageLoadFailed ? localization.statusWishImageError : addedStatus);
-      } catch (error) {
-        setStatus(statusForWishError(error, localization));
-      } finally {
-        submitButton.disabled = false;
-        wishMutationInProgress = false;
-      }
-    });
+        wishMutationInProgress = true;
+        submitButton.disabled = true;
+        setStatus(localization.statusSavingWish);
+        try {
+          await addWish(roomId, telegram?.initData, message, images);
+          form.reset();
+          const updatedRoom = await getRoom(roomId, telegram?.initData);
+          const imageLoadFailed = await renderRoomDetails(
+            updatedRoom,
+            localization,
+            telegram?.initData,
+          );
+          const addedStatus = images.length > 0
+            ? localization.statusWishImageAdded
+            : localization.statusWishAdded;
+          setStatus(imageLoadFailed ? localization.statusWishImageError : addedStatus);
+        } catch (error) {
+          setStatus(statusForWishError(error, localization));
+        } finally {
+          submitButton.disabled = false;
+          wishMutationInProgress = false;
+        }
+      });
 
-    document.querySelector("#wishes-list").addEventListener("click", async event => {
-      const removeButton = event.target.closest("[data-wish-index]");
-      if (!removeButton || wishMutationInProgress) {
-        return;
-      }
+    document.querySelector('[data-profile-card="me"] [data-profile-wishes-list]')
+      .addEventListener("click", async event => {
+        const removeButton = event.target.closest("[data-wish-index]");
+        if (!removeButton || wishMutationInProgress) {
+          return;
+        }
 
-      wishMutationInProgress = true;
-      removeButton.disabled = true;
-      try {
-        await removeWish(
-          roomId,
-          telegram?.initData,
-          Number(removeButton.dataset.wishIndex),
-        );
-        const updatedRoom = await getRoom(roomId, telegram?.initData);
-        const imageLoadFailed = await renderRoomDetails(
-          updatedRoom,
-          localization,
-          roomId,
-          telegram?.initData,
-        );
-        setStatus(imageLoadFailed
-          ? localization.statusWishImageError
-          : localization.statusWishRemoved);
-      } catch (error) {
-        setStatus(statusForWishError(error, localization));
-        removeButton.disabled = false;
-      } finally {
-        wishMutationInProgress = false;
-      }
-    });
+        wishMutationInProgress = true;
+        removeButton.disabled = true;
+        try {
+          await removeWish(
+            roomId,
+            telegram?.initData,
+            Number(removeButton.dataset.wishIndex),
+          );
+          const updatedRoom = await getRoom(roomId, telegram?.initData);
+          const imageLoadFailed = await renderRoomDetails(updatedRoom, localization, telegram?.initData);
+          setStatus(imageLoadFailed
+            ? localization.statusWishImageError
+            : localization.statusWishRemoved);
+        } catch (error) {
+          setStatus(statusForWishError(error, localization));
+          removeButton.disabled = false;
+        } finally {
+          wishMutationInProgress = false;
+        }
+      });
     return;
   }
 

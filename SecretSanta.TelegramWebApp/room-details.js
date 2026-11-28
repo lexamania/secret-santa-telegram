@@ -1,9 +1,58 @@
-import { getWishImage } from "./api.js";
+import { getImage } from "./api.js";
 
 const detailsSection = document.querySelector("#room-details");
 const roomsSection = document.querySelector("#rooms-section");
 const welcomeSection = document.querySelector(".welcome");
 const imageObjectUrls = new Set();
+let profileCards;
+
+export async function initializeProfileCards(localization) {
+  const response = await fetch(new URL("./profile-card.html", import.meta.url));
+  if (!response.ok) {
+    throw new Error(`Could not load profile card template (${response.status}).`);
+  }
+
+  const templateDocument = new DOMParser().parseFromString(await response.text(), "text/html");
+  const template = templateDocument.querySelector("#profile-card-template");
+  if (!(template instanceof HTMLTemplateElement)) {
+    throw new Error("The profile card template is missing or invalid.");
+  }
+
+  profileCards = {};
+  const container = document.querySelector("#profile-cards");
+  container.replaceChildren();
+
+  for (const [key, titleKey, wishesTitleKey] of [
+    ["me", "myProfileTitle", "myWishesTitle"],
+    ["target", "myTargetTitle", "targetWishesTitle"],
+  ]) {
+    const card = template.content.firstElementChild.cloneNode(true);
+    card.dataset.profileCard = key;
+    card.querySelector("[data-profile-title]").textContent = localization[titleKey];
+    card.querySelector("[data-profile-wishes-title]").textContent = localization[wishesTitleKey];
+
+    for (const element of card.querySelectorAll("[data-i18n]")) {
+      element.textContent = localization[element.dataset.i18n];
+    }
+    for (const element of card.querySelectorAll("[data-i18n-placeholder]")) {
+      element.placeholder = localization[element.dataset.i18nPlaceholder];
+    }
+
+    if (key === "me") {
+      const messageId = "profile-me-message";
+      const imagesId = "profile-me-images";
+      card.querySelector("[data-profile-message]").id = messageId;
+      card.querySelector("[data-profile-message-label]").htmlFor = messageId;
+      card.querySelector("[data-profile-images]").id = imagesId;
+      card.querySelector("[data-profile-image-label]").htmlFor = imagesId;
+    } else {
+      card.querySelector("[data-profile-read-only]").remove();
+      card.querySelector("[data-profile-wish-form]").remove();
+    }
+    profileCards[key] = card;
+    container.append(card);
+  }
+}
 
 export function showRoomDetailsView() {
   welcomeSection.hidden = true;
@@ -11,7 +60,7 @@ export function showRoomDetailsView() {
   detailsSection.hidden = false;
 }
 
-export async function renderRoomDetails(room, localization, roomId, initData) {
+export async function renderRoomDetails(room, localization, initData) {
   for (const objectUrl of imageObjectUrls) {
     URL.revokeObjectURL(objectUrl);
   }
@@ -20,16 +69,10 @@ export async function renderRoomDetails(room, localization, roomId, initData) {
   document.querySelector("#room-title").textContent = room.title;
   document.querySelector("#room-description").textContent = room.description;
   document.querySelector("#room-participant-count").textContent = String(room.participants.length);
-  document.querySelector("#my-profile-name").textContent = room.me.name;
-
-  const username = document.querySelector("#my-profile-username");
-  const usernameValue = document.querySelector("#my-profile-username-value");
-  if (room.me.username) {
-    usernameValue.textContent = `@${room.me.username}`;
-    username.hidden = false;
-  } else {
-    usernameValue.textContent = "";
-    username.hidden = true;
+  renderProfile(profileCards.me, room.me);
+  profileCards.target.hidden = !room.myTarget;
+  if (room.myTarget) {
+    renderProfile(profileCards.target, room.myTarget);
   }
 
   const metadata = document.querySelector("#room-details-meta");
@@ -62,19 +105,61 @@ export async function renderRoomDetails(room, localization, roomId, initData) {
     participants.append(item);
   }
 
-  const wishes = document.querySelector("#wishes-list");
-  const emptyWishes = document.querySelector("#wishes-empty");
-  const wishForm = document.querySelector("#wish-form");
-  const readOnlyMessage = document.querySelector("#wishes-read-only");
-  wishes.replaceChildren();
+  const myCard = profileCards.me;
+  const wishes = myCard.querySelector("[data-profile-wishes-list]");
+  const emptyWishes = myCard.querySelector("[data-profile-empty]");
+  const wishForm = myCard.querySelector("[data-profile-wish-form]");
+  const readOnlyMessage = myCard.querySelector("[data-profile-read-only]");
   emptyWishes.textContent = localization.wishesEmpty;
   emptyWishes.hidden = room.me.wishes.length > 0;
   wishForm.hidden = !room.canManageWishes;
   readOnlyMessage.textContent = localization.wishesReadOnly;
   readOnlyMessage.hidden = room.canManageWishes;
 
+  let imageLoadFailed = await renderWishes(
+    wishes,
+    emptyWishes,
+    room.me.wishes,
+    localization.wishesEmpty,
+    initData,
+    localization,
+    room.canManageWishes,
+  );
+
+  const targetWishes = profileCards.target.querySelector("[data-profile-wishes-list]");
+  const targetWishesEmpty = profileCards.target.querySelector("[data-profile-empty]");
+  if (room.myTarget) {
+    imageLoadFailed = await renderWishes(
+      targetWishes,
+      targetWishesEmpty,
+      room.myTarget.wishes,
+      localization.targetWishesEmpty,
+      initData,
+      localization,
+    ) || imageLoadFailed;
+  } else {
+    targetWishes.replaceChildren();
+    targetWishesEmpty.hidden = true;
+  }
+
+  return imageLoadFailed;
+}
+
+async function renderWishes(
+  list,
+  emptyMessage,
+  wishItems,
+  noWishesText,
+  initData,
+  localization,
+  canRemove = false,
+) {
+  list.replaceChildren();
+  emptyMessage.textContent = noWishesText;
+  emptyMessage.hidden = wishItems.length > 0;
+
   let imageLoadFailed = false;
-  for (const [wishIndex, wish] of room.me.wishes.entries()) {
+  for (const [wishIndex, wish] of wishItems.entries()) {
     const item = document.createElement("li");
     item.className = "wish-item";
 
@@ -85,14 +170,14 @@ export async function renderRoomDetails(room, localization, roomId, initData) {
       item.append(message);
     }
 
-    for (let imageIndex = 0; imageIndex < wish.imageCount; imageIndex += 1) {
+    for (const [imageIndex, fileId] of wish.imageIds.entries()) {
       const image = document.createElement("img");
       image.className = "wish-image";
       image.alt = `${localization.wishImageAlt} ${imageIndex + 1}`;
       item.append(image);
 
       try {
-        const blob = await getWishImage(roomId, wishIndex, imageIndex, initData);
+        const blob = await getImage(fileId, initData);
         const objectUrl = URL.createObjectURL(blob);
         imageObjectUrls.add(objectUrl);
         image.src = objectUrl;
@@ -102,7 +187,7 @@ export async function renderRoomDetails(room, localization, roomId, initData) {
       }
     }
 
-    if (room.canManageWishes) {
+    if (canRemove) {
       const removeButton = document.createElement("button");
       removeButton.className = "text-button";
       removeButton.type = "button";
@@ -111,10 +196,29 @@ export async function renderRoomDetails(room, localization, roomId, initData) {
       removeButton.dataset.wishIndex = String(wishIndex);
       item.append(removeButton);
     }
-    wishes.append(item);
+    list.append(item);
   }
 
   return imageLoadFailed;
+}
+
+function renderUsername(container, value, username) {
+  if (username) {
+    value.textContent = `@${username}`;
+    container.hidden = false;
+  } else {
+    value.textContent = "";
+    container.hidden = true;
+  }
+}
+
+function renderProfile(card, profile) {
+  card.querySelector("[data-profile-name]").textContent = profile.name;
+  renderUsername(
+    card.querySelector("[data-profile-username]"),
+    card.querySelector("[data-profile-username-value]"),
+    profile.username,
+  );
 }
 
 function createBadge(label, modifier = "") {

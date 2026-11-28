@@ -23,7 +23,7 @@ public class LeaveRoomState : SequentialMessageStateBase
     public override async Task<bool> ProcessMessage(Chat chat, MessageContext context)
     {
         var room = context.User.SelectedRoom!;
-        var participant = context.User.GetAsParticipant(room)!;
+        var participant = room.GetParticipant(context.User.TelegramUserId);
 
         if (room.SantaPlayed)
         {

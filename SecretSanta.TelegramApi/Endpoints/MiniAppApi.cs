@@ -22,13 +22,12 @@ public static class MiniAppApi
             app.MapGet("/api/rooms", GetRooms);
             app.MapGet("/api/rooms/{roomId:guid}", GetRoom);
 
-            app.MapGet(
-                "/api/rooms/{roomId:guid}/me/wishes/{wishIndex:int}/images/{imageIndex:int}",
-                GetWishImage);
             app.MapPost("/api/rooms/{roomId:guid}/me/wishes", AddWish)
                 .DisableAntiforgery()
                 .WithMetadata(new RequestSizeLimitAttribute(21 * 1024 * 1024));
             app.MapDelete("/api/rooms/{roomId:guid}/me/wishes/{wishIndex:int}", RemoveWish);
+
+            app.MapGet("/api/images", GetImage);
         }
 
         public void UseTestEndpoints()
@@ -147,27 +146,17 @@ public static class MiniAppApi
         return ToHttpResult(result);
     }
 
-    private static async Task<IResult> GetWishImage(
-        Guid roomId,
-        int wishIndex,
-        int imageIndex,
-        HttpContext context,
-        RoomsService roomsService,
+    private static async Task<IResult> GetImage(
+        [FromQuery] string? fileId,
         ITelegramBotClient telegramBot,
         CancellationToken cancellationToken)
     {
-        var result = await roomsService.GetWishImageFileIdAsync(
-            roomId,
-            context.GetTelegramInitData().User.Id,
-            wishIndex,
-            imageIndex,
-            cancellationToken);
-        if (result.Status != ServiceResultStatus.Success)
+        if (string.IsNullOrWhiteSpace(fileId) || fileId.Length > 512)
         {
-            return ToHttpResult(result);
+            return Results.BadRequest(new { error = "A valid Telegram file ID is required." });
         }
 
-        var telegramFile = await telegramBot.GetFile(result.Value!, cancellationToken);
+        var telegramFile = await telegramBot.GetFile(fileId, cancellationToken);
         var filePath = telegramFile.FilePath
             ?? throw new InvalidOperationException("Telegram returned a file without a path.");
         var imageStream = new MemoryStream();

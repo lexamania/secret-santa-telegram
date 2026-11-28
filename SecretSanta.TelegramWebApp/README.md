@@ -11,7 +11,10 @@ participants, and lets each participant manage their own wishes.
   theme colors.
 - `api.js` contains shared API request helpers and error handling.
 - `rooms.js` renders the room list and links each room to its details page.
-- `room-details.js` renders room information and its participants.
+- `room-details.js` loads the reusable profile-card template and renders room
+  information, profiles, wishes, and participants.
+- `profile-card.html` contains the shared template used for both the current
+  participant and their assigned gift recipient.
 
 Add feature-specific modules (for example `wishes.js`) when those screens and
 API operations are implemented.

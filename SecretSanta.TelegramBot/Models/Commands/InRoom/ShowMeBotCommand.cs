@@ -11,7 +11,8 @@ public class ShowMeBotCommand(ServicesContext services)
 {
     public override async Task Execute(Chat chat, MessageContext context)
     {
-        var participant = context.User.GetAsParticipant()!;
+        var room = context.User.SelectedRoom!;
+        var participant = room.GetParticipant(context.User.TelegramUserId);
 
         var message = services.MessageBuilder.BuildUserInfo(participant);
         await services.Notifications.SendMessage(chat.Id, message);

@@ -6,6 +6,7 @@ using SecretSanta.TelegramBot.Models.MessageStates;
 using SecretSanta.Shared.Storage.Entities;
 
 using Telegram.Bot.Types;
+using SecretSanta.Shared.Extensions;
 
 namespace SecretSanta.TelegramBot.Models.Commands.General;
 
@@ -39,8 +40,7 @@ public class StartBotCommand(
             return;
         }
 
-        if (room.Participants.Any(
-            participant => participant.TelegramUserId == context.User.TelegramUserId))
+        if (room.HasParticipant(context.User.TelegramUserId))
             await RedirectToRoom(chat, context, room);
         else
             await RegisterInRoom(chat, context, room);

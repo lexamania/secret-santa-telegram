@@ -32,9 +32,8 @@ public class WishAddingState : MessageStateBase
         if (await Services.CustomHandler.HandleCommand(this, chat, context))
             return true;
 
-        var user = context.User;
-        var participant = user.GetAsParticipant()!;
-        var room = user.SelectedRoom!;
+        var room = context.User.SelectedRoom!;
+        var participant = room.GetParticipant(context.User.TelegramUserId);
 
         switch (context.Message.Type)
         {

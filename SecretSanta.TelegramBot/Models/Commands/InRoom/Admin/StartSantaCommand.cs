@@ -62,7 +62,7 @@ public class StartSantaCommand(ServicesContext services)
 
         foreach (var p in room.Participants)
         {
-            var target = room.Participants.First(x => x.TelegramUserId == p.TargetUserId);
+            var target = room.GetParticipant(p.TargetUserId!.Value);
             var message = services.MessageBuilder.BuildSantaFinished(room, target);
             tasks.Add(services.Notifications.SendStagedMessage(p.TelegramUserId, message));
         }

@@ -8,6 +8,7 @@ public sealed record RoomDetails(
     bool DrawStarted,
     IReadOnlyList<RoomParticipant> Participants,
     RoomProfile Me,
+    RoomProfile? MyTarget,
     bool CanManageWishes);
 
 public sealed record RoomParticipant(
@@ -22,4 +23,4 @@ public sealed record RoomProfile(
 
 public sealed record RoomWish(
     string? Message,
-    int ImageCount);
+    IReadOnlyList<string> ImageIds);

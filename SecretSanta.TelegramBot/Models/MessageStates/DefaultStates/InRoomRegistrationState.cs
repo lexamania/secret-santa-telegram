@@ -51,7 +51,7 @@ public class InRoomRegistrationState : SequentialMessageStateBase
             userName);
         await Services.Database.Users.EnterRoomAsync(context.User, room);
 
-        var participant = context.User.GetAsParticipant(room)!;
+        var participant = room.GetParticipant(context.User.TelegramUserId);
 
         await Services.Notifications.SendMessage(
             chat.Id, Services.Localizer.Messages.UserRegistered);

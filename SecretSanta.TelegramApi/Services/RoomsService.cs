@@ -42,7 +42,10 @@ public sealed class RoomsService(ISantaDatabase database, ITelegramBotClient tel
             return ServiceResult<RoomDetails>.NotFound("Room not found.");
         }
 
-        var participant = room.Participants.First(candidate => candidate.TelegramUserId == telegramUserId);
+        var participant = room.GetParticipant(telegramUserId);
+        var target = participant.TargetUserId is { } targetUserId
+            ? room.GetParticipant(targetUserId)
+            : null;
         var details = new RoomDetails(
             room.Id.Value,
             room.Title,
@@ -59,8 +62,16 @@ public sealed class RoomsService(ISantaDatabase database, ITelegramBotClient tel
                 participant.CustomName,
                 participant.Username,
                 participant.Wishes
-                    .Select(wish => new RoomWish(wish.Message, wish.ImageIds.Count))
+                    .Select(wish => new RoomWish(wish.Message, wish.ImageIds))
                     .ToList()),
+            target is null
+                ? null
+                : new RoomProfile(
+                    target.CustomName,
+                    target.Username,
+                    target.Wishes
+                        .Select(wish => new RoomWish(wish.Message, wish.ImageIds))
+                        .ToList()),
             true);
 
         return ServiceResult<RoomDetails>.Success(details);
@@ -191,39 +202,13 @@ public sealed class RoomsService(ISantaDatabase database, ITelegramBotClient tel
         return ServiceResult<bool>.Success(true);
     }
 
-    public async Task<ServiceResult<string>> GetWishImageFileIdAsync(
-        Guid roomId,
-        long telegramUserId,
-        int wishIndex,
-        int imageIndex,
-        CancellationToken cancellationToken = default)
-    {
-        var result = await GetParticipantAsync(roomId, telegramUserId, cancellationToken);
-        if (result is null)
-        {
-            return ServiceResult<string>.NotFound("Room not found.");
-        }
-
-        var wishes = result.Value.Participant.Wishes;
-        if (wishIndex < 0
-            || wishIndex >= wishes.Count
-            || imageIndex < 0
-            || imageIndex >= wishes[wishIndex].ImageIds.Count)
-        {
-            return ServiceResult<string>.NotFound("Wish image not found.");
-        }
-
-        return ServiceResult<string>.Success(wishes[wishIndex].ImageIds[imageIndex]);
-    }
-
     private async Task<(PartyRoomEntity Room, ParticipantEntity Participant)?> GetParticipantAsync(
         Guid roomId,
         long telegramUserId,
         CancellationToken cancellationToken)
     {
         var room = await database.Rooms.GetByIdAsync(new RoomId(roomId), cancellationToken);
-        var participant = room?.Participants.FirstOrDefault(
-            candidate => candidate.TelegramUserId == telegramUserId);
+        var participant = room?.GetParticipant(telegramUserId);
 
         return room is not null && participant is not null
             ? (room, participant)

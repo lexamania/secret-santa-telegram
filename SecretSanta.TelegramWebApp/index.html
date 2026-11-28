@@ -44,46 +44,7 @@
         <h1 class="room-details-title" id="room-title"></h1>
         <p class="room-details-description" id="room-description"></p>
         <div class="room-meta room-details-meta" id="room-details-meta"></div>
-        <details class="profile-card" aria-labelledby="my-profile-title">
-          <summary class="profile-summary">
-            <span class="profile-summary-copy">
-              <span class="eyebrow" id="my-profile-title" data-i18n="myProfileTitle">Моя інформація</span>
-              <span class="profile-name" id="my-profile-name"></span>
-              <span class="profile-username" id="my-profile-username" hidden>
-                <span data-i18n="usernameLabel">Telegram</span>:
-                <span id="my-profile-username-value"></span>
-              </span>
-            </span>
-            <span class="profile-toggle-icon" aria-hidden="true">⌄</span>
-          </summary>
-          <div class="profile-content">
-            <div class="wishes-heading">
-              <h3 data-i18n="myWishesTitle">Мої побажання</h3>
-            </div>
-            <p class="wishes-read-only" id="wishes-read-only" hidden></p>
-            <p class="wishes-empty" id="wishes-empty" hidden></p>
-            <ul class="wishes-list" id="wishes-list"></ul>
-
-            <form class="wish-form" id="wish-form">
-              <label for="wish-message" data-i18n="wishTextLabel">Що ви хотіли б отримати?</label>
-              <textarea
-                id="wish-message"
-                name="message"
-                maxlength="1000"
-                rows="3"
-                data-i18n-placeholder="wishTextPlaceholder"
-                placeholder="Напишіть побажання (необов’язково, якщо додаєте зображення)"
-              ></textarea>
-              <label class="wish-image-label" for="wish-image" data-i18n="wishImageLabel">
-                Зображення (до 10 МБ кожне, 20 МБ загалом)
-              </label>
-              <input id="wish-image" name="images" type="file" accept="image/*" multiple>
-              <button class="primary-button" type="submit" data-i18n="addWishButton">
-                Додати побажання
-              </button>
-            </form>
-          </div>
-        </details>
+        <div class="profile-cards" id="profile-cards"></div>
 
         <div class="participants-heading">
           <h2 data-i18n="participantsTitle">Учасники</h2>
