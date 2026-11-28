@@ -33,22 +33,19 @@ async function startApp() {
     return;
   }
 
-  if (!telegram?.initData) {
-    setStatus(localization.statusOpenInTelegram);
-    return;
-  }
-
   setStatus(localization.statusLoadingRooms);
 
   try {
-    const rooms = await getRooms(telegram.initData);
+    const rooms = await getRooms(telegram?.initData);
     renderRooms(rooms, localization);
     setStatus(rooms.length
       ? localization.statusRoomsReady
       : localization.statusNoRooms);
   } catch (error) {
     if (error.status === 401) {
-      setStatus(localization.statusInvalidTelegram);
+      setStatus(telegram?.initData
+        ? localization.statusInvalidTelegram
+        : localization.statusOpenInTelegram);
     } else if (error.status === 503) {
       setStatus(localization.statusServerNotConfigured);
     } else if (error instanceof TypeError) {

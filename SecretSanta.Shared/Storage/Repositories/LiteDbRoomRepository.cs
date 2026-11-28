@@ -221,7 +221,5 @@ public sealed class LiteDbRoomRepository(ILiteDatabaseAsync database, IUserRepos
         {
             throw new InvalidOperationException("The room membership could not be updated.");
         }
-
-        await users.UpdateAsync(user, cancellationToken);
     }
 }

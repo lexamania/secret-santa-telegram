@@ -7,10 +7,11 @@ export class ApiError extends Error {
 }
 
 export async function getRooms(initData) {
+  const headers = initData
+    ? { "X-Telegram-Init-Data": initData }
+    : {};
   const response = await fetch("/api/rooms", {
-    headers: {
-      "X-Telegram-Init-Data": initData,
-    },
+    headers,
   });
 
   if (!response.ok) {

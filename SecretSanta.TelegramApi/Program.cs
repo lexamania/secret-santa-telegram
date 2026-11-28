@@ -5,10 +5,9 @@ using SecretSanta.Localization.Localizers;
 using SecretSanta.Localization.Services;
 using SecretSanta.Shared.Configurations;
 using SecretSanta.Shared.Storage;
+using SecretSanta.TelegramApi.Endpoints;
 using SecretSanta.TelegramApi.Extensions;
 using SecretSanta.TelegramApi.Middleware;
-using SecretSanta.TelegramApi.Models;
-using SecretSanta.TelegramApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -30,6 +29,7 @@ builder.Services
         options => !string.IsNullOrWhiteSpace(options.Token),
         "Configuration value 'TelegramBot:Token' is required.")
     .ValidateOnStart();
+
 builder.Services.AddSingleton<ISantaDatabase>(serviceProvider =>
     new LiteDbSantaDatabase(
         serviceProvider.GetRequiredService<IOptions<TelegramBotOptions>>().Value.DatabasePath));
@@ -39,29 +39,6 @@ var app = builder.Build();
 var webRootPath = Path.Combine(AppContext.BaseDirectory, "wwwroot");
 var webRootProvider = new PhysicalFileProvider(webRootPath);
 
-app.MapGet("/api/health", () => Results.Ok(new { status = "ok" }));
-app.MapGet(
-    "/api/localization",
-    (string? language, WebAppLocalizer localizer) =>
-        Results.Ok(localizer.GetStrings(language)));
-
-app.MapGet("/api/rooms", async Task<IResult> (
-    HttpContext context,
-    RoomsService roomsService,
-    CancellationToken cancellationToken) =>
-{
-    var result = await roomsService.GetRoomsAsync(context.GetTelegramInitData(), cancellationToken);
-
-    return result.Status switch
-    {
-        ServiceResultStatus.Success => Results.Ok(result.Value),
-        ServiceResultStatus.NotFound => Results.NotFound(new { error = result.Error }),
-        ServiceResultStatus.Conflict => Results.Conflict(new { error = result.Error }),
-        ServiceResultStatus.Invalid => Results.BadRequest(new { error = result.Error }),
-        _ => throw new InvalidOperationException($"Unexpected rooms result status: {result.Status}.")
-    };
-});
-
 app.UseDefaultFiles(new DefaultFilesOptions
 {
     FileProvider = webRootProvider
@@ -70,6 +47,15 @@ app.UseStaticFiles(new StaticFileOptions
 {
     FileProvider = webRootProvider
 });
-app.UseMiddleware<TelegramInitDataMiddleware>();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseTestEndpoints();
+}
+else
+{
+    app.UseMiddleware<TelegramInitDataMiddleware>();
+    app.UseEndpoints();
+}
 
 app.Run();

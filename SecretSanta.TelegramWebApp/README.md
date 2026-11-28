@@ -30,10 +30,13 @@ From the repository root, start the ASP.NET Core host:
 dotnet run --project SecretSanta.TelegramApi
 ```
 
-Then open `http://localhost:5080`. The API project serves these frontend files
-from its `wwwroot` path, including when published. Outside Telegram the page
-displays a preview notice. Telegram Mini Apps must be served from a public
-HTTPS URL when registered for use in Telegram.
+Then open `http://localhost:5080`. In the Development environment, the page
+loads sample rooms so its layout can be previewed in a regular browser without
+Telegram. Other environments require a valid Telegram session and display a
+preview notice when opened outside Telegram. The API project serves these
+frontend files from its `wwwroot` path, including when published. Telegram
+Mini Apps must be served from a public HTTPS URL when registered for use in
+Telegram.
 
 ## Telegram integration
 
