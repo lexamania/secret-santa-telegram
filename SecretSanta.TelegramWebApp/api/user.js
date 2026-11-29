@@ -1,5 +1,16 @@
 import { requestApi } from "./request.js";
 
+export async function registerSession(initData) {
+  if (!initData) {
+    return;
+  }
+
+  await requestApi("/api/session", {
+    method: "POST",
+    initData,
+  });
+}
+
 export async function addWish(roomId, initData, message, images) {
   const formData = new FormData();
   if (message) {

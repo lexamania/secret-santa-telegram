@@ -36,6 +36,112 @@ public sealed class RoomsService(
         return ServiceResult<IReadOnlyList<RoomListItem>>.Success(rooms);
     }
 
+    public async Task<ServiceResult<RoomSearchItem>> SearchRoomAsync(
+        Guid roomId,
+        long telegramUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var room = await database.Rooms.GetByIdAsync(new RoomId(roomId), cancellationToken);
+        if (room is null)
+        {
+            return ServiceResult<RoomSearchItem>.NotFound("Room not found.");
+        }
+
+        return ServiceResult<RoomSearchItem>.Success(new RoomSearchItem(
+            room.Id.Value,
+            room.Title,
+            room.Description,
+            room.Participants.Count,
+            room.AdminTelegramUserId == telegramUserId,
+            room.SantaPlayed,
+            room.HasParticipant(telegramUserId)));
+    }
+
+    public async Task<ServiceResult<RoomDetails>> GetRoomAsync(
+        Guid roomId,
+        long telegramUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var room = await database.Rooms.GetByIdAsync(new RoomId(roomId), cancellationToken);
+        if (room is null || !room.HasParticipant(telegramUserId))
+        {
+            return ServiceResult<RoomDetails>.NotFound("Room not found.");
+        }
+
+        var participant = room.GetParticipant(telegramUserId);
+        var target = participant.TargetUserId is { } targetUserId
+            ? room.GetParticipant(targetUserId)
+            : null;
+        var details = new RoomDetails(
+            room.Id.Value,
+            room.Title,
+            room.Description,
+            room.AdminTelegramUserId == telegramUserId,
+            room.SantaPlayed,
+            room.Participants
+                .Select(candidate => new RoomParticipant(
+                    candidate.CustomName,
+                    candidate.TelegramUserId == room.AdminTelegramUserId,
+                    candidate.TelegramUserId == telegramUserId))
+                .ToList(),
+            new RoomProfile(
+                participant.CustomName,
+                participant.Username,
+                participant.Wishes
+                    .Select(wish => new RoomWish(wish.Message, wish.ImageIds))
+                    .ToList()),
+            target is null
+                ? null
+                : new RoomProfile(
+                    target.CustomName,
+                    target.Username,
+                    target.Wishes
+                        .Select(wish => new RoomWish(wish.Message, wish.ImageIds))
+                        .ToList()),
+            true);
+
+        return ServiceResult<RoomDetails>.Success(details);
+    }
+
+    public async Task<ServiceResult<bool>> JoinRoomAsync(
+        Guid roomId,
+        long telegramUserId,
+        string name,
+        CancellationToken cancellationToken = default)
+    {
+        var room = await database.Rooms.GetByIdAsync(new RoomId(roomId), cancellationToken);
+        if (room is null)
+        {
+            return ServiceResult<bool>.NotFound("Room not found.");
+        }
+        if (room.SantaPlayed)
+        {
+            return ServiceResult<bool>.Conflict("The draw has already started.");
+        }
+        if (room.HasParticipant(telegramUserId))
+        {
+            return ServiceResult<bool>.Conflict("You are already a participant.");
+        }
+        if (string.IsNullOrWhiteSpace(name) || name.Trim().Length > 4096)
+        {
+            return ServiceResult<bool>.Invalid("The room name must be between 1 and 4096 characters.");
+        }
+
+        var user = await database.Users.GetByIdAsync(telegramUserId, cancellationToken);
+        if (user is null)
+        {
+            return ServiceResult<bool>.NotFound("Telegram user not found.");
+        }
+
+        await database.Rooms.AddUserToRoomAsync(
+            telegramUserId,
+            room.Id,
+            name.Trim(),
+            cancellationToken);
+        await database.Users.EnterRoomAsync(user, room, cancellationToken);
+        return ServiceResult<bool>.Success(true);
+    }
+
     public async Task<ServiceResult<bool>> UpdateRoomAsync(
         Guid roomId,
         long telegramUserId,
@@ -139,52 +245,6 @@ public sealed class RoomsService(
 
         await Task.WhenAll(messages);
         return ServiceResult<bool>.Success(true);
-    }
-
-    public async Task<ServiceResult<RoomDetails>> GetRoomAsync(
-        Guid roomId,
-        long telegramUserId,
-        CancellationToken cancellationToken = default)
-    {
-        var room = await database.Rooms.GetByIdAsync(new RoomId(roomId), cancellationToken);
-        if (room is null || !room.HasParticipant(telegramUserId))
-        {
-            return ServiceResult<RoomDetails>.NotFound("Room not found.");
-        }
-
-        var participant = room.GetParticipant(telegramUserId);
-        var target = participant.TargetUserId is { } targetUserId
-            ? room.GetParticipant(targetUserId)
-            : null;
-        var details = new RoomDetails(
-            room.Id.Value,
-            room.Title,
-            room.Description,
-            room.AdminTelegramUserId == telegramUserId,
-            room.SantaPlayed,
-            room.Participants
-                .Select(candidate => new RoomParticipant(
-                    candidate.CustomName,
-                    candidate.TelegramUserId == room.AdminTelegramUserId,
-                    candidate.TelegramUserId == telegramUserId))
-                .ToList(),
-            new RoomProfile(
-                participant.CustomName,
-                participant.Username,
-                participant.Wishes
-                    .Select(wish => new RoomWish(wish.Message, wish.ImageIds))
-                    .ToList()),
-            target is null
-                ? null
-                : new RoomProfile(
-                    target.CustomName,
-                    target.Username,
-                    target.Wishes
-                        .Select(wish => new RoomWish(wish.Message, wish.ImageIds))
-                        .ToList()),
-            true);
-
-        return ServiceResult<RoomDetails>.Success(details);
     }
 
     public async Task<ServiceResult<bool>> AddWishAsync(

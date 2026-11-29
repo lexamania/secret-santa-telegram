@@ -6,6 +6,7 @@ using SecretSanta.TelegramApi.Extensions;
 using SecretSanta.TelegramApi.Models;
 using SecretSanta.TelegramApi.Services;
 using SecretSanta.TelegramApi.TestData;
+using SecretSanta.Shared.Storage;
 using Telegram.Bot;
 
 namespace SecretSanta.TelegramApi.Endpoints;
@@ -18,9 +19,12 @@ public static class MiniAppApi
         {
             app.MapGet("/api/health", HealthCheck);
             app.MapGet("/api/localization", GetLocalization);
+            app.MapPost("/api/session", RegisterSession);
 
             app.MapGet("/api/rooms", GetRooms);
+            app.MapGet("/api/rooms/search/{roomId:guid}", SearchRoom);
             app.MapGet("/api/rooms/{roomId:guid}", GetRoom);
+            app.MapPost("/api/rooms/{roomId:guid}/join", JoinRoom);
             app.MapPut("/api/rooms/{roomId:guid}", UpdateRoom);
             app.MapDelete("/api/rooms/{roomId:guid}", DeleteRoom);
 
@@ -38,8 +42,19 @@ public static class MiniAppApi
         {
             app.MapGet("/api/health", HealthCheck);
             app.MapGet("/api/localization", GetLocalization);
+            app.MapPost("/api/session", () => Results.Ok(new { registered = true }));
 
             app.MapGet("/api/rooms", () => Results.Ok(ApiTestData.GetRooms()));
+            app.MapGet("/api/rooms/search/{roomId:guid}", (Guid roomId) =>
+            {
+                var room = ApiTestData.GetRooms().FirstOrDefault(candidate => candidate.Id == roomId);
+                return room is null
+                    ? Results.NotFound(new { error = "Room not found." })
+                    : Results.Ok(new RoomSearchItem(room.Id, room.Title, room.Description,
+                        room.ParticipantCount, room.IsAdmin, room.DrawStarted, true));
+            });
+            app.MapPost("/api/rooms/{roomId:guid}/join", (Guid roomId, JoinRoomRequest request) =>
+                Results.Ok(new { joined = true }));
             app.MapGet("/api/rooms/{roomId:guid}", (Guid roomId) =>
                 ApiTestData.GetRoom(roomId) is { } room
                     ? Results.Ok(room)
@@ -48,12 +63,28 @@ public static class MiniAppApi
     }
 
     public sealed record UpdateRoomRequest(string? Title, string? Description);
+    public sealed record JoinRoomRequest(string Name);
 
     private static IResult HealthCheck()
         => Results.Ok(new { status = "ok" });
 
     private static IResult GetLocalization(string? language, WebAppLocalizer localizer)
         => Results.Ok(localizer.GetStrings(language));
+
+    private static async Task<IResult> RegisterSession(
+        HttpContext context,
+        ISantaDatabase database,
+        CancellationToken cancellationToken)
+    {
+        var initData = context.GetTelegramInitData();
+        await database.Users.GetOrCreateAsync(
+            initData.User.Id,
+            initData.User.Username,
+            initData.User.LanguageCode,
+            cancellationToken);
+
+        return Results.Ok(new { registered = true });
+    }
 
     private static async Task<IResult> GetRooms(
         HttpContext context,
@@ -62,6 +93,36 @@ public static class MiniAppApi
     {
         var result = await roomsService.GetRoomsAsync(
             context.GetTelegramInitData().User.Id,
+            cancellationToken);
+
+        return ToHttpResult(result);
+    }
+
+    private static async Task<IResult> SearchRoom(
+        Guid roomId,
+        HttpContext context,
+        RoomsService roomsService,
+        CancellationToken cancellationToken)
+    {
+        var result = await roomsService.SearchRoomAsync(
+            roomId,
+            context.GetTelegramInitData().User.Id,
+            cancellationToken);
+
+        return ToHttpResult(result);
+    }
+
+    private static async Task<IResult> JoinRoom(
+        Guid roomId,
+        JoinRoomRequest request,
+        HttpContext context,
+        RoomsService roomsService,
+        CancellationToken cancellationToken)
+    {
+        var result = await roomsService.JoinRoomAsync(
+            roomId,
+            context.GetTelegramInitData().User.Id,
+            request.Name,
             cancellationToken);
 
         return ToHttpResult(result);

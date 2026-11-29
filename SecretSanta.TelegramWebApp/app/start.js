@@ -1,4 +1,5 @@
 import { getLocalization } from "../api/common.js";
+import { registerSession } from "../api/user.js";
 import { initializeTelegram } from "./telegram.js";
 import { applyLocalization } from "./localization.js";
 import { showRoomPage } from "./room-page.js";
@@ -9,6 +10,14 @@ import { loadView } from "./views.js";
 export async function startApp() {
   const telegram = initializeTelegram();
   let localization;
+
+  if (telegram?.initData) {
+    try {
+      await registerSession(telegram.initData);
+    } catch {
+      setStatus("Не вдалося зареєструвати сесію Telegram.");
+    }
+  }
 
   try {
     const language = telegram?.initDataUnsafe?.user?.language_code ?? navigator.language;

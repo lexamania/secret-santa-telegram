@@ -39,6 +39,30 @@
   <data name="webapp_rooms_title" xml:space="preserve">
     <value>Мої кімнати</value>
   </data>
+  <data name="webapp_room_search_placeholder" xml:space="preserve">
+    <value>Пошук за посиланням або ID кімнати</value>
+  </data>
+  <data name="webapp_room_search_invalid" xml:space="preserve">
+    <value>Введіть повне посилання-запрошення або ID кімнати.</value>
+  </data>
+  <data name="webapp_join_room_question" xml:space="preserve">
+    <value>Приєднатися до цієї кімнати?</value>
+  </data>
+  <data name="webapp_join_room_name_placeholder" xml:space="preserve">
+    <value>Ваше ім’я в кімнаті</value>
+  </data>
+  <data name="webapp_join_room" xml:space="preserve">
+    <value>Приєднатися</value>
+  </data>
+  <data name="webapp_status_room_joined" xml:space="preserve">
+    <value>Ви приєдналися до кімнати.</value>
+  </data>
+  <data name="webapp_status_room_already_participant" xml:space="preserve">
+    <value>Ви вже є учасником цієї кімнати.</value>
+  </data>
+  <data name="webapp_status_room_join_error" xml:space="preserve">
+    <value>Не вдалося приєднатися до кімнати. Спробуйте пізніше.</value>
+  </data>
   <data name="webapp_empty_title" xml:space="preserve">
     <value>Тут починається ваша нова традиція</value>
   </data>

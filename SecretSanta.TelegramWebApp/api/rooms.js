@@ -19,6 +19,23 @@ export async function updateRoom(roomId, title, description, initData) {
   });
 }
 
+export async function searchRoom(roomId, initData) {
+  const response = await requestApi(
+    `/api/rooms/search/${encodeURIComponent(roomId)}`,
+    { initData },
+  );
+  return response.json();
+}
+
+export async function joinRoom(roomId, name, initData) {
+  return requestApi(`/api/rooms/${encodeURIComponent(roomId)}/join`, {
+    method: "POST",
+    initData,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name }),
+  });
+}
+
 export async function deleteRoom(roomId, initData) {
   return requestApi(`/api/rooms/${encodeURIComponent(roomId)}`, {
     method: "DELETE",

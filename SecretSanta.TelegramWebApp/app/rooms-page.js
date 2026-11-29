@@ -1,10 +1,13 @@
-import { deleteRoom, getRooms } from "../api/rooms.js";
+import { deleteRoom, getRooms, joinRoom, searchRoom } from "../api/rooms.js";
 import { renderRooms } from "./rooms.js";
 import { roomsErrorMessage, setStatus } from "./status.js";
 
 const boundRoomLists = new WeakSet();
+const boundSearchInputs = new WeakSet();
+let roomSearchTimer;
 
 export async function showRoomsPage(telegram, localization) {
+  bindRoomSearch(telegram, localization);
   setStatus(localization.statusLoadingRooms);
 
   try {
@@ -64,6 +67,168 @@ function bindRoomActions(telegram, localization) {
       button.disabled = false;
     }
   });
+}
+
+function bindRoomSearch(telegram, localization) {
+  const input = document.querySelector("#room-search-input");
+  if (!input || boundSearchInputs.has(input)) {
+    return;
+  }
+  boundSearchInputs.add(input);
+
+  input.addEventListener("input", () => {
+    window.clearTimeout(roomSearchTimer);
+    const query = input.value.trim();
+    if (!query) {
+      void showRoomsPage(telegram, localization);
+      return;
+    }
+    roomSearchTimer = window.setTimeout(() => {
+      void performRoomSearch(query, telegram, localization);
+    }, 250);
+  });
+
+  input.addEventListener("search", () => {
+    if (!input.value) {
+      void showRoomsPage(telegram, localization);
+    }
+  });
+}
+
+async function performRoomSearch(query, telegram, localization) {
+  const roomId = extractRoomId(query);
+  if (!roomId) {
+    setStatus(localization.roomSearchInvalid);
+    return;
+  }
+
+  setStatus(localization.statusLoadingRoom);
+  try {
+    const room = await searchRoom(roomId, telegram?.initData);
+    renderSearchRoom(room, telegram, localization);
+    setStatus(localization.statusRoomReady);
+  } catch (error) {
+    setStatus(error.status === 404
+      ? localization.statusRoomNotFound
+      : localization.statusRoomError);
+  }
+}
+
+function extractRoomId(query) {
+  const guid = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+  const direct = query.match(guid);
+  if (direct) return direct[0];
+
+  try {
+    const url = new URL(query);
+    const start = url.searchParams.get("start") ?? url.searchParams.get("room");
+    return start && /^[0-9a-f-]{36}$/i.test(start) ? start : null;
+  } catch {
+    return /^[0-9a-f-]{36}$/i.test(query) ? query : null;
+  }
+}
+
+function renderSearchRoom(room, telegram, localization) {
+  const roomsList = document.querySelector("#rooms-list");
+  const roomCount = document.querySelector("#room-count");
+  roomsList.replaceChildren();
+  roomCount.textContent = "1";
+  roomCount.setAttribute("aria-label", `1 ${localization.roomsCountOne}`);
+
+  const card = document.createElement("article");
+  card.className = "room-card room-card-search";
+  card.dataset.roomId = room.id;
+
+  const content = document.createElement(room.isParticipant ? "a" : "div");
+  content.className = "room-card-link";
+  if (room.isParticipant) {
+    content.href = `?room=${encodeURIComponent(room.id)}`;
+  }
+
+  const header = document.createElement("div");
+  header.className = "room-card-header";
+  const title = document.createElement("h3");
+  title.textContent = room.title;
+  header.append(title);
+  content.append(header);
+
+  if (room.description) {
+    const description = document.createElement("p");
+    description.className = "room-description";
+    description.textContent = room.description;
+    content.append(description);
+  }
+
+  const metadata = document.createElement("div");
+  metadata.className = "room-meta";
+  metadata.append(createSearchBadge(`${room.participantCount} ${getSearchCountLabel(room.participantCount, localization)}`));
+  if (room.isAdmin) metadata.append(createSearchBadge(localization.admin));
+  if (room.drawStarted) metadata.append(createSearchBadge(localization.drawComplete, "drawn"));
+  content.append(metadata);
+  card.append(content);
+
+  if (!room.isParticipant) {
+    const confirmation = document.createElement("div");
+    confirmation.className = "room-search-confirmation";
+
+    const question = document.createElement("p");
+    question.textContent = localization.joinRoomQuestion;
+
+    const form = document.createElement("form");
+    form.className = "room-search-join-form";
+    const input = document.createElement("input");
+    input.type = "text";
+    input.required = true;
+    input.maxLength = 4096;
+    input.name = "roomName";
+    input.placeholder = localization.joinRoomNamePlaceholder;
+
+    const joinButton = document.createElement("button");
+    joinButton.type = "submit";
+    joinButton.className = "room-search-join-button";
+    joinButton.textContent = localization.joinRoom;
+
+    form.append(input, joinButton);
+    confirmation.append(question, form);
+    card.append(confirmation);
+
+    card.addEventListener("click", (event) => {
+      if (event.target.closest("form") || event.target.closest("button")) return;
+      card.classList.toggle("room-card-joining");
+      if (card.classList.contains("room-card-joining")) input.focus();
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      joinButton.disabled = true;
+      try {
+        await joinRoom(room.id, input.value, telegram?.initData);
+        const searchInput = document.querySelector("#room-search-input");
+        if (searchInput) searchInput.value = "";
+        await showRoomsPage(telegram, localization);
+        setStatus(localization.statusRoomJoined);
+      } catch (error) {
+        setStatus(error.status === 409
+          ? localization.statusRoomAlreadyParticipant
+          : localization.statusRoomJoinError);
+        joinButton.disabled = false;
+      }
+    });
+  }
+
+  roomsList.append(card);
+}
+
+function createSearchBadge(label, modifier = "") {
+  const badge = document.createElement("span");
+  badge.className = modifier ? `room-badge ${modifier}` : "room-badge";
+  badge.textContent = label;
+  return badge;
+}
+
+function getSearchCountLabel(count, localization) {
+  const pluralCategory = new Intl.PluralRules(localization.language).select(count);
+  return localization[`participantsCount${pluralCategory[0].toUpperCase()}${pluralCategory.slice(1)}`];
 }
 
 function manageRoomErrorMessage(error, telegram, localization) {
