@@ -1,0 +1,233 @@
+:root {
+  color-scheme: light;
+  --page: #f7f5f0;
+  --surface: #fffefa;
+  --text: #202c27;
+  --muted: #737b73;
+  --line: #e8e5dc;
+  --green: #214f3a;
+  --green-soft: #e6eee6;
+  --red: #b94d42;
+  --gold: #d3a753;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 280px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 92% 9%, rgb(211 167 83 / 9%), transparent 26rem),
+    var(--page);
+  color: var(--text);
+}
+
+button,
+a {
+  color: inherit;
+  font: inherit;
+}
+
+.app {
+  width: min(100% - 40px, 520px);
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: calc(20px + var(--safe-top)) 0 calc(24px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+#page-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.topbar,
+.brand,
+.section-heading,
+.season-label,
+.status-card,
+.footer {
+  display: flex;
+  align-items: center;
+}
+
+.topbar,
+.section-heading {
+  justify-content: space-between;
+}
+
+.brand {
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px 11px 11px 4px;
+  background: var(--green);
+  color: #fffefa;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.season-label {
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.season-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 3px rgb(185 77 66 / 12%);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 15px;
+  color: var(--green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 12vw, 58px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  margin-bottom: 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.room-count {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.room-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.room-badge {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.room-badge.drawn {
+  background: #f5ead1;
+  color: #80622b;
+}
+
+.status-card {
+  gap: 10px;
+  margin-top: 20px;
+  padding: 13px 15px;
+  border: 1px solid rgb(33 79 58 / 9%);
+  border-radius: 12px;
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.status-icon {
+  flex: none;
+  color: var(--gold);
+  font-size: 16px;
+}
+
+.status-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.footer {
+  justify-content: center;
+  gap: 8px;
+  padding-top: 25px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.footer-snowflake {
+  color: var(--red);
+  font-size: 13px;
+}
+
+@media (max-width: 360px) {
+  .app {
+    width: min(100% - 32px, 520px);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-telegram-theme="light"]) {
+    color-scheme: dark;
+    --page: #18211c;
+    --surface: #202b25;
+    --text: #f1eee5;
+    --muted: #a7b0a7;
+    --line: #354139;
+    --green: #bdd9c4;
+    --green-soft: #27392e;
+    --red: #e18373;
+    --gold: #dfbd75;
+  }
+}

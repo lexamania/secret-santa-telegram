@@ -6,15 +6,32 @@ participants, and lets each participant manage their own wishes.
 
 ## Frontend files
 
-- `app.js` starts the app and coordinates page state.
-- `telegram.js` initializes the Telegram Mini App SDK and applies Telegram
+- `app.js` is the entry point. `app/start.js` loads localization
+  and dispatches to the requested page.
+- `app/rooms-page.js` loads and renders the room list.
+- `app/room-page.js` loads and renders one room.
+- `app/room-wishes.js` handles wish submission and removal in the room page.
+- `app/localization.js` applies localized strings to the document.
+- `app/status.js` centralizes status messages and API error mapping.
+- `app/views.js` loads the selected page fragment into the HTML shell.
+- `app/telegram.js` initializes the Telegram Mini App SDK and applies Telegram
   theme colors.
-- `api.js` contains shared API request helpers and error handling.
-- `rooms.js` renders the room list and links each room to its details page.
-- `room-details.js` loads the reusable profile-card template and renders room
+- `api/rooms.js` contains room list and room-details requests. The
+  details response also includes the current user's information and assigned
+  recipient when available.
+- `api/user.js` contains wish management and image retrieval requests.
+- `api/common.js` contains localization and health-check requests.
+- `api/request.js` contains shared request handling and API errors.
+- `app/rooms.js` renders the room list and links each room to its details page.
+- `app/room-details.js` loads the reusable profile-card template and renders room
   information, profiles, wishes, and participants.
-- `profile-card.html` contains the shared template used for both the current
-  participant and their assigned gift recipient.
+- `views/rooms.html` and `views/room-details.html` contain the page-specific
+  content inserted into the shared shell.
+- `views/profile-card.html` contains the shared template used for both the
+  current participant and their assigned gift recipient.
+- `styles/base.css` contains shared tokens, shell, typography, and common UI.
+- `styles/rooms.css`, `styles/room-details.css`, and
+  `styles/profile-card.css` contain styles scoped to their respective views.
 
 Add feature-specific modules (for example `wishes.js`) when those screens and
 API operations are implemented.

@@ -1,0 +1,178 @@
+.profile-card {
+  margin-bottom: 30px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.profile-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.profile-summary::-webkit-details-marker {
+  display: none;
+}
+
+.profile-summary:focus-visible {
+  border-radius: 16px;
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.profile-summary-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.profile-summary .eyebrow {
+  margin-bottom: 0;
+}
+
+.profile-name {
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.profile-username {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.profile-toggle-icon {
+  flex: none;
+  color: var(--green);
+  font-size: 22px;
+  transition: transform 140ms ease;
+}
+
+.profile-card[open] .profile-toggle-icon {
+  transform: rotate(180deg);
+}
+
+.profile-content {
+  padding: 0 18px 18px;
+}
+
+.wishes-heading {
+  margin-bottom: 10px;
+}
+
+.wishes-heading h3 {
+  margin-bottom: 0;
+  font-size: 18px;
+}
+
+.wishes-empty,
+.wishes-read-only {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.wishes-list {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.wish-item {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.wish-message {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.wish-image {
+  width: min(100%, 240px);
+  max-height: 280px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.text-button {
+  justify-self: start;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.wish-form {
+  display: grid;
+  gap: 9px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.wish-form label {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.wish-form textarea {
+  width: 100%;
+  min-height: 78px;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.wish-form textarea:focus-visible,
+.wish-form input:focus-visible,
+.primary-button:focus-visible,
+.text-button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.wish-form input[type="file"] {
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.primary-button {
+  justify-self: start;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.primary-button:disabled,
+.text-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}

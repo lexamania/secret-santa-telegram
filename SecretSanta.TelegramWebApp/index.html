@@ -9,7 +9,10 @@
       content="Зберіть близьких для свята, сповненого теплих зустрічей і продуманих сюрпризів."
     >
     <title>Таємний Санта</title>
-    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./styles/base.css">
+    <link rel="stylesheet" href="./styles/rooms.css">
+    <link rel="stylesheet" href="./styles/room-details.css">
+    <link rel="stylesheet" href="./styles/profile-card.css">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <script type="module" src="./app.js"></script>
   </head>
@@ -26,55 +29,7 @@
         </span>
       </header>
 
-      <section class="welcome" aria-labelledby="welcome-title">
-        <p class="eyebrow" data-i18n="heroEyebrow">Трохи святкової магії</p>
-        <h1 id="welcome-title">
-          <span data-i18n="heroTitleFirstLine">Час дарувати</span><br>
-          <span data-i18n="heroTitleSecondLine">і дивувати</span>
-          <span class="title-sparkle" aria-hidden="true">✳</span>
-        </h1>
-        <p class="welcome-copy" data-i18n="welcomeCopy">
-          Зберіть близьких для свята, сповненого теплих зустрічей і продуманих сюрпризів.
-        </p>
-      </section>
-
-      <section class="room-details-section" id="room-details" aria-labelledby="room-title" hidden>
-        <a class="back-link" href="./" data-i18n="backToRooms">← До кімнат</a>
-        <p class="eyebrow" data-i18n="roomDetailsEyebrow">Ваше святкування</p>
-        <h1 class="room-details-title" id="room-title"></h1>
-        <p class="room-details-description" id="room-description"></p>
-        <div class="room-meta room-details-meta" id="room-details-meta"></div>
-        <div class="profile-cards" id="profile-cards"></div>
-
-        <div class="participants-heading">
-          <h2 data-i18n="participantsTitle">Учасники</h2>
-          <span class="room-count" id="room-participant-count"></span>
-        </div>
-        <ul class="participants-list" id="participants-list"></ul>
-      </section>
-
-      <section class="rooms-section" id="rooms-section" aria-labelledby="rooms-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow" data-i18n="roomsEyebrow">Ваші святкування</p>
-            <h2 id="rooms-title" data-i18n="roomsTitle">Мої кімнати</h2>
-          </div>
-          <span class="room-count" id="room-count" aria-label="0 кімнат">0</span>
-        </div>
-
-        <div class="rooms-list" id="rooms-list" aria-live="polite">
-          <div class="empty-card" id="empty-rooms">
-            <div class="gift-illustration" aria-hidden="true">
-              <span class="gift-ribbon"></span>
-              <span class="gift-bow"></span>
-            </div>
-            <h3 data-i18n="emptyTitle">Тут починається ваша нова традиція</h3>
-            <p data-i18n="emptyDescription">
-              Кімнати з’являться тут, щойно ви приєднаєтеся до однієї або створите власну.
-            </p>
-          </div>
-        </div>
-      </section>
+      <div id="page-content"></div>
 
       <aside class="status-card" aria-live="polite">
         <span class="status-icon" aria-hidden="true">✦</span>

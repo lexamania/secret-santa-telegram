@@ -1,8 +1,8 @@
-const roomsList = document.querySelector("#rooms-list");
-const roomCount = document.querySelector("#room-count");
-const emptyRooms = document.querySelector("#empty-rooms");
-
 export function renderRooms(rooms, localization) {
+  const roomsList = document.querySelector("#rooms-list");
+  const roomCount = document.querySelector("#room-count");
+  const emptyRooms = document.querySelector("#empty-rooms");
+
   roomsList.replaceChildren();
   roomCount.textContent = String(rooms.length);
   roomCount.setAttribute(

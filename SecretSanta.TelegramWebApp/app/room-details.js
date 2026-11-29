@@ -1,13 +1,10 @@
-import { getImage } from "./api.js";
+import { getImage } from "../api/user.js";
 
-const detailsSection = document.querySelector("#room-details");
-const roomsSection = document.querySelector("#rooms-section");
-const welcomeSection = document.querySelector(".welcome");
 const imageObjectUrls = new Set();
 let profileCards;
 
 export async function initializeProfileCards(localization) {
-  const response = await fetch(new URL("./profile-card.html", import.meta.url));
+  const response = await fetch(new URL("../views/profile-card.html", import.meta.url));
   if (!response.ok) {
     throw new Error(`Could not load profile card template (${response.status}).`);
   }
@@ -55,9 +52,7 @@ export async function initializeProfileCards(localization) {
 }
 
 export function showRoomDetailsView() {
-  welcomeSection.hidden = true;
-  roomsSection.hidden = true;
-  detailsSection.hidden = false;
+  document.querySelector("#room-details").hidden = false;
 }
 
 export async function renderRoomDetails(room, localization, initData) {

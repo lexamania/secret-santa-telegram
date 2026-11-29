@@ -1,0 +1,166 @@
+.welcome {
+  padding: 66px 0 40px;
+}
+
+.welcome-copy {
+  max-width: 350px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.title-sparkle {
+  display: inline-block;
+  margin-left: 9px;
+  color: var(--gold);
+  font-family: sans-serif;
+  font-size: 21px;
+  vertical-align: top;
+}
+
+.rooms-section {
+  flex: 1;
+}
+
+.rooms-list {
+  display: grid;
+  gap: 12px;
+}
+
+.section-heading {
+  margin-bottom: 16px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 5px;
+}
+
+.empty-card {
+  min-height: 250px;
+  padding: 28px 20px 30px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  text-align: center;
+  box-shadow: 0 12px 30px rgb(32 44 39 / 3%);
+}
+
+.room-card {
+  display: block;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 8px 20px rgb(32 44 39 / 3%);
+  text-decoration: none;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.room-card:focus-visible,
+.room-card:hover {
+  box-shadow: 0 12px 24px rgb(32 44 39 / 8%);
+  transform: translateY(-1px);
+}
+
+.room-card:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.room-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.room-card h3 {
+  margin-bottom: 7px;
+}
+
+.room-description {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.empty-card p {
+  max-width: 300px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.gift-illustration {
+  position: relative;
+  width: 70px;
+  height: 65px;
+  margin: 0 auto 20px;
+}
+
+.gift-illustration::before {
+  position: absolute;
+  right: 6px;
+  bottom: 1px;
+  left: 6px;
+  height: 43px;
+  border-radius: 7px 7px 10px 10px;
+  background: var(--red);
+  content: "";
+}
+
+.gift-illustration::after {
+  position: absolute;
+  top: 17px;
+  right: 2px;
+  left: 2px;
+  height: 10px;
+  border-radius: 4px;
+  background: #d96d5d;
+  content: "";
+}
+
+.gift-ribbon {
+  position: absolute;
+  z-index: 1;
+  top: 17px;
+  bottom: 1px;
+  left: 29px;
+  width: 12px;
+  background: var(--gold);
+}
+
+.gift-bow {
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  left: 22px;
+  width: 26px;
+  height: 15px;
+  border: 4px solid var(--gold);
+  border-radius: 50% 50% 4px 50%;
+  transform: rotate(12deg);
+}
+
+.gift-bow::after {
+  position: absolute;
+  top: -4px;
+  left: 8px;
+  width: 22px;
+  height: 15px;
+  border: 4px solid var(--gold);
+  border-radius: 50% 50% 50% 4px;
+  content: "";
+  transform: rotate(-24deg);
+}
+
+@media (max-width: 360px) {
+  .welcome {
+    padding-top: 52px;
+  }
+}
