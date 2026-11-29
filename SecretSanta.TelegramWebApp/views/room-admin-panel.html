@@ -1,0 +1,26 @@
+<details class="room-admin-details" id="room-admin-details">
+  <summary data-i18n="adminPanelTitle">Панель адміністратора</summary>
+  <div class="room-admin-content">
+    <button class="primary-button room-admin-edit-button" id="edit-room-button" type="button" data-i18n="editRoom">Редагувати кімнату</button>
+    <form class="room-edit-form" id="room-edit-form" hidden>
+      <label for="room-edit-title" data-i18n="roomTitleLabel">Назва кімнати</label>
+      <input id="room-edit-title" name="title" type="text" maxlength="4096" required>
+      <label for="room-edit-description" data-i18n="roomDescriptionLabel">Опис кімнати</label>
+      <textarea id="room-edit-description" name="description" maxlength="4096" rows="3"></textarea>
+      <div class="room-admin-actions">
+        <button class="primary-button" type="submit" data-i18n="updateRoom">Оновити</button>
+        <button class="text-button room-admin-cancel-button" id="cancel-edit-room-button" type="button" data-i18n="cancel">Скасувати</button>
+      </div>
+    </form>
+    <div class="room-admin-draw">
+      <button class="primary-button" id="start-santa-button" type="button" data-i18n="startSanta">Розпочати жеребкування</button>
+      <div class="room-admin-draw-confirmation" id="start-santa-confirmation" hidden>
+        <p data-i18n="confirmStartSanta">Розпочати жеребкування зараз? Учасники отримають імена своїх отримувачів у Telegram.</p>
+        <button class="primary-button" id="confirm-start-santa-button" type="button" data-i18n="confirm">Підтвердити</button>
+        <button class="text-button room-admin-cancel-button" id="cancel-start-santa-button" type="button" data-i18n="cancel">Скасувати</button>
+      </div>
+      <p id="start-santa-note" data-i18n="santaNotEnoughParticipants" hidden>Для жеребкування потрібно щонайменше двоє учасників.</p>
+      <p id="santa-started-note" data-i18n="santaAlreadyStarted" hidden>Жеребкування вже проведено.</p>
+    </div>
+  </div>
+</details>

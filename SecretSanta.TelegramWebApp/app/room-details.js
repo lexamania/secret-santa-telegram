@@ -56,20 +56,67 @@ export function showRoomDetailsView() {
 }
 
 export async function renderRoomDetails(room, localization, initData) {
+  revokeWishImageUrls();
+  renderRoomHeader(room);
+  renderAdminPanel(room);
+  renderProfiles(room);
+  renderRoomMetadata(room, localization);
+  renderParticipants(room.participants, localization);
+
+  const myWishesFailed = await renderMyWishes(room, localization, initData);
+  const targetWishesFailed = await renderTargetWishes(room, localization, initData);
+  return myWishesFailed || targetWishesFailed;
+}
+
+function revokeWishImageUrls() {
   for (const objectUrl of imageObjectUrls) {
     URL.revokeObjectURL(objectUrl);
   }
   imageObjectUrls.clear();
+}
 
+function renderRoomHeader(room) {
   document.querySelector("#room-title").textContent = room.title;
   document.querySelector("#room-description").textContent = room.description;
   document.querySelector("#room-participant-count").textContent = String(room.participants.length);
+}
+
+function renderAdminPanel(room) {
+  const adminPanel = document.querySelector("#room-admin-panel");
+  adminPanel.hidden = !room.isAdmin;
+  if (!room.isAdmin) {
+    return;
+  }
+
+  const form = document.querySelector("#room-edit-form");
+  const editButton = document.querySelector("#edit-room-button");
+  form.elements.title.defaultValue = room.title;
+  form.elements.description.defaultValue = room.description;
+  form.elements.title.value = room.title;
+  form.elements.description.value = room.description;
+  form.hidden = true;
+  editButton.hidden = false;
+
+  const startButton = document.querySelector("#start-santa-button");
+  const startConfirmation = document.querySelector("#start-santa-confirmation");
+  const notEnoughParticipants = document.querySelector("#start-santa-note");
+  const alreadyStarted = document.querySelector("#santa-started-note");
+  startButton.hidden = room.drawStarted;
+  startButton.disabled = room.participants.length < 2;
+  startConfirmation.hidden = true;
+  notEnoughParticipants.hidden = room.drawStarted || room.participants.length >= 2;
+  alreadyStarted.hidden = !room.drawStarted;
+}
+
+function renderProfiles(room) {
   renderProfile(profileCards.me, room.me);
   profileCards.target.hidden = !room.myTarget;
   if (room.myTarget) {
     renderProfile(profileCards.target, room.myTarget);
   }
+}
 
+function renderRoomMetadata(room, localization) {
   const metadata = document.querySelector("#room-details-meta");
   metadata.replaceChildren();
   if (room.isAdmin) {
@@ -78,10 +125,12 @@ export async function renderRoomDetails(room, localization, initData) {
   if (room.drawStarted) {
     metadata.append(createBadge(localization.drawComplete, "drawn"));
   }
+}
 
+function renderParticipants(roomParticipants, localization) {
   const participants = document.querySelector("#participants-list");
   participants.replaceChildren();
-  for (const participant of room.participants) {
+  for (const participant of roomParticipants) {
     const item = document.createElement("li");
     item.className = "participant-item";
 
@@ -99,7 +148,9 @@ export async function renderRoomDetails(room, localization, initData) {
 
     participants.append(item);
   }
+}
 
+async function renderMyWishes(room, localization, initData) {
   const myCard = profileCards.me;
   const wishes = myCard.querySelector("[data-profile-wishes-list]");
   const emptyWishes = myCard.querySelector("[data-profile-empty]");
@@ -111,7 +162,7 @@ export async function renderRoomDetails(room, localization, initData) {
   readOnlyMessage.textContent = localization.wishesReadOnly;
   readOnlyMessage.hidden = room.canManageWishes;
 
-  let imageLoadFailed = await renderWishes(
+  return renderWishes(
     wishes,
     emptyWishes,
     room.me.wishes,
@@ -120,24 +171,25 @@ export async function renderRoomDetails(room, localization, initData) {
     localization,
     room.canManageWishes,
   );
+}
 
+async function renderTargetWishes(room, localization, initData) {
   const targetWishes = profileCards.target.querySelector("[data-profile-wishes-list]");
   const targetWishesEmpty = profileCards.target.querySelector("[data-profile-empty]");
-  if (room.myTarget) {
-    imageLoadFailed = await renderWishes(
-      targetWishes,
-      targetWishesEmpty,
-      room.myTarget.wishes,
-      localization.targetWishesEmpty,
-      initData,
-      localization,
-    ) || imageLoadFailed;
-  } else {
+  if (!room.myTarget) {
     targetWishes.replaceChildren();
     targetWishesEmpty.hidden = true;
+    return false;
   }
 
-  return imageLoadFailed;
+  return renderWishes(
+    targetWishes,
+    targetWishesEmpty,
+    room.myTarget.wishes,
+    localization.targetWishesEmpty,
+    initData,
+    localization,
+  );
 }
 
 async function renderWishes(

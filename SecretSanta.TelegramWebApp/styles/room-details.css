@@ -30,6 +30,146 @@
   margin-bottom: 34px;
 }
 
+.room-admin-panel {
+  margin: -14px 0 30px;
+}
+
+.room-admin-panel[hidden] {
+  display: none;
+}
+
+.room-admin-details {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.room-admin-details > summary {
+  padding: 14px 16px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.room-admin-details > summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.room-admin-content {
+  display: grid;
+  gap: 20px;
+  padding: 0 16px 16px;
+}
+
+.room-edit-form[hidden],
+.room-admin-draw-confirmation[hidden] {
+  display: none;
+}
+
+.room-admin-edit-button,
+.room-admin-draw > .primary-button {
+  width: 100%;
+  justify-self: stretch;
+}
+
+.room-edit-form {
+  display: grid;
+  gap: 9px;
+}
+
+.room-edit-form label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.room-edit-form input,
+.room-edit-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.room-edit-form input:focus-visible,
+.room-edit-form textarea:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.room-admin-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.room-admin-actions .text-button {
+  justify-self: end;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.room-admin-actions .primary-button {
+  justify-self: start;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.room-admin-cancel-button {
+  color: var(--muted);
+}
+
+.room-admin-draw {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.room-admin-draw p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.room-admin-draw [hidden] {
+  display: none;
+}
+
+.room-admin-draw-confirmation {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.room-admin-draw-confirmation p {
+  grid-column: 1 / -1;
+}
+
+.room-admin-draw-confirmation .room-admin-cancel-button {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+}
+
+.room-admin-draw-confirmation .primary-button {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: start;
+}
+
 .participants-heading {
   display: flex;
   align-items: center;

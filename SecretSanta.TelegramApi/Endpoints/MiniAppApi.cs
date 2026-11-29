@@ -21,11 +21,15 @@ public static class MiniAppApi
 
             app.MapGet("/api/rooms", GetRooms);
             app.MapGet("/api/rooms/{roomId:guid}", GetRoom);
+            app.MapPut("/api/rooms/{roomId:guid}", UpdateRoom);
+            app.MapDelete("/api/rooms/{roomId:guid}", DeleteRoom);
 
             app.MapPost("/api/rooms/{roomId:guid}/me/wishes", AddWish)
                 .DisableAntiforgery()
                 .WithMetadata(new RequestSizeLimitAttribute(21 * 1024 * 1024));
             app.MapDelete("/api/rooms/{roomId:guid}/me/wishes/{wishIndex:int}", RemoveWish);
+
+            app.MapPost("/api/rooms/{roomId:guid}/start-santa", StartSanta);
 
             app.MapGet("/api/images", GetImage);
         }
@@ -42,6 +46,8 @@ public static class MiniAppApi
                     : Results.NotFound(new { error = "Room not found." }));
         }
     }
+
+    public sealed record UpdateRoomRequest(string? Title, string? Description);
 
     private static IResult HealthCheck()
         => Results.Ok(new { status = "ok" });
@@ -75,6 +81,53 @@ public static class MiniAppApi
         return ToHttpResult(result);
     }
 
+    private static async Task<IResult> UpdateRoom(
+        Guid roomId,
+        UpdateRoomRequest request,
+        HttpContext context,
+        RoomsService roomsService,
+        CancellationToken cancellationToken)
+    {
+        var result = await roomsService.UpdateRoomAsync(
+            roomId,
+            context.GetTelegramInitData().User.Id,
+            request.Title,
+            request.Description,
+            cancellationToken);
+
+        return ToHttpResult(result);
+    }
+
+    private static async Task<IResult> DeleteRoom(
+        Guid roomId,
+        HttpContext context,
+        RoomsService roomsService,
+        CancellationToken cancellationToken)
+    {
+        var result = await roomsService.DeleteRoomAsync(
+            roomId,
+            context.GetTelegramInitData().User.Id,
+            cancellationToken);
+
+        return ToHttpResult(result);
+    }
+
+    private static async Task<IResult> StartSanta(
+        Guid roomId,
+        HttpContext context,
+        RoomsService roomsService,
+        CancellationToken cancellationToken)
+    {
+        var initData = context.GetTelegramInitData();
+        var result = await roomsService.StartSantaAsync(
+            roomId,
+            initData.User.Id,
+            initData.User.LanguageCode,
+            cancellationToken);
+
+        return ToHttpResult(result);
+    }
+
     private static async Task<IResult> AddWish(
         Guid roomId,
         HttpContext context,
@@ -93,6 +146,7 @@ public static class MiniAppApi
                 message,
                 cancellationToken);
         }
+
         else if (uploadedImages.Count > 10
                  || uploadedImages.Sum(image => image.Length) > 20 * 1024 * 1024
                  || uploadedImages.Any(image =>

@@ -18,15 +18,22 @@ public static class ApiTestData
             "Family Gift Exchange",
             "Bring a thoughtful gift and enjoy the evening together.",
             6,
-            false,
+            true,
             true),
         new(
             Guid.Parse("a4dd2b11-b0b8-4717-9c0a-f6af6b0bd203"),
             "Friends",
             string.Empty,
+            4,
+            false,
+            false),
+        new(
+            Guid.Parse("a4dd2b11-b0b8-4717-9c0a-f6af6b0bd204"),
+            "Soul mates",
+            "Bring a thoughtful gift and enjoy the evening together.",
             3,
             false,
-            false)
+            true)
     ];
 
     public static IReadOnlyList<RoomListItem> GetRooms() => Rooms;

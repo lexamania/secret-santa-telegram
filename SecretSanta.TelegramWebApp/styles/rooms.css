@@ -47,25 +47,34 @@
 }
 
 .room-card {
-  display: block;
-  padding: 18px;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
   box-shadow: 0 8px 20px rgb(32 44 39 / 3%);
-  text-decoration: none;
   transition: transform 140ms ease, box-shadow 140ms ease;
 }
 
-.room-card:focus-visible,
 .room-card:hover {
   box-shadow: 0 12px 24px rgb(32 44 39 / 8%);
   transform: translateY(-1px);
 }
 
-.room-card:focus-visible {
+.room-card-link:focus-visible {
+  border-radius: 16px;
   outline: 2px solid var(--green);
-  outline-offset: 3px;
+  outline-offset: -3px;
+}
+
+.room-card-link {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  padding: 18px;
+  color: inherit;
+  text-decoration: none;
 }
 
 .room-card-header {
@@ -77,6 +86,119 @@
 
 .room-card h3 {
   margin-bottom: 7px;
+}
+
+.room-delete-button {
+  flex: none;
+  width: 64px;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--red);
+  color: #f3f3f3;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.room-delete-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--red) 82%, #000);
+}
+
+.room-delete-button:active:not(:disabled) {
+  background: color-mix(in srgb, var(--red) 72%, #000);
+}
+
+.room-delete-icon {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.room-delete-button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.room-delete-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.room-card-link[hidden],
+.room-delete-button[hidden],
+.room-delete-confirmation[hidden] {
+  display: none;
+}
+
+.room-card-confirming-delete {
+  border-color: var(--red);
+  background: color-mix(in srgb, var(--red) 7%, var(--surface));
+}
+
+.room-delete-confirmation {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px;
+}
+
+.room-delete-confirmation p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.room-delete-confirmation-actions {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.room-delete-confirmation-actions .text-button {
+  color: var(--muted);
+  grid-column: 2;
+  justify-self: end;
+}
+
+.room-delete-confirm-button {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--red);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.room-delete-confirm-button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.room-delete-confirm-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }
 
 .room-description {

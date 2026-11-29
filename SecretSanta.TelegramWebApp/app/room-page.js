@@ -5,11 +5,13 @@ import {
   showRoomDetailsView,
 } from "./room-details.js";
 import { initializeWishControls } from "./room-wishes.js";
+import { initializeRoomAdmin } from "./room-admin.js";
 import { roomErrorMessage, setStatus } from "./status.js";
 
 export async function showRoomPage(roomId, telegram, localization) {
   try {
     await initializeProfileCards(localization);
+    await initializeRoomAdmin(roomId, telegram, localization);
   } catch {
     setStatus(localization.statusRoomError);
     return;

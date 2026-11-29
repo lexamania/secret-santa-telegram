@@ -1,7 +1,9 @@
+using SecretSanta.Localization.Localizers;
 using SecretSanta.Shared.Extensions;
 using SecretSanta.Shared.Models;
 using SecretSanta.Shared.Storage;
 using SecretSanta.Shared.Storage.Entities;
+using SecretSanta.Shared.Utils;
 using SecretSanta.TelegramApi.Attributes;
 using SecretSanta.TelegramApi.Models;
 using Telegram.Bot;
@@ -10,7 +12,10 @@ using Telegram.Bot.Types;
 namespace SecretSanta.TelegramApi.Services;
 
 [RequiredService(InjectionType.Singleton)]
-public sealed class RoomsService(ISantaDatabase database, ITelegramBotClient telegramBot)
+public sealed class RoomsService(
+    ISantaDatabase database,
+    ITelegramBotClient telegramBot,
+    WebAppLocalizer localizer)
 {
     private const int MaxWishMessageLength = 1000;
 
@@ -29,6 +34,111 @@ public sealed class RoomsService(ISantaDatabase database, ITelegramBotClient tel
             .ToList();
 
         return ServiceResult<IReadOnlyList<RoomListItem>>.Success(rooms);
+    }
+
+    public async Task<ServiceResult<bool>> UpdateRoomAsync(
+        Guid roomId,
+        long telegramUserId,
+        string? title,
+        string? description,
+        CancellationToken cancellationToken = default)
+    {
+        var room = await database.Rooms.GetByIdAsync(new RoomId(roomId), cancellationToken);
+        if (room is null || room.AdminTelegramUserId != telegramUserId)
+        {
+            return ServiceResult<bool>.NotFound("Room not found.");
+        }
+
+        if (string.IsNullOrWhiteSpace(title) || title.Length > 4096)
+        {
+            return ServiceResult<bool>.Invalid("Room title must be between 1 and 4096 characters.");
+        }
+        if (description is null || description.Length > 4096)
+        {
+            return ServiceResult<bool>.Invalid("Room description must be 4096 characters or fewer.");
+        }
+
+        room.Title = title;
+        room.Description = description;
+        await database.Rooms.UpdateAsync(room, cancellationToken);
+        return ServiceResult<bool>.Success(true);
+    }
+
+    public async Task<ServiceResult<bool>> DeleteRoomAsync(
+        Guid roomId,
+        long telegramUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var room = await database.Rooms.GetByIdAsync(new RoomId(roomId), cancellationToken);
+        if (room is null || room.AdminTelegramUserId != telegramUserId)
+        {
+            return ServiceResult<bool>.NotFound("Room not found.");
+        }
+
+        await database.Rooms.DeleteAsync(room.Id, cancellationToken);
+        return ServiceResult<bool>.Success(true);
+    }
+
+    public async Task<ServiceResult<bool>> StartSantaAsync(
+        Guid roomId,
+        long telegramUserId,
+        string? language,
+        CancellationToken cancellationToken = default)
+    {
+        var room = await database.Rooms.GetByIdAsync(new RoomId(roomId), cancellationToken);
+        if (room is null || room.AdminTelegramUserId != telegramUserId)
+        {
+            return ServiceResult<bool>.NotFound("Room not found.");
+        }
+
+        if (room.SantaPlayed)
+        {
+            return ServiceResult<bool>.Conflict("The draw has already started.");
+        }
+        if (room.Participants.Count < 2)
+        {
+            return ServiceResult<bool>.Invalid("At least two participants are required.");
+        }
+
+        var participants = room.Participants;
+        var shuffledTargets = RandomUtility.GetShuffledUniqueIndexRange(participants.Count);
+        for (var index = 0; index < participants.Count; index++)
+        {
+            participants[index].TargetUserId =
+                participants[shuffledTargets[index]].TelegramUserId;
+        }
+
+        room.SantaPlayed = true;
+        await database.Rooms.UpdateAsync(room, cancellationToken);
+
+        // Todo: MessageBuilder ot call via TGBOT or something like that
+        var strings = localizer.GetStrings(language);
+        var messages = participants.Select(participant =>
+        {
+            var target = participants.FirstOrDefault(candidate =>
+                candidate.TelegramUserId == participant.TargetUserId)
+                ?? throw new InvalidOperationException("The draw assigned an unknown participant.");
+            var targetName = string.IsNullOrWhiteSpace(target.Username)
+                ? target.CustomName
+                : $"{target.CustomName} (@{target.Username})";
+            var message = $"{strings["santaNotificationIntro"]} \"{room.Title}\": {targetName}";
+            var wishes = target.Wishes
+                .Where(wish => !string.IsNullOrWhiteSpace(wish.Message))
+                .Select(wish => $"• {wish.Message}");
+            var wishList = string.Join('\n', wishes);
+            if (wishList.Length > 0)
+            {
+                message += $"\n\n{strings["santaNotificationWishes"]}\n{wishList}";
+            }
+
+            return telegramBot.SendMessage(
+                participant.TelegramUserId,
+                message,
+                cancellationToken: CancellationToken.None);
+        });
+
+        await Task.WhenAll(messages);
+        return ServiceResult<bool>.Success(true);
     }
 
     public async Task<ServiceResult<RoomDetails>> GetRoomAsync(

@@ -1,8 +1,10 @@
 # Secret Santa Telegram Mini App
 
 The Mini App frontend is built with plain HTML, CSS, and JavaScript. It has no
-build step or package dependencies. It lists rooms, shows room information and
-participants, and lets each participant manage their own wishes.
+build step or package dependencies. It lists rooms, lets admins remove rooms
+from the list and edit rooms or start the draw from each room's admin panel,
+shows room information and participants, and lets each participant manage
+their own wishes.
 
 ## Frontend files
 
@@ -16,19 +18,22 @@ participants, and lets each participant manage their own wishes.
 - `app/views.js` loads the selected page fragment into the HTML shell.
 - `app/telegram.js` initializes the Telegram Mini App SDK and applies Telegram
   theme colors.
-- `api/rooms.js` contains room list and room-details requests. The
-  details response also includes the current user's information and assigned
-  recipient when available.
+- `api/rooms.js` contains room list, room edit/removal, and room-details
+  requests. The details response also includes the current user's information
+  and assigned recipient when available.
 - `api/user.js` contains wish management and image retrieval requests.
 - `api/common.js` contains localization and health-check requests.
 - `api/request.js` contains shared request handling and API errors.
 - `app/rooms.js` renders the room list and links each room to its details page.
-- `app/room-details.js` loads the reusable profile-card template and renders room
-  information, profiles, wishes, and participants.
+- `app/room-details.js` renders room information, profiles, wishes, and
+  participants. `app/room-admin.js` loads the admin-panel fragment and handles
+  editing and draw actions.
 - `views/rooms.html` and `views/room-details.html` contain the page-specific
   content inserted into the shared shell.
 - `views/profile-card.html` contains the shared template used for both the
   current participant and their assigned gift recipient.
+- `views/room-admin-panel.html` contains the room admin panel, loaded separately
+  into the room details view.
 - `styles/base.css` contains shared tokens, shell, typography, and common UI.
 - `styles/rooms.css`, `styles/room-details.css`, and
   `styles/profile-card.css` contain styles scoped to their respective views.
@@ -72,10 +77,12 @@ other participants' private wish/target data. Wishes can contain text and an
 image. Uploaded images are sent to the user's Telegram chat so the Bot API can
 return a Telegram `file_id`; only that ID is stored with the wish. The API
 retrieves the image from Telegram when displaying the wish.
-The local API
-defaults to the same LiteDB file as the bot; set `LiteDb__DatabasePath` to
-override it. Development sample rooms are read-only previews; wish changes
-require an authenticated Telegram session.
+The local API defaults to the same LiteDB file as the bot; set
+`LiteDb__DatabasePath` to override it. Starting a draw assigns a different
+participant to every user and sends each participant their recipient and
+available text wishes through Telegram. Development sample rooms are read-only
+previews; wish changes and admin room management require an authenticated
+Telegram session.
 
 Mini App text is stored in `SecretSanta.Localization/Resources/WebAppContent.resx`
 and loaded from `/api/localization`. Ukrainian is the current supported and

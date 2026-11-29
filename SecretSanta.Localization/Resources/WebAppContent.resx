@@ -96,6 +96,66 @@
   <data name="webapp_admin" xml:space="preserve">
     <value>Адміністратор</value>
   </data>
+  <data name="webapp_admin_panel_title" xml:space="preserve">
+    <value>Панель адміністратора</value>
+  </data>
+  <data name="webapp_edit_room" xml:space="preserve">
+    <value>Редагувати кімнату</value>
+  </data>
+  <data name="webapp_remove_room" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="webapp_room_title_label" xml:space="preserve">
+    <value>Назва кімнати</value>
+  </data>
+  <data name="webapp_room_description_label" xml:space="preserve">
+    <value>Опис кімнати</value>
+  </data>
+  <data name="webapp_update_room" xml:space="preserve">
+    <value>Оновити</value>
+  </data>
+  <data name="webapp_cancel" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="webapp_confirm" xml:space="preserve">
+    <value>Підтвердити</value>
+  </data>
+  <data name="webapp_confirm_remove_room" xml:space="preserve">
+    <value>Видалити кімнату? Цю дію не можна скасувати.</value>
+  </data>
+  <data name="webapp_status_room_updated" xml:space="preserve">
+    <value>Дані кімнати оновлено.</value>
+  </data>
+  <data name="webapp_status_room_removed" xml:space="preserve">
+    <value>Кімнату видалено.</value>
+  </data>
+  <data name="webapp_status_room_manage_error" xml:space="preserve">
+    <value>Не вдалося змінити кімнату. Перевірте дані та спробуйте ще раз.</value>
+  </data>
+  <data name="webapp_start_santa" xml:space="preserve">
+    <value>Розпочати жеребкування</value>
+  </data>
+  <data name="webapp_confirm_start_santa" xml:space="preserve">
+    <value>Розпочати жеребкування зараз? Учасники отримають імена своїх отримувачів у Telegram.</value>
+  </data>
+  <data name="webapp_status_starting_santa" xml:space="preserve">
+    <value>Проводимо жеребкування та надсилаємо результати…</value>
+  </data>
+  <data name="webapp_status_santa_started" xml:space="preserve">
+    <value>Жеребкування проведено, учасникам надіслано їхніх отримувачів.</value>
+  </data>
+  <data name="webapp_santa_already_started" xml:space="preserve">
+    <value>Жеребкування вже проведено.</value>
+  </data>
+  <data name="webapp_santa_not_enough_participants" xml:space="preserve">
+    <value>Для жеребкування потрібно щонайменше двоє учасників.</value>
+  </data>
+  <data name="webapp_santa_notification_intro" xml:space="preserve">
+    <value>Ваш отримувач подарунка в кімнаті</value>
+  </data>
+  <data name="webapp_santa_notification_wishes" xml:space="preserve">
+    <value>Побажання отримувача:</value>
+  </data>
   <data name="webapp_draw_complete" xml:space="preserve">
     <value>Розподіл завершено</value>
   </data>

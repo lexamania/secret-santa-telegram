@@ -10,6 +10,29 @@ export async function getRooms(initData) {
   return rooms;
 }
 
+export async function updateRoom(roomId, title, description, initData) {
+  return requestApi(`/api/rooms/${encodeURIComponent(roomId)}`, {
+    method: "PUT",
+    initData,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title, description }),
+  });
+}
+
+export async function deleteRoom(roomId, initData) {
+  return requestApi(`/api/rooms/${encodeURIComponent(roomId)}`, {
+    method: "DELETE",
+    initData,
+  });
+}
+
+export async function startSanta(roomId, initData) {
+  return requestApi(`/api/rooms/${encodeURIComponent(roomId)}/start-santa`, {
+    method: "POST",
+    initData,
+  });
+}
+
 export async function getRoom(roomId, initData) {
   const response = await requestApi(
     `/api/rooms/${encodeURIComponent(roomId)}`,
