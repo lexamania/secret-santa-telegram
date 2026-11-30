@@ -6,6 +6,7 @@ using SecretSanta.Shared.Storage.Interfaces;
 using SecretSanta.Shared.Utils;
 using SecretSanta.TelegramApi.Attributes;
 using SecretSanta.TelegramApi.Models;
+
 using Telegram.Bot;
 using Telegram.Bot.Types;
 
@@ -36,6 +37,39 @@ public sealed class RoomsService(
         return ServiceResult<IReadOnlyList<RoomListItem>>.Success(rooms);
     }
 
+    public async Task<ServiceResult<RoomListItem>> CreateRoomAsync(
+        long telegramUserId,
+        string? title,
+        string? description,
+        string? adminName,
+        CancellationToken cancellationToken = default)
+    {
+        if (!ValidateField(title))
+            return ServiceResult<RoomListItem>.Invalid(
+                "Room title must be between 1 and 4096 characters.");
+        if (!ValidateField(description))
+            return ServiceResult<RoomListItem>.Invalid(
+                "Room description must be between 1 and 4096 characters.");
+        if (!ValidateField(adminName))
+            return ServiceResult<RoomListItem>.Invalid(
+                "The administrator's room name must be between 1 and 4096 characters.");
+
+        var room = await database.Rooms.CreateAsync(
+            telegramUserId,
+            title!.Trim(),
+            description!.Trim(),
+            adminName!.Trim(),
+            cancellationToken);
+
+        return ServiceResult<RoomListItem>.Success(new RoomListItem(
+            room.Id.Value,
+            room.Title,
+            room.Description,
+            room.Participants.Count,
+            true,
+            room.SantaPlayed));
+    }
+
     public async Task<ServiceResult<RoomSearchItem>> SearchRoomAsync(
         Guid roomId,
         long telegramUserId,
@@ -43,9 +77,7 @@ public sealed class RoomsService(
     {
         var room = await database.Rooms.GetByIdAsync(new RoomId(roomId), cancellationToken);
         if (room is null)
-        {
             return ServiceResult<RoomSearchItem>.NotFound("Room not found.");
-        }
 
         return ServiceResult<RoomSearchItem>.Success(new RoomSearchItem(
             room.Id.Value,
@@ -111,32 +143,22 @@ public sealed class RoomsService(
     {
         var room = await database.Rooms.GetByIdAsync(new RoomId(roomId), cancellationToken);
         if (room is null)
-        {
             return ServiceResult<bool>.NotFound("Room not found.");
-        }
         if (room.SantaPlayed)
-        {
             return ServiceResult<bool>.Conflict("The draw has already started.");
-        }
         if (room.HasParticipant(telegramUserId))
-        {
             return ServiceResult<bool>.Conflict("You are already a participant.");
-        }
-        if (string.IsNullOrWhiteSpace(name) || name.Trim().Length > 4096)
-        {
+        if (!ValidateField(name?.Trim()))
             return ServiceResult<bool>.Invalid("The room name must be between 1 and 4096 characters.");
-        }
 
         var user = await database.Users.GetByIdAsync(telegramUserId, cancellationToken);
         if (user is null)
-        {
             return ServiceResult<bool>.NotFound("Telegram user not found.");
-        }
 
         await database.Rooms.AddUserToRoomAsync(
             telegramUserId,
             room.Id,
-            name.Trim(),
+            name!.Trim(),
             cancellationToken);
         return ServiceResult<bool>.Success(true);
     }
@@ -150,21 +172,15 @@ public sealed class RoomsService(
     {
         var room = await database.Rooms.GetByIdAsync(new RoomId(roomId), cancellationToken);
         if (room is null || room.AdminTelegramUserId != telegramUserId)
-        {
             return ServiceResult<bool>.NotFound("Room not found.");
-        }
 
-        if (string.IsNullOrWhiteSpace(title) || title.Length > 4096)
-        {
+        if (!ValidateField(title))
             return ServiceResult<bool>.Invalid("Room title must be between 1 and 4096 characters.");
-        }
-        if (description is null || description.Length > 4096)
-        {
+        if (!ValidateField(description))
             return ServiceResult<bool>.Invalid("Room description must be 4096 characters or fewer.");
-        }
 
-        room.Title = title;
-        room.Description = description;
+        room.Title = title!;
+        room.Description = description!;
         await database.Rooms.UpdateAsync(room, cancellationToken);
         return ServiceResult<bool>.Success(true);
     }
@@ -395,4 +411,7 @@ public sealed class RoomsService(
             ? null
             : $"Wish text must be {maxLength} characters or fewer.";
     }
+
+    private static bool ValidateField(string? field)
+        => field is { Length: > 0 and <= 4096 };
 }

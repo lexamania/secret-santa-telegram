@@ -4,7 +4,15 @@ namespace SecretSanta.TelegramApi.TestData;
 
 public static class ApiTestData
 {
-    private static readonly IReadOnlyList<RoomListItem> Rooms =
+    public enum StartSantaResult
+    {
+        Started,
+        NotFound,
+        AlreadyStarted,
+        NotEnoughParticipants
+    }
+
+    private static readonly List<RoomListItem> Rooms =
     [
         new(
             Guid.Parse("a4dd2b11-b0b8-4717-9c0a-f6af6b0bd201"),
@@ -36,10 +44,172 @@ public static class ApiTestData
             true)
     ];
 
-    public static IReadOnlyList<RoomListItem> GetRooms() => Rooms;
+    private static readonly Dictionary<Guid, RoomDetails> CreatedRoomDetails = [];
+    private static readonly Lock RoomsLock = new();
+
+    public static IReadOnlyList<RoomListItem> GetRooms()
+    {
+        lock (RoomsLock)
+        {
+            return Rooms.ToArray();
+        }
+    }
+
+    public static RoomListItem CreateRoom(string title, string description, string adminName)
+    {
+        var room = new RoomListItem(Guid.NewGuid(), title, description, 1, true, false);
+        lock (RoomsLock)
+        {
+            Rooms.Add(room);
+            CreatedRoomDetails.Add(
+                room.Id,
+                new RoomDetails(
+                    room.Id,
+                    room.Title,
+                    room.Description,
+                    true,
+                    false,
+                    [new RoomParticipant(adminName, true, true)],
+                    new RoomProfile(adminName, null, []),
+                    null,
+                    true));
+        }
+
+        return room;
+    }
+
+    public static bool DeleteRoom(Guid roomId)
+    {
+        lock (RoomsLock)
+        {
+            if (!Rooms.Any(room => room.Id == roomId && room.IsAdmin))
+            {
+                return false;
+            }
+
+            CreatedRoomDetails.Remove(roomId);
+            return Rooms.RemoveAll(room => room.Id == roomId) > 0;
+        }
+    }
+
+    public static bool UpdateRoom(Guid roomId, string title, string description)
+    {
+        lock (RoomsLock)
+        {
+            var roomIndex = Rooms.FindIndex(room => room.Id == roomId && room.IsAdmin);
+            if (roomIndex < 0)
+            {
+                return false;
+            }
+
+            var room = Rooms[roomIndex] with { Title = title, Description = description };
+            Rooms[roomIndex] = room;
+            if (CreatedRoomDetails.TryGetValue(roomId, out var details))
+            {
+                CreatedRoomDetails[roomId] = details with
+                {
+                    Title = title,
+                    Description = description
+                };
+            }
+
+            return true;
+        }
+    }
+
+    public static StartSantaResult StartSanta(Guid roomId)
+    {
+        lock (RoomsLock)
+        {
+            var roomIndex = Rooms.FindIndex(room => room.Id == roomId && room.IsAdmin);
+            if (roomIndex < 0)
+            {
+                return StartSantaResult.NotFound;
+            }
+
+            var room = Rooms[roomIndex];
+            if (room.DrawStarted)
+            {
+                return StartSantaResult.AlreadyStarted;
+            }
+
+            if (room.ParticipantCount < 2)
+            {
+                return StartSantaResult.NotEnoughParticipants;
+            }
+
+            Rooms[roomIndex] = room with { DrawStarted = true };
+            var details = GetRoomCore(roomId)!;
+            var target = details.Participants
+                .Where(participant => !participant.IsMe)
+                .Select(participant => new RoomProfile(participant.Name, null, []))
+                .FirstOrDefault();
+            CreatedRoomDetails[roomId] = details with
+            {
+                DrawStarted = true,
+                MyTarget = target
+            };
+            return StartSantaResult.Started;
+        }
+    }
+
+    public static bool AddWish(Guid roomId, string message)
+    {
+        lock (RoomsLock)
+        {
+            var room = GetRoomCore(roomId);
+            if (room is null)
+            {
+                return false;
+            }
+
+            var wishes = room.Me.Wishes
+                .Append(new RoomWish(message, []))
+                .ToArray();
+            CreatedRoomDetails[roomId] = room with
+            {
+                Me = room.Me with { Wishes = wishes }
+            };
+            return true;
+        }
+    }
+
+    public static bool RemoveWish(Guid roomId, int wishIndex)
+    {
+        lock (RoomsLock)
+        {
+            var room = GetRoomCore(roomId);
+            if (room is null || wishIndex < 0 || wishIndex >= room.Me.Wishes.Count)
+            {
+                return false;
+            }
+
+            var wishes = room.Me.Wishes
+                .Where((_, index) => index != wishIndex)
+                .ToArray();
+            CreatedRoomDetails[roomId] = room with
+            {
+                Me = room.Me with { Wishes = wishes }
+            };
+            return true;
+        }
+    }
 
     public static RoomDetails? GetRoom(Guid roomId)
     {
+        lock (RoomsLock)
+        {
+            return GetRoomCore(roomId);
+        }
+    }
+
+    private static RoomDetails? GetRoomCore(Guid roomId)
+    {
+        if (CreatedRoomDetails.TryGetValue(roomId, out var createdRoom))
+        {
+            return createdRoom;
+        }
+
         var room = Rooms.FirstOrDefault(candidate => candidate.Id == roomId);
         if (room is null)
         {

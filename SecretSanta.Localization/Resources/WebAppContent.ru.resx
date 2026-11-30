@@ -14,6 +14,13 @@
   <data name="webapp_welcome_copy" xml:space="preserve"><value>Соберите близких на праздник, полный тёплых встреч и продуманных сюрпризов.</value></data>
   <data name="webapp_rooms_eyebrow" xml:space="preserve"><value>Ваши праздники</value></data>
   <data name="webapp_rooms_title" xml:space="preserve"><value>Мои комнаты</value></data>
+  <data name="webapp_create_room_eyebrow" xml:space="preserve"><value>Начните новый праздник</value></data>
+  <data name="webapp_create_room_title" xml:space="preserve"><value>Создать комнату</value></data>
+  <data name="webapp_create_room_button" xml:space="preserve"><value>Создать комнату</value></data>
+  <data name="webapp_admin_room_name_label" xml:space="preserve"><value>Ваше имя в комнате</value></data>
+  <data name="webapp_status_creating_room" xml:space="preserve"><value>Создаём комнату…</value></data>
+  <data name="webapp_status_room_created" xml:space="preserve"><value>Комната создана.</value></data>
+  <data name="webapp_status_room_create_error" xml:space="preserve"><value>Не удалось создать комнату. Проверьте данные и попробуйте ещё раз.</value></data>
   <data name="webapp_room_search_placeholder" xml:space="preserve"><value>Поиск по ссылке или ID комнаты</value></data>
   <data name="webapp_room_search_invalid" xml:space="preserve"><value>Введите полную ссылку-приглашение или ID комнаты.</value></data>
   <data name="webapp_join_room_question" xml:space="preserve"><value>Присоединиться к этой комнате?</value></data>

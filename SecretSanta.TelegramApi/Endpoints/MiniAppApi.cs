@@ -6,7 +6,6 @@ using SecretSanta.Localization.Services;
 using SecretSanta.TelegramApi.Extensions;
 using SecretSanta.TelegramApi.Models;
 using SecretSanta.TelegramApi.Services;
-using SecretSanta.TelegramApi.TestData;
 using Telegram.Bot;
 
 namespace SecretSanta.TelegramApi.Endpoints;
@@ -23,6 +22,7 @@ public static class MiniAppApi
             app.MapPost("/api/session", RegisterSession);
             app.MapPut("/api/session/language", UpdateLanguage);
 
+            app.MapPost("/api/rooms", CreateRoom);
             app.MapGet("/api/rooms", GetRooms);
             app.MapGet("/api/rooms/search/{roomId:guid}", SearchRoom);
             app.MapGet("/api/rooms/{roomId:guid}", GetRoom);
@@ -39,57 +39,20 @@ public static class MiniAppApi
 
             app.MapGet("/api/images", GetImage);
         }
-
-        public void UseTestEndpoints()
-        {
-            var testLanguage = LanguageManager.Default;
-
-            app.MapGet("/api/health", HealthCheck);
-            app.MapGet("/api/localization", GetLocalization);
-            app.MapGet("/api/languages", GetLanguages);
-            app.MapPost("/api/session", () =>
-                Results.Ok(new { registered = true, language = testLanguage }));
-            app.MapPut("/api/session/language", (LanguageRequest request) =>
-            {
-                var language = LanguageManager.ConvertLanguageToSystem(request.Language);
-                if (language is null || !LanguageManager.Supported.Contains(language))
-                {
-                    return Results.BadRequest(new { error = "Unsupported language." });
-                }
-
-                testLanguage = language;
-                return Results.Ok(new { language });
-            });
-
-            app.MapGet("/api/rooms", () => Results.Ok(ApiTestData.GetRooms()));
-            app.MapGet("/api/rooms/search/{roomId:guid}", (Guid roomId) =>
-            {
-                var room = ApiTestData.GetRooms().FirstOrDefault(candidate => candidate.Id == roomId);
-                return room is null
-                    ? Results.NotFound(new { error = "Room not found." })
-                    : Results.Ok(new RoomSearchItem(room.Id, room.Title, room.Description,
-                        room.ParticipantCount, room.IsAdmin, room.DrawStarted, true));
-            });
-            app.MapPost("/api/rooms/{roomId:guid}/join", (Guid roomId, JoinRoomRequest request) =>
-                Results.Ok(new { joined = true }));
-            app.MapGet("/api/rooms/{roomId:guid}", (Guid roomId) =>
-                ApiTestData.GetRoom(roomId) is { } room
-                    ? Results.Ok(room)
-                    : Results.NotFound(new { error = "Room not found." }));
-        }
     }
 
-    public sealed record UpdateRoomRequest(string? Title, string? Description);
-    public sealed record JoinRoomRequest(string Name);
-    public sealed record LanguageRequest(string Language);
+    internal sealed record UpdateRoomRequest(string? Title, string? Description);
+    internal sealed record CreateRoomRequest(string? Title, string? Description, string? AdminName);
+    internal sealed record JoinRoomRequest(string Name);
+    internal sealed record LanguageRequest(string Language);
 
-    private static IResult HealthCheck()
+    internal static IResult HealthCheck()
         => Results.Ok(new { status = "ok" });
 
-    private static IResult GetLocalization(string? language, WebAppLocalizer localizer)
+    internal static IResult GetLocalization(string? language, WebAppLocalizer localizer)
         => Results.Ok(localizer.GetStrings(language));
 
-    private static IResult GetLanguages()
+    internal static IResult GetLanguages()
         => Results.Ok(LanguageManager.Languages);
 
     private static async Task<IResult> RegisterSession(
@@ -125,6 +88,23 @@ public static class MiniAppApi
     {
         var result = await roomsService.GetRoomsAsync(
             context.GetTelegramInitData().User.Id,
+            cancellationToken);
+
+        return ToHttpResult(result);
+    }
+
+    private static async Task<IResult> CreateRoom(
+        CreateRoomRequest request,
+        HttpContext context,
+        RoomsService roomsService,
+        CancellationToken cancellationToken)
+    {
+        var user = context.GetTelegramInitData().User;
+        var result = await roomsService.CreateRoomAsync(
+            user.Id,
+            request.Title,
+            request.Description,
+            request.AdminName,
             cancellationToken);
 
         return ToHttpResult(result);

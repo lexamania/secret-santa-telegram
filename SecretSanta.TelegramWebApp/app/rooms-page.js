@@ -1,13 +1,15 @@
-import { deleteRoom, getRooms, joinRoom, searchRoom } from "../api/rooms.js";
+import { createRoom, deleteRoom, getRooms, joinRoom, searchRoom } from "../api/rooms.js";
 import { renderRooms } from "./rooms.js";
 import { roomsErrorMessage, setStatus } from "./status.js";
 
 const boundRoomLists = new WeakSet();
 const boundSearchInputs = new WeakSet();
+const boundCreateRoomButtons = new WeakSet();
 let roomSearchTimer;
 
 export async function showRoomsPage(telegram, localization) {
   bindRoomSearch(telegram, localization);
+  bindCreateRoomButton(telegram, localization);
   setStatus(localization.statusLoadingRooms);
 
   try {
@@ -20,6 +22,110 @@ export async function showRoomsPage(telegram, localization) {
   } catch (error) {
     setStatus(roomsErrorMessage(error, telegram, localization));
   }
+}
+
+function bindCreateRoomButton(telegram, localization) {
+  const button = document.querySelector("#create-room-toggle");
+  if (!button || boundCreateRoomButtons.has(button)) {
+    return;
+  }
+  boundCreateRoomButtons.add(button);
+  button.addEventListener("click", () => {
+    let card = document.querySelector(".room-create-card");
+    if (!card) {
+      card = createRoomCard(telegram, localization, button);
+      document.querySelector("#rooms-list").prepend(card);
+    }
+    card.querySelector('[name="title"]').focus();
+  });
+}
+
+function createRoomCard(telegram, localization, createButton) {
+  const card = document.createElement("article");
+  card.className = "room-card room-create-card";
+
+  const heading = document.createElement("h3");
+  heading.textContent = localization.createRoomTitle;
+
+  const form = document.createElement("form");
+  form.className = "room-create-form";
+
+  appendRoomField(form, "title", localization.roomTitleLabel, "input");
+  appendRoomField(form, "description", localization.roomDescriptionLabel, "textarea");
+  appendRoomField(form, "adminName", localization.adminRoomNameLabel, "input");
+
+  const actions = document.createElement("div");
+  actions.className = "room-create-actions";
+
+  const submitButton = document.createElement("button");
+  submitButton.className = "room-create-submit";
+  submitButton.type = "submit";
+  submitButton.textContent = localization.createRoomButton;
+
+  const cancelButton = document.createElement("button");
+  cancelButton.className = "room-create-cancel";
+  cancelButton.type = "button";
+  cancelButton.textContent = localization.cancel;
+  cancelButton.addEventListener("click", () => {
+    card.remove();
+    createButton.focus();
+  });
+
+  actions.append(submitButton, cancelButton);
+  form.append(actions);
+  card.append(heading, form);
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const values = new FormData(form);
+    submitButton.disabled = true;
+    cancelButton.disabled = true;
+    setStatus(localization.statusCreatingRoom);
+
+    try {
+      await createRoom(
+        values.get("title").trim(),
+        values.get("description").trim(),
+        values.get("adminName").trim(),
+        telegram?.initData,
+      );
+      card.remove();
+      await showRoomsPage(telegram, localization);
+      setStatus(localization.statusRoomCreated);
+    } catch (error) {
+      setStatus([401, 503].includes(error.status)
+        ? roomsErrorMessage(error, telegram, localization)
+        : error instanceof TypeError
+          ? localization.statusConnectionError
+          : localization.statusRoomCreateError);
+      submitButton.disabled = false;
+      cancelButton.disabled = false;
+      form.querySelector('[name="title"]').focus();
+    }
+  });
+
+  return card;
+}
+
+function appendRoomField(form, name, labelText, elementName) {
+  const fieldId = `room-create-${name}`;
+  const label = document.createElement("label");
+  label.htmlFor = fieldId;
+  label.textContent = labelText;
+
+  const field = document.createElement(elementName);
+  field.id = fieldId;
+  field.name = name;
+  field.maxLength = 4096;
+  field.required = true;
+  if (elementName === "textarea") {
+    field.rows = 3;
+  } else {
+    field.type = "text";
+    field.autocomplete = name === "adminName" ? "name" : "off";
+  }
+
+  form.append(label, field);
 }
 
 function bindRoomActions(telegram, localization) {

@@ -18,9 +18,9 @@ their own wishes.
 - `app/views.js` loads the selected page fragment into the HTML shell.
 - `app/telegram.js` initializes the Telegram Mini App SDK and applies Telegram
   theme colors.
-- `api/rooms.js` contains room list, room edit/removal, and room-details
-  requests. The details response also includes the current user's information
-  and assigned recipient when available.
+- `api/rooms.js` contains room listing/creation, room edit/removal, and
+  room-details requests. The details response also includes the current user's
+  information and assigned recipient when available.
 - `api/user.js` contains wish management and image retrieval requests.
 - `api/common.js` contains localization and health-check requests.
 - `api/request.js` contains shared request handling and API errors.

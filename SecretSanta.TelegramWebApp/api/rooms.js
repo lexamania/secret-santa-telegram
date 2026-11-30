@@ -10,6 +10,16 @@ export async function getRooms(initData) {
   return rooms;
 }
 
+export async function createRoom(title, description, adminName, initData) {
+  const response = await requestApi("/api/rooms", {
+    method: "POST",
+    initData,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title, description, adminName }),
+  });
+  return response.json();
+}
+
 export async function updateRoom(roomId, title, description, initData) {
   return requestApi(`/api/rooms/${encodeURIComponent(roomId)}`, {
     method: "PUT",

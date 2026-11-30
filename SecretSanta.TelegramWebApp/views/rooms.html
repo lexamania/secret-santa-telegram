@@ -11,19 +11,30 @@
 </section>
 
 <section class="room-search-section" aria-label="Пошук кімнати">
-  <label class="room-search" for="room-search-input">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <circle cx="11" cy="11" r="6"></circle>
-      <path d="m16 16 4 4"></path>
-    </svg>
-    <input
-      id="room-search-input"
-      type="search"
-      autocomplete="off"
-      data-i18n-placeholder="roomSearchPlaceholder"
-      placeholder="Пошук за посиланням або ID кімнати"
+  <div class="room-search-row">
+    <label class="room-search" for="room-search-input">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="11" cy="11" r="6"></circle>
+        <path d="m16 16 4 4"></path>
+      </svg>
+      <input
+        id="room-search-input"
+        type="search"
+        autocomplete="off"
+        data-i18n-placeholder="roomSearchPlaceholder"
+        placeholder="Пошук за посиланням або ID кімнати"
+      >
+    </label>
+    <button
+      class="room-create-trigger"
+      id="create-room-toggle"
+      type="button"
+      aria-label="Створити кімнату"
+      data-i18n-aria-label="createRoomButton"
     >
-  </label>
+      + <span data-i18n="createRoomButton">Створити кімнату</span>
+    </button>
+  </div>
 </section>
 
 <section class="rooms-section" id="rooms-section" aria-labelledby="rooms-title">
@@ -47,4 +58,5 @@
       </p>
     </div>
   </div>
+
 </section>

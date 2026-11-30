@@ -28,9 +28,7 @@ public class UsersService(ISantaDatabase database)
     {
         var language = LanguageManager.ConvertLanguageToSystem(telegramLanguage);
         if (language is null || !LanguageManager.Supported.Contains(language))
-        {
             return ServiceResult<string>.Invalid("Unsupported language.");
-        }
 
         var user = await database.Users.GetOrCreateAsync(
             telegramUser.Id,

@@ -14,6 +14,13 @@
   <data name="webapp_welcome_copy" xml:space="preserve"><value>Bring your loved ones together for a celebration filled with warm moments and thoughtful surprises.</value></data>
   <data name="webapp_rooms_eyebrow" xml:space="preserve"><value>Your celebrations</value></data>
   <data name="webapp_rooms_title" xml:space="preserve"><value>My rooms</value></data>
+  <data name="webapp_create_room_eyebrow" xml:space="preserve"><value>Start a new celebration</value></data>
+  <data name="webapp_create_room_title" xml:space="preserve"><value>Create a room</value></data>
+  <data name="webapp_create_room_button" xml:space="preserve"><value>Create room</value></data>
+  <data name="webapp_admin_room_name_label" xml:space="preserve"><value>Your name in the room</value></data>
+  <data name="webapp_status_creating_room" xml:space="preserve"><value>Creating your room…</value></data>
+  <data name="webapp_status_room_created" xml:space="preserve"><value>Your room has been created.</value></data>
+  <data name="webapp_status_room_create_error" xml:space="preserve"><value>Could not create the room. Check the details and try again.</value></data>
   <data name="webapp_room_search_placeholder" xml:space="preserve"><value>Search by room link or ID</value></data>
   <data name="webapp_room_search_invalid" xml:space="preserve"><value>Enter a complete invite link or room ID.</value></data>
   <data name="webapp_join_room_question" xml:space="preserve"><value>Join this room?</value></data>

@@ -42,6 +42,27 @@
   <data name="webapp_rooms_title" xml:space="preserve">
     <value>Мої кімнати</value>
   </data>
+  <data name="webapp_create_room_eyebrow" xml:space="preserve">
+    <value>Почніть нове святкування</value>
+  </data>
+  <data name="webapp_create_room_title" xml:space="preserve">
+    <value>Створити кімнату</value>
+  </data>
+  <data name="webapp_create_room_button" xml:space="preserve">
+    <value>Створити кімнату</value>
+  </data>
+  <data name="webapp_admin_room_name_label" xml:space="preserve">
+    <value>Ваше ім’я в кімнаті</value>
+  </data>
+  <data name="webapp_status_creating_room" xml:space="preserve">
+    <value>Створюємо кімнату…</value>
+  </data>
+  <data name="webapp_status_room_created" xml:space="preserve">
+    <value>Кімнату створено.</value>
+  </data>
+  <data name="webapp_status_room_create_error" xml:space="preserve">
+    <value>Не вдалося створити кімнату. Перевірте дані та спробуйте ще раз.</value>
+  </data>
   <data name="webapp_room_search_placeholder" xml:space="preserve">
     <value>Пошук за посиланням або ID кімнати</value>
   </data>
