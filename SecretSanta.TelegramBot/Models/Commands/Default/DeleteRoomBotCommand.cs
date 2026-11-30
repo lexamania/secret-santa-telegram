@@ -1,14 +1,11 @@
 using SecretSanta.TelegramBot.Enums;
 using SecretSanta.TelegramBot.Models.Commands.Base;
-using SecretSanta.TelegramBot.Models.MessageStates.DefaultStates;
 
 using Telegram.Bot.Types;
 
 namespace SecretSanta.TelegramBot.Models.Commands.Default;
 
-public class DeleteRoomBotCommand(
-    ServicesContext services,
-    RoomDeletingState deleteRoomState)
+public class DeleteRoomBotCommand(ServicesContext services)
     : BotCommandBase(BotCommandsList.DeleteRoom)
 {
     public override async Task Execute(Chat chat, MessageContext context)
@@ -23,6 +20,9 @@ public class DeleteRoomBotCommand(
             return;
         }
 
-        await deleteRoomState.StartState(chat, context);
+        await services.Notifications.SendStagedMessage(
+            chat.Id,
+            services.Localizer.Messages.ChooseRoomToDelete,
+            KeyboardUtil.GetDeleteRoomsKeyboard(rooms));
     }
 }

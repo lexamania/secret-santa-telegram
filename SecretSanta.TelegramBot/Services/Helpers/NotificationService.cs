@@ -75,7 +75,7 @@ public sealed class NotificationService(
             chatId,
             messageId,
             message,
-            replyMarkup: buttons);
+            replyMarkup: buttons ?? InlineKeyboardMarkup.Empty());
     }
 
 

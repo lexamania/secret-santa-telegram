@@ -74,11 +74,16 @@ public sealed class BotLocalizer(IStringLocalizer<BotContent> localizer)
         public string LanguagePrompt => localizer["msg_language_prompt"].Value;
         public string LanguageSelected => localizer["msg_language_selected"].Value;
         public string LanguageSelectionError => localizer["msg_language_selection_error"].Value;
+        public string ChooseRoomToDelete => localizer["msg_choose_room_to_delete"].Value;
+        public string ConfirmRoomDeletion => localizer["msg_confirm_room_deletion"].Value;
+        public string RoomDeletionCancelled => localizer["msg_room_deletion_cancelled"].Value;
     }
 
     public sealed class ButtonLocalizer(IStringLocalizer<BotContent> localizer)
     {
         public string Yes => localizer["btn_yes"].Value;
         public string No => localizer["btn_no"].Value;
+        public string Delete => localizer["btn_delete"].Value;
+        public string Cancel => localizer["btn_cancel"].Value;
     }
 }

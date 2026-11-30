@@ -12,5 +12,5 @@ public sealed class SetLanguageBotCommand(ServicesContext services)
         => services.Notifications.SendStagedMessage(
             chat.Id,
             services.Localizer.Messages.LanguagePrompt,
-            ButtonUtil.GetLanguagesKeyboard(context.User.PrefferedLanguage));
+            KeyboardUtil.GetLanguagesKeyboard(context.User.PrefferedLanguage));
 }

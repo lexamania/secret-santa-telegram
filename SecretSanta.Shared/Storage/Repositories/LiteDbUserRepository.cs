@@ -88,7 +88,7 @@ public sealed class LiteDbUserRepository(ILiteDatabaseAsync database)
         cancellationToken.ThrowIfCancellationRequested();
         var userIds = ids.ToArray();
         var users = await UsersWithSelectedRoom.FindAsync(
-            user => userIds.Contains(user.TelegramUserId));
+            user => userIds.Any(tgUserId => tgUserId == user.TelegramUserId));
         return [.. users];
     }
 

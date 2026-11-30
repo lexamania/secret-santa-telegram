@@ -71,6 +71,11 @@
   <data name="msg_language_prompt" xml:space="preserve"><value>Выберите язык:</value></data>
   <data name="msg_language_selected" xml:space="preserve"><value>Язык интерфейса изменён на {0}.</value></data>
   <data name="msg_language_selection_error" xml:space="preserve"><value>Не удалось изменить язык. Попробуйте ещё раз.</value></data>
+  <data name="msg_choose_room_to_delete" xml:space="preserve"><value>Выберите комнату для удаления:</value></data>
+  <data name="msg_confirm_room_deletion" xml:space="preserve"><value>Вы уверены, что хотите удалить комнату «{0}»? Это действие нельзя отменить.</value></data>
+  <data name="msg_room_deletion_cancelled" xml:space="preserve"><value>Удаление комнаты отменено.</value></data>
   <data name="btn_yes" xml:space="preserve"><value>Да</value></data>
   <data name="btn_no" xml:space="preserve"><value>Нет</value></data>
+  <data name="btn_delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="btn_cancel" xml:space="preserve"><value>Отмена</value></data>
 </root>

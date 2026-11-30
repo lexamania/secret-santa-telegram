@@ -14,7 +14,8 @@ public class QueryBroker(
 {
     private readonly Dictionary<string, IBotQuery> _queries = new()
     {
-        [LanguageQuery.Query] = new LanguageQuery(services, cultureSwitcher)
+        [LanguageQuery.Query] = new LanguageQuery(services, cultureSwitcher),
+        [DeleteRoomQuery.Query] = new DeleteRoomQuery(services, cultureSwitcher)
     };
 
     public async Task OnUpdate(Update update)

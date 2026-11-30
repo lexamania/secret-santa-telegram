@@ -64,7 +64,7 @@ public class StartBotCommand(
         PartyRoomEntity room)
     {
         context.State.Arguments[StateArgsList.RoomAlias] =
-            ButtonUtil.GenerateRoomButton(room);
+            KeyboardUtil.GenerateRoomButton(room);
         return defaultState
             .ReadOnlyStates[StatesList.RoomSelection]
             .ProcessMessage(chat, context);

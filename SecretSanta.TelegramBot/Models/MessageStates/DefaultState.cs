@@ -15,19 +15,17 @@ public class DefaultState : MessageStateBase
         : base(StatesList.Default, null, services)
     {
         var selectRoomState = new RoomSelectionState(this, services);
-        var deleteRoomState = new RoomDeletingState(this, services);
         var createRoomState = new RoomCreationState(this, services);
-        var InRoomRegistrationState = new InRoomRegistrationState(this, services);
+        var inRoomRegistrationState = new InRoomRegistrationState(this, services);
 
         States[createRoomState.Title] = createRoomState;
         States[selectRoomState.Title] = selectRoomState;
-        States[deleteRoomState.Title] = deleteRoomState;
-        States[InRoomRegistrationState.Title] = InRoomRegistrationState;
+        States[inRoomRegistrationState.Title] = inRoomRegistrationState;
 
         Commands[BotCommandsList.Help] = new HelpBotCommand(services, this);
         Commands[BotCommandsList.ShowRooms] = new ShowRoomsBotCommand(services);
         Commands[BotCommandsList.CreateRoom] = new CreateRoomBotCommand(createRoomState);
-        Commands[BotCommandsList.DeleteRoom] = new DeleteRoomBotCommand(services, deleteRoomState);
+        Commands[BotCommandsList.DeleteRoom] = new DeleteRoomBotCommand(services);
     }
 
     public override Task SendWelcomeMessage(Chat chat, MessageContext context)

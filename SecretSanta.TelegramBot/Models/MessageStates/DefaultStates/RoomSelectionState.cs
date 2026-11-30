@@ -17,7 +17,7 @@ public class RoomSelectionState : SequentialMessageStateBase
         States[StatesList.EnterRoomAlias] = EnterValueState.NewRoomAlias(
             this, services,
             ProcessMessage,
-            async context => ButtonUtil.GetRoomsKeyboard(
+            async context => KeyboardUtil.GetRoomsKeyboard(
                 await services.Database.Rooms.GetByParticipantAsync(
                     context.User.TelegramUserId))
         );
@@ -28,7 +28,7 @@ public class RoomSelectionState : SequentialMessageStateBase
     public override async Task<bool> ProcessMessage(Chat chat, MessageContext context)
     {
         var user = context.User;
-        var roomId = ButtonUtil.ParseRoomIdFromAlias(
+        var roomId = KeyboardUtil.ParseRoomIdFromAlias(
             context.State.Arguments[StateArgsList.RoomAlias]);
         var room = roomId is { }
             ? await Services.Database.Rooms.GetByIdAsync(roomId.Value)

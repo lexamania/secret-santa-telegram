@@ -44,7 +44,7 @@ public class LanguageQuery(
                     string.Format(
                         services.Localizer.Messages.LanguageSelected,
                         language.Name),
-                    ButtonUtil.GetLanguagesKeyboard(language.Code));
+                    KeyboardUtil.GetLanguagesKeyboard(language.Code));
             }
         }
     }
