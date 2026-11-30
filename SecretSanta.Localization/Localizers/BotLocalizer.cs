@@ -13,6 +13,7 @@ public sealed class BotLocalizer(IStringLocalizer<BotContent> localizer)
         public string Start => localizer["cmd_start"].Value;
         public string Help => localizer["cmd_help"].Value;
         public string Stop => localizer["cmd_stop"].Value;
+        public string Language => localizer["cmd_language"].Value;
         public string CreateRoom => localizer["cmd_create_room"].Value;
         public string SelectRoom => localizer["cmd_select_room"].Value;
         public string DeleteRoom => localizer["cmd_delete_room"].Value;
@@ -70,6 +71,9 @@ public sealed class BotLocalizer(IStringLocalizer<BotContent> localizer)
         public string EnterMessage => localizer["msg_enter_message"].Value;
         public string MessageIsSent => localizer["msg_message_is_sent"].Value;
         public string MessageAskConfirmation => localizer["msg_message_ask_confirmation"].Value;
+        public string LanguagePrompt => localizer["msg_language_prompt"].Value;
+        public string LanguageSelected => localizer["msg_language_selected"].Value;
+        public string LanguageSelectionError => localizer["msg_language_selection_error"].Value;
     }
 
     public sealed class ButtonLocalizer(IStringLocalizer<BotContent> localizer)

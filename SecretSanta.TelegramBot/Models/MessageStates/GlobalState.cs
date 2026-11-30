@@ -19,6 +19,7 @@ public class GlobalState : MessageStateBase
         States[StatesList.InRoom] = new InRoomState(services);
 
         Commands[BotCommandsList.Start] = new StartBotCommand(services, defaultState);
+        Commands[BotCommandsList.Language] = new SetLanguageBotCommand(services);
     }
 
     public override Task SendWelcomeMessage(Chat chat, MessageContext context)

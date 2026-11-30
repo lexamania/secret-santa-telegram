@@ -19,7 +19,7 @@ public class RoomDeletingState : SequentialMessageStateBase
         var selectRoomState = EnterValueState.NewRoomAlias(
             this, services,
             confirmDeleteState.StartState,
-            async context => ButtonUtil.GetRoomButtons(
+            async context => ButtonUtil.GetRoomsKeyboard(
                 await services.Database.Rooms.GetByAdminAsync(
                     context.User.TelegramUserId))
         );

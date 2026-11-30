@@ -4,9 +4,14 @@ public static class LanguageManager
 {
     public const string Default = "uk";
 
-    public static IReadOnlyCollection<string> Supported = [
-        "uk"
+    public static IReadOnlyList<SupportedLanguage> Languages { get; } = [
+        new("uk", "Українська"),
+        new("en", "English"),
+        new("ru", "Русский")
     ];
+
+    public static IReadOnlyCollection<string> Supported { get; } =
+        Languages.Select(language => language.Code).ToArray();
 
     public static string GetSupportedLanguage(string? languageCode)
     {
@@ -30,3 +35,5 @@ public static class LanguageManager
         return string.IsNullOrWhiteSpace(language) ? null : language;
     }
 }
+
+public sealed record SupportedLanguage(string Code, string Name);

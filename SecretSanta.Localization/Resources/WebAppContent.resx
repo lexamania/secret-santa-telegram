@@ -18,6 +18,9 @@
   <data name="webapp_brand_home" xml:space="preserve">
     <value>На головну сторінку «Таємного Санти»</value>
   </data>
+  <data name="webapp_language_menu_label" xml:space="preserve">
+    <value>Змінити мову</value>
+  </data>
   <data name="webapp_season" xml:space="preserve">
     <value>Час ділитися радістю</value>
   </data>
@@ -95,6 +98,9 @@
   </data>
   <data name="webapp_status_connection_error" xml:space="preserve">
     <value>Не вдалося з’єднатися із сервером. Перевірте підключення та спробуйте ще раз.</value>
+  </data>
+  <data name="webapp_status_language_update_error" xml:space="preserve">
+    <value>Не вдалося змінити мову. Перевірте підключення та спробуйте ще раз.</value>
   </data>
   <data name="webapp_status_rooms_error" xml:space="preserve">
     <value>Не вдалося завантажити кімнати. Спробуйте пізніше.</value>

@@ -17,7 +17,7 @@ public class RoomSelectionState : SequentialMessageStateBase
         States[StatesList.EnterRoomAlias] = EnterValueState.NewRoomAlias(
             this, services,
             ProcessMessage,
-            async context => ButtonUtil.GetRoomButtons(
+            async context => ButtonUtil.GetRoomsKeyboard(
                 await services.Database.Rooms.GetByParticipantAsync(
                     context.User.TelegramUserId))
         );

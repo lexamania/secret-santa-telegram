@@ -22,7 +22,7 @@ public class NotifyEveryoneInRoomState : MessageStateBase
         return Services.Notifications.SendStagedMessage(
             context.User.TelegramUserId,
             Services.Localizer.Messages.EnterMessage,
-            ButtonUtil.GetCommandsAsButtons(this)!);
+            ButtonUtil.GetCommandsKeyboard(this)!);
     }
 
     public override async Task<bool> ProcessMessage(Chat chat, MessageContext context)

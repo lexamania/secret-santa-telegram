@@ -129,6 +129,10 @@
     <value>перейти до головного меню</value>
     <comment/>
   </data>
+  <data name="cmd_language" xml:space="preserve">
+    <value>змінити мову</value>
+    <comment/>
+  </data>
   <data name="cmd_create_room" xml:space="preserve">
     <value>створити нову кімнату</value>
     <comment/>
@@ -346,6 +350,18 @@
   </data>
   <data name="msg_message_ask_confirmation" xml:space="preserve">
     <value>Ви впевнені? (Так/Ні)</value>
+    <comment/>
+  </data>
+  <data name="msg_language_prompt" xml:space="preserve">
+    <value>Оберіть мову:</value>
+    <comment/>
+  </data>
+  <data name="msg_language_selected" xml:space="preserve">
+    <value>Мову інтерфейсу змінено на {0}.</value>
+    <comment/>
+  </data>
+  <data name="msg_language_selection_error" xml:space="preserve">
+    <value>Не вдалося змінити мову. Спробуйте ще раз.</value>
     <comment/>
   </data>
   <data name="btn_yes" xml:space="preserve">

@@ -2,11 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.StaticFiles;
 
 using SecretSanta.Localization.Localizers;
+using SecretSanta.Localization.Services;
 using SecretSanta.TelegramApi.Extensions;
 using SecretSanta.TelegramApi.Models;
 using SecretSanta.TelegramApi.Services;
 using SecretSanta.TelegramApi.TestData;
-using SecretSanta.Shared.Storage;
 using Telegram.Bot;
 
 namespace SecretSanta.TelegramApi.Endpoints;
@@ -19,7 +19,9 @@ public static class MiniAppApi
         {
             app.MapGet("/api/health", HealthCheck);
             app.MapGet("/api/localization", GetLocalization);
+            app.MapGet("/api/languages", GetLanguages);
             app.MapPost("/api/session", RegisterSession);
+            app.MapPut("/api/session/language", UpdateLanguage);
 
             app.MapGet("/api/rooms", GetRooms);
             app.MapGet("/api/rooms/search/{roomId:guid}", SearchRoom);
@@ -40,9 +42,24 @@ public static class MiniAppApi
 
         public void UseTestEndpoints()
         {
+            var testLanguage = LanguageManager.Default;
+
             app.MapGet("/api/health", HealthCheck);
             app.MapGet("/api/localization", GetLocalization);
-            app.MapPost("/api/session", () => Results.Ok(new { registered = true }));
+            app.MapGet("/api/languages", GetLanguages);
+            app.MapPost("/api/session", () =>
+                Results.Ok(new { registered = true, language = testLanguage }));
+            app.MapPut("/api/session/language", (LanguageRequest request) =>
+            {
+                var language = LanguageManager.ConvertLanguageToSystem(request.Language);
+                if (language is null || !LanguageManager.Supported.Contains(language))
+                {
+                    return Results.BadRequest(new { error = "Unsupported language." });
+                }
+
+                testLanguage = language;
+                return Results.Ok(new { language });
+            });
 
             app.MapGet("/api/rooms", () => Results.Ok(ApiTestData.GetRooms()));
             app.MapGet("/api/rooms/search/{roomId:guid}", (Guid roomId) =>
@@ -64,6 +81,7 @@ public static class MiniAppApi
 
     public sealed record UpdateRoomRequest(string? Title, string? Description);
     public sealed record JoinRoomRequest(string Name);
+    public sealed record LanguageRequest(string Language);
 
     private static IResult HealthCheck()
         => Results.Ok(new { status = "ok" });
@@ -71,19 +89,33 @@ public static class MiniAppApi
     private static IResult GetLocalization(string? language, WebAppLocalizer localizer)
         => Results.Ok(localizer.GetStrings(language));
 
+    private static IResult GetLanguages()
+        => Results.Ok(LanguageManager.Languages);
+
     private static async Task<IResult> RegisterSession(
         HttpContext context,
-        ISantaDatabase database,
+        UsersService usersService,
         CancellationToken cancellationToken)
     {
-        var initData = context.GetTelegramInitData();
-        await database.Users.GetOrCreateAsync(
-            initData.User.Id,
-            initData.User.Username,
-            initData.User.LanguageCode,
+        var result = await usersService.RegisterSession(
+            context.GetTelegramInitData().User,
             cancellationToken);
 
-        return Results.Ok(new { registered = true });
+        return ToHttpResult(result);
+    }
+
+    private static async Task<IResult> UpdateLanguage(
+        LanguageRequest request,
+        HttpContext context,
+        UsersService usersService,
+        CancellationToken cancellationToken)
+    {
+        var result = await usersService.UpdateLanguage(
+            context.GetTelegramInitData().User,
+            request.Language,
+            cancellationToken);
+
+        return ToHttpResult(result);
     }
 
     private static async Task<IResult> GetRooms(

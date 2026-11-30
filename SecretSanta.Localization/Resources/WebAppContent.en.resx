@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="webapp_brand" xml:space="preserve"><value>Secret Santa</value></data>
+  <data name="webapp_brand_home" xml:space="preserve"><value>Go to the Secret Santa home page</value></data>
+  <data name="webapp_language_menu_label" xml:space="preserve"><value>Change language</value></data>
+  <data name="webapp_season" xml:space="preserve"><value>Time to share joy</value></data>
+  <data name="webapp_hero_eyebrow" xml:space="preserve"><value>A little holiday magic</value></data>
+  <data name="webapp_hero_title_first_line" xml:space="preserve"><value>Time to give</value></data>
+  <data name="webapp_hero_title_second_line" xml:space="preserve"><value>and surprise</value></data>
+  <data name="webapp_welcome_copy" xml:space="preserve"><value>Bring your loved ones together for a celebration filled with warm moments and thoughtful surprises.</value></data>
+  <data name="webapp_rooms_eyebrow" xml:space="preserve"><value>Your celebrations</value></data>
+  <data name="webapp_rooms_title" xml:space="preserve"><value>My rooms</value></data>
+  <data name="webapp_room_search_placeholder" xml:space="preserve"><value>Search by room link or ID</value></data>
+  <data name="webapp_room_search_invalid" xml:space="preserve"><value>Enter a complete invite link or room ID.</value></data>
+  <data name="webapp_join_room_question" xml:space="preserve"><value>Join this room?</value></data>
+  <data name="webapp_join_room_name_placeholder" xml:space="preserve"><value>Your name in the room</value></data>
+  <data name="webapp_join_room" xml:space="preserve"><value>Join</value></data>
+  <data name="webapp_status_room_joined" xml:space="preserve"><value>You joined the room.</value></data>
+  <data name="webapp_status_room_already_participant" xml:space="preserve"><value>You are already a participant in this room.</value></data>
+  <data name="webapp_status_room_join_error" xml:space="preserve"><value>Could not join the room. Please try again later.</value></data>
+  <data name="webapp_empty_title" xml:space="preserve"><value>Your new tradition starts here</value></data>
+  <data name="webapp_empty_description" xml:space="preserve"><value>Rooms will appear here when you join one or create your own.</value></data>
+  <data name="webapp_footer" xml:space="preserve"><value>Give gifts, not guesses</value></data>
+  <data name="webapp_status_initializing" xml:space="preserve"><value>Getting everything ready for the holidays…</value></data>
+  <data name="webapp_status_open_in_telegram" xml:space="preserve"><value>Open this page in Telegram to view your rooms.</value></data>
+  <data name="webapp_status_loading_rooms" xml:space="preserve"><value>Loading your rooms…</value></data>
+  <data name="webapp_status_rooms_ready" xml:space="preserve"><value>Your Secret Santa rooms are ready.</value></data>
+  <data name="webapp_status_no_rooms" xml:space="preserve"><value>No rooms yet. Create a room or open an invitation from the bot.</value></data>
+  <data name="webapp_status_invalid_telegram" xml:space="preserve"><value>Could not verify your Telegram session. Close and reopen the Mini App.</value></data>
+  <data name="webapp_status_server_not_configured" xml:space="preserve"><value>The server is not configured to verify Telegram sessions yet.</value></data>
+  <data name="webapp_status_connection_error" xml:space="preserve"><value>Could not connect to the server. Check your connection and try again.</value></data>
+  <data name="webapp_status_language_update_error" xml:space="preserve"><value>Could not change the language. Check your connection and try again.</value></data>
+  <data name="webapp_status_rooms_error" xml:space="preserve"><value>Could not load your rooms. Please try again later.</value></data>
+  <data name="webapp_rooms_count_one" xml:space="preserve"><value>room</value></data>
+  <data name="webapp_rooms_count_few" xml:space="preserve"><value>rooms</value></data>
+  <data name="webapp_rooms_count_many" xml:space="preserve"><value>rooms</value></data>
+  <data name="webapp_participants_count_one" xml:space="preserve"><value>participant</value></data>
+  <data name="webapp_participants_count_few" xml:space="preserve"><value>participants</value></data>
+  <data name="webapp_participants_count_many" xml:space="preserve"><value>participants</value></data>
+  <data name="webapp_admin" xml:space="preserve"><value>Administrator</value></data>
+  <data name="webapp_admin_panel_title" xml:space="preserve"><value>Administrator panel</value></data>
+  <data name="webapp_edit_room" xml:space="preserve"><value>Edit room</value></data>
+  <data name="webapp_remove_room" xml:space="preserve"><value>Delete</value></data>
+  <data name="webapp_room_title_label" xml:space="preserve"><value>Room name</value></data>
+  <data name="webapp_room_description_label" xml:space="preserve"><value>Room description</value></data>
+  <data name="webapp_update_room" xml:space="preserve"><value>Update</value></data>
+  <data name="webapp_cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="webapp_confirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="webapp_confirm_remove_room" xml:space="preserve"><value>Delete this room? This action cannot be undone.</value></data>
+  <data name="webapp_status_room_updated" xml:space="preserve"><value>Room details updated.</value></data>
+  <data name="webapp_status_room_removed" xml:space="preserve"><value>Room deleted.</value></data>
+  <data name="webapp_status_room_manage_error" xml:space="preserve"><value>Could not update the room. Check the details and try again.</value></data>
+  <data name="webapp_start_santa" xml:space="preserve"><value>Start the draw</value></data>
+  <data name="webapp_confirm_start_santa" xml:space="preserve"><value>Start the draw now? Participants will receive their recipient's name in Telegram.</value></data>
+  <data name="webapp_status_starting_santa" xml:space="preserve"><value>Running the draw and sending the results…</value></data>
+  <data name="webapp_status_santa_started" xml:space="preserve"><value>The draw is complete. Participants have received their recipients.</value></data>
+  <data name="webapp_santa_already_started" xml:space="preserve"><value>The draw has already taken place.</value></data>
+  <data name="webapp_santa_not_enough_participants" xml:space="preserve"><value>At least two participants are required for the draw.</value></data>
+  <data name="webapp_santa_notification_intro" xml:space="preserve"><value>Your gift recipient in the room</value></data>
+  <data name="webapp_santa_notification_wishes" xml:space="preserve"><value>Your recipient's wishes:</value></data>
+  <data name="webapp_draw_complete" xml:space="preserve"><value>Draw complete</value></data>
+  <data name="webapp_back_to_rooms" xml:space="preserve"><value>← Back to rooms</value></data>
+  <data name="webapp_room_details_eyebrow" xml:space="preserve"><value>Your celebration</value></data>
+  <data name="webapp_participants_title" xml:space="preserve"><value>Participants</value></data>
+  <data name="webapp_my_profile_title" xml:space="preserve"><value>My information</value></data>
+  <data name="webapp_my_target_title" xml:space="preserve"><value>My gift recipient</value></data>
+  <data name="webapp_you" xml:space="preserve"><value>You</value></data>
+  <data name="webapp_username_label" xml:space="preserve"><value>Telegram</value></data>
+  <data name="webapp_my_wishes_title" xml:space="preserve"><value>My wishes</value></data>
+  <data name="webapp_wishes_empty" xml:space="preserve"><value>No wishes yet. Add text or an image to help Santa choose a gift.</value></data>
+  <data name="webapp_target_wishes_title" xml:space="preserve"><value>Wishes</value></data>
+  <data name="webapp_target_wishes_empty" xml:space="preserve"><value>This participant has not added any wishes yet.</value></data>
+  <data name="webapp_wishes_read_only" xml:space="preserve"><value>This demo room is view-only. Open the room in Telegram to change your wishes.</value></data>
+  <data name="webapp_wish_text_label" xml:space="preserve"><value>What would you like to receive?</value></data>
+  <data name="webapp_wish_text_placeholder" xml:space="preserve"><value>Write a wish (optional if you add an image)</value></data>
+  <data name="webapp_wish_image_label" xml:space="preserve"><value>Images (up to 10 MB each, 20 MB total)</value></data>
+  <data name="webapp_add_wish_button" xml:space="preserve"><value>Add a wish</value></data>
+  <data name="webapp_remove_wish_button" xml:space="preserve"><value>Delete</value></data>
+  <data name="webapp_wish_image_alt" xml:space="preserve"><value>Wish image</value></data>
+  <data name="webapp_status_loading_room" xml:space="preserve"><value>Loading room details…</value></data>
+  <data name="webapp_status_room_ready" xml:space="preserve"><value>Room details loaded.</value></data>
+  <data name="webapp_status_room_not_found" xml:space="preserve"><value>Room not found or you do not have access to it.</value></data>
+  <data name="webapp_status_room_error" xml:space="preserve"><value>Could not load room details. Please try again later.</value></data>
+  <data name="webapp_status_wish_added" xml:space="preserve"><value>Wish added.</value></data>
+  <data name="webapp_status_wish_image_added" xml:space="preserve"><value>Wish added. The image was also sent to you in Telegram.</value></data>
+  <data name="webapp_status_wish_removed" xml:space="preserve"><value>Wish deleted.</value></data>
+  <data name="webapp_status_saving_wish" xml:space="preserve"><value>Saving your wish…</value></data>
+  <data name="webapp_status_wish_error" xml:space="preserve"><value>Could not update your wish. Check the details and try again.</value></data>
+  <data name="webapp_status_wish_image_error" xml:space="preserve"><value>The wish was uploaded, but one of its images could not be displayed.</value></data>
+</root>

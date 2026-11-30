@@ -66,6 +66,12 @@ a {
   justify-content: space-between;
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .brand {
   gap: 10px;
   font-size: 15px;
@@ -100,6 +106,82 @@ a {
   border-radius: 50%;
   background: var(--red);
   box-shadow: 0 0 0 3px rgb(185 77 66 / 12%);
+}
+
+.language-menu {
+  position: relative;
+}
+
+.language-menu summary {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--green);
+  cursor: pointer;
+  list-style: none;
+}
+
+.language-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.language-menu summary svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.language-options {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 145px;
+  display: grid;
+  gap: 3px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 10px 24px rgb(32 44 39 / 12%);
+}
+
+.language-options button {
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.language-options button:hover,
+.language-options button[aria-current="true"] {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.language-options button:disabled {
+  cursor: wait;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 
 .eyebrow {
@@ -214,6 +296,14 @@ h3 {
 @media (max-width: 360px) {
   .app {
     width: min(100% - 32px, 520px);
+  }
+
+  .season-label > span:not(.season-dot) {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: 8px;
   }
 }
 

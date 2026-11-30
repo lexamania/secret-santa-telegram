@@ -23,10 +23,22 @@
           <span class="brand-mark" aria-hidden="true">S</span>
           <span data-i18n="brand">Таємний Санта</span>
         </a>
-        <span class="season-label">
-          <span class="season-dot" aria-hidden="true"></span>
-          <span data-i18n="season">Час ділитися радістю</span>
-        </span>
+        <div class="topbar-actions">
+          <span class="season-label">
+            <span class="season-dot" aria-hidden="true"></span>
+            <span data-i18n="season">Час ділитися радістю</span>
+          </span>
+          <details class="language-menu">
+            <summary data-i18n-aria-label="languageMenuLabel">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path>
+              </svg>
+              <span class="visually-hidden" data-i18n="languageMenuLabel">Змінити мову</span>
+            </summary>
+            <div class="language-options"></div>
+          </details>
+        </div>
       </header>
 
       <aside class="status-card" aria-live="polite">

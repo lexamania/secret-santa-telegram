@@ -23,14 +23,14 @@ public sealed class LiteDbUserRepository(ILiteDatabaseAsync database)
     public Task<UserEntity> GetOrCreateAsync(
         long id,
         string? username,
-        string? language = null,
+        string? languageCode = null,
         CancellationToken cancellationToken = default)
         => LiteDbUnitOfWork.ExecuteAsync(
             Database,
             unitOfWork => unitOfWork.Users.GetOrCreateInUnitOfWorkAsync(
                 id,
                 username,
-                language,
+                languageCode,
                 cancellationToken),
             cancellationToken);
 
@@ -114,6 +114,15 @@ public sealed class LiteDbUserRepository(ILiteDatabaseAsync database)
         {
             throw new InvalidOperationException("Not all affected users could be updated.");
         }
+    }
+
+    public Task UpdateLanguageAsync(
+        UserEntity user,
+        string languageCode,
+        CancellationToken cancellationToken = default)
+    {
+        user.PrefferedLanguage = languageCode;
+        return UpdateAsync(user, cancellationToken);
     }
 
     public Task SetStateAsync(

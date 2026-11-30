@@ -78,6 +78,11 @@ public class TelegramBotService(
         },
         new BotCommand
         {
+            Command = BotCommandsList.Language,
+            Description = BotCommandsList.Descriptions.Get(BotCommandsList.Language, localizer)!
+        },
+        new BotCommand
+        {
             Command = BotCommandsList.Stop,
             Description = BotCommandsList.Descriptions.Get(BotCommandsList.Stop, localizer)!
         }

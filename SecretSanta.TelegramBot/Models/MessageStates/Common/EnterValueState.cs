@@ -62,7 +62,7 @@ public class EnterValueState : MessageStateBase
 
     private async Task<string[]> GetButtonsAsync(MessageContext context)
     {
-        var cmdBtns = ButtonUtil.GetCommandsAsButtons(this);
+        var cmdBtns = ButtonUtil.GetCommandsKeyboard(this);
         var btns = _buttons is null ? [] : await _buttons(context);
         return _buttons is null
             ? cmdBtns

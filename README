@@ -2,6 +2,9 @@
 
 A little holiday magic, shared. Organize your Secret Santa with a Telegram bot.
 
+Use `/language` in the bot to choose language. Your
+selection is saved to your profile and used for future bot messages.
+
 ## Run locally
 
 Start the bot with a token from [@BotFather](https://t.me/BotFather):

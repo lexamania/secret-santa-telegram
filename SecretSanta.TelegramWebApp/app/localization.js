@@ -10,4 +10,7 @@ export function applyLocalization(localization) {
   for (const element of document.querySelectorAll("[data-i18n-placeholder]")) {
     element.placeholder = localization[element.dataset.i18nPlaceholder];
   }
+  for (const element of document.querySelectorAll("[data-i18n-aria-label]")) {
+    element.setAttribute("aria-label", localization[element.dataset.i18nAriaLabel]);
+  }
 }

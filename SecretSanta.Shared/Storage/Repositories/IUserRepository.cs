@@ -21,7 +21,7 @@ public interface IUserRepository
     /// </summary>
     /// <param name="id">The Telegram user ID.</param>
     /// <param name="username">The current Telegram username, if available.</param>
-    /// <param name="language">The user's Telegram language code, if available.</param>
+    /// <param name="languageCode">The user's Telegram language code, if available.</param>
     /// <param name="cancellationToken">Token used to cancel the operation.</param>
     /// <returns>The existing or newly created user.</returns>
     /// <exception cref="InvalidOperationException">An existing user could not be updated or the transaction could not be committed.</exception>
@@ -30,7 +30,7 @@ public interface IUserRepository
     Task<UserEntity> GetOrCreateAsync(
         long id,
         string? username,
-        string? language = null,
+        string? languageCode = null,
         CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -65,7 +65,19 @@ public interface IUserRepository
     Task UpdateAsync(IEnumerable<UserEntity> users, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Sets the user's current state and persists it.
+    /// Updates user's preferred language
+    /// </summary>
+    /// <param name="user">The user to update.</param>
+    /// <param name="languageCode">Supported language.</param>
+    /// <param name="cancellationToken">Token used to cancel the operation.</param>
+    /// <returns>A task that completes when language has been updated.</returns>
+    Task UpdateLanguageAsync(
+        UserEntity user,
+        string languageCode,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Sets user's current state and persists it.
     /// </summary>
     /// <param name="user">The user whose state will be set.</param>
     /// <param name="state">The state to persist.</param>
@@ -79,7 +91,7 @@ public interface IUserRepository
         CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Clears the user's current state and persists the change.
+    /// Clears user's current state and persists the change.
     /// </summary>
     /// <param name="user">The user whose state will be cleared.</param>
     /// <param name="cancellationToken">Token used to cancel the operation.</param>
@@ -89,7 +101,7 @@ public interface IUserRepository
     Task ClearStateAsync(UserEntity user, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Sets a user's selected room and clears their current state.
+    /// Sets user's selected room and clears their current state.
     /// </summary>
     /// <param name="user">The user entering the room.</param>
     /// <param name="room">The room to select.</param>
@@ -103,7 +115,7 @@ public interface IUserRepository
         CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Clears a user's selected room and current state.
+    /// Clears user's selected room and current state.
     /// </summary>
     /// <param name="user">The user leaving the room.</param>
     /// <param name="cancellationToken">Token used to cancel the operation.</param>

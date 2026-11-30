@@ -11,7 +11,8 @@ public sealed class TelegramInitDataMiddleware(RequestDelegate next)
     {
         if (!context.Request.Path.StartsWithSegments("/api")
             || context.Request.Path.StartsWithSegments("/api/health")
-            || context.Request.Path.StartsWithSegments("/api/localization"))
+            || context.Request.Path.StartsWithSegments("/api/localization")
+            || context.Request.Path.StartsWithSegments("/api/languages"))
         {
             await next(context);
             return;

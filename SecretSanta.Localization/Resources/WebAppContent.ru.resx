@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="webapp_brand" xml:space="preserve"><value>Тайный Санта</value></data>
+  <data name="webapp_brand_home" xml:space="preserve"><value>На главную страницу «Тайного Санты»</value></data>
+  <data name="webapp_language_menu_label" xml:space="preserve"><value>Изменить язык</value></data>
+  <data name="webapp_season" xml:space="preserve"><value>Время делиться радостью</value></data>
+  <data name="webapp_hero_eyebrow" xml:space="preserve"><value>Немного праздничного волшебства</value></data>
+  <data name="webapp_hero_title_first_line" xml:space="preserve"><value>Время дарить</value></data>
+  <data name="webapp_hero_title_second_line" xml:space="preserve"><value>и удивлять</value></data>
+  <data name="webapp_welcome_copy" xml:space="preserve"><value>Соберите близких на праздник, полный тёплых встреч и продуманных сюрпризов.</value></data>
+  <data name="webapp_rooms_eyebrow" xml:space="preserve"><value>Ваши праздники</value></data>
+  <data name="webapp_rooms_title" xml:space="preserve"><value>Мои комнаты</value></data>
+  <data name="webapp_room_search_placeholder" xml:space="preserve"><value>Поиск по ссылке или ID комнаты</value></data>
+  <data name="webapp_room_search_invalid" xml:space="preserve"><value>Введите полную ссылку-приглашение или ID комнаты.</value></data>
+  <data name="webapp_join_room_question" xml:space="preserve"><value>Присоединиться к этой комнате?</value></data>
+  <data name="webapp_join_room_name_placeholder" xml:space="preserve"><value>Ваше имя в комнате</value></data>
+  <data name="webapp_join_room" xml:space="preserve"><value>Присоединиться</value></data>
+  <data name="webapp_status_room_joined" xml:space="preserve"><value>Вы присоединились к комнате.</value></data>
+  <data name="webapp_status_room_already_participant" xml:space="preserve"><value>Вы уже участвуете в этой комнате.</value></data>
+  <data name="webapp_status_room_join_error" xml:space="preserve"><value>Не удалось присоединиться к комнате. Попробуйте позже.</value></data>
+  <data name="webapp_empty_title" xml:space="preserve"><value>Здесь начинается ваша новая традиция</value></data>
+  <data name="webapp_empty_description" xml:space="preserve"><value>Комнаты появятся здесь, когда вы присоединитесь к одной из них или создадите свою.</value></data>
+  <data name="webapp_footer" xml:space="preserve"><value>Дарите подарки, а не догадки</value></data>
+  <data name="webapp_status_initializing" xml:space="preserve"><value>Готовим всё к празднику…</value></data>
+  <data name="webapp_status_open_in_telegram" xml:space="preserve"><value>Откройте эту страницу в Telegram, чтобы посмотреть комнаты.</value></data>
+  <data name="webapp_status_loading_rooms" xml:space="preserve"><value>Загружаем ваши комнаты…</value></data>
+  <data name="webapp_status_rooms_ready" xml:space="preserve"><value>Ваши комнаты Тайного Санты готовы.</value></data>
+  <data name="webapp_status_no_rooms" xml:space="preserve"><value>Пока нет комнат. Создайте комнату или откройте приглашение от бота.</value></data>
+  <data name="webapp_status_invalid_telegram" xml:space="preserve"><value>Не удалось проверить сессию Telegram. Закройте и снова откройте Mini App.</value></data>
+  <data name="webapp_status_server_not_configured" xml:space="preserve"><value>Сервер ещё не настроен для проверки сессий Telegram.</value></data>
+  <data name="webapp_status_connection_error" xml:space="preserve"><value>Не удалось подключиться к серверу. Проверьте подключение и попробуйте ещё раз.</value></data>
+  <data name="webapp_status_language_update_error" xml:space="preserve"><value>Не удалось изменить язык. Проверьте подключение и попробуйте ещё раз.</value></data>
+  <data name="webapp_status_rooms_error" xml:space="preserve"><value>Не удалось загрузить комнаты. Попробуйте позже.</value></data>
+  <data name="webapp_rooms_count_one" xml:space="preserve"><value>комната</value></data>
+  <data name="webapp_rooms_count_few" xml:space="preserve"><value>комнаты</value></data>
+  <data name="webapp_rooms_count_many" xml:space="preserve"><value>комнат</value></data>
+  <data name="webapp_participants_count_one" xml:space="preserve"><value>участник</value></data>
+  <data name="webapp_participants_count_few" xml:space="preserve"><value>участника</value></data>
+  <data name="webapp_participants_count_many" xml:space="preserve"><value>участников</value></data>
+  <data name="webapp_admin" xml:space="preserve"><value>Администратор</value></data>
+  <data name="webapp_admin_panel_title" xml:space="preserve"><value>Панель администратора</value></data>
+  <data name="webapp_edit_room" xml:space="preserve"><value>Изменить комнату</value></data>
+  <data name="webapp_remove_room" xml:space="preserve"><value>Удалить</value></data>
+  <data name="webapp_room_title_label" xml:space="preserve"><value>Название комнаты</value></data>
+  <data name="webapp_room_description_label" xml:space="preserve"><value>Описание комнаты</value></data>
+  <data name="webapp_update_room" xml:space="preserve"><value>Обновить</value></data>
+  <data name="webapp_cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="webapp_confirm" xml:space="preserve"><value>Подтвердить</value></data>
+  <data name="webapp_confirm_remove_room" xml:space="preserve"><value>Удалить комнату? Это действие нельзя отменить.</value></data>
+  <data name="webapp_status_room_updated" xml:space="preserve"><value>Данные комнаты обновлены.</value></data>
+  <data name="webapp_status_room_removed" xml:space="preserve"><value>Комната удалена.</value></data>
+  <data name="webapp_status_room_manage_error" xml:space="preserve"><value>Не удалось изменить комнату. Проверьте данные и попробуйте ещё раз.</value></data>
+  <data name="webapp_start_santa" xml:space="preserve"><value>Начать жеребьёвку</value></data>
+  <data name="webapp_confirm_start_santa" xml:space="preserve"><value>Начать жеребьёвку сейчас? Участники получат имена своих получателей в Telegram.</value></data>
+  <data name="webapp_status_starting_santa" xml:space="preserve"><value>Проводим жеребьёвку и отправляем результаты…</value></data>
+  <data name="webapp_status_santa_started" xml:space="preserve"><value>Жеребьёвка завершена. Участники получили имена своих получателей.</value></data>
+  <data name="webapp_santa_already_started" xml:space="preserve"><value>Жеребьёвка уже проведена.</value></data>
+  <data name="webapp_santa_not_enough_participants" xml:space="preserve"><value>Для жеребьёвки нужно как минимум два участника.</value></data>
+  <data name="webapp_santa_notification_intro" xml:space="preserve"><value>Ваш получатель подарка в комнате</value></data>
+  <data name="webapp_santa_notification_wishes" xml:space="preserve"><value>Пожелания получателя:</value></data>
+  <data name="webapp_draw_complete" xml:space="preserve"><value>Жеребьёвка завершена</value></data>
+  <data name="webapp_back_to_rooms" xml:space="preserve"><value>← К комнатам</value></data>
+  <data name="webapp_room_details_eyebrow" xml:space="preserve"><value>Ваш праздник</value></data>
+  <data name="webapp_participants_title" xml:space="preserve"><value>Участники</value></data>
+  <data name="webapp_my_profile_title" xml:space="preserve"><value>Моя информация</value></data>
+  <data name="webapp_my_target_title" xml:space="preserve"><value>Мой получатель подарка</value></data>
+  <data name="webapp_you" xml:space="preserve"><value>Вы</value></data>
+  <data name="webapp_username_label" xml:space="preserve"><value>Telegram</value></data>
+  <data name="webapp_my_wishes_title" xml:space="preserve"><value>Мои пожелания</value></data>
+  <data name="webapp_wishes_empty" xml:space="preserve"><value>Пожеланий пока нет. Добавьте текст или изображение, чтобы помочь Санте выбрать подарок.</value></data>
+  <data name="webapp_target_wishes_title" xml:space="preserve"><value>Пожелания</value></data>
+  <data name="webapp_target_wishes_empty" xml:space="preserve"><value>Участник ещё не добавил пожеланий.</value></data>
+  <data name="webapp_wishes_read_only" xml:space="preserve"><value>Демо-комната доступна только для просмотра. Откройте комнату в Telegram, чтобы изменить пожелания.</value></data>
+  <data name="webapp_wish_text_label" xml:space="preserve"><value>Что вы хотели бы получить?</value></data>
+  <data name="webapp_wish_text_placeholder" xml:space="preserve"><value>Напишите пожелание (необязательно, если добавляете изображение)</value></data>
+  <data name="webapp_wish_image_label" xml:space="preserve"><value>Изображения (до 10 МБ каждое, 20 МБ всего)</value></data>
+  <data name="webapp_add_wish_button" xml:space="preserve"><value>Добавить пожелание</value></data>
+  <data name="webapp_remove_wish_button" xml:space="preserve"><value>Удалить</value></data>
+  <data name="webapp_wish_image_alt" xml:space="preserve"><value>Изображение пожелания</value></data>
+  <data name="webapp_status_loading_room" xml:space="preserve"><value>Загружаем информацию о комнате…</value></data>
+  <data name="webapp_status_room_ready" xml:space="preserve"><value>Информация о комнате загружена.</value></data>
+  <data name="webapp_status_room_not_found" xml:space="preserve"><value>Комната не найдена или у вас нет к ней доступа.</value></data>
+  <data name="webapp_status_room_error" xml:space="preserve"><value>Не удалось загрузить информацию о комнате. Попробуйте позже.</value></data>
+  <data name="webapp_status_wish_added" xml:space="preserve"><value>Пожелание добавлено.</value></data>
+  <data name="webapp_status_wish_image_added" xml:space="preserve"><value>Пожелание добавлено. Изображение также отправлено вам в Telegram.</value></data>
+  <data name="webapp_status_wish_removed" xml:space="preserve"><value>Пожелание удалено.</value></data>
+  <data name="webapp_status_saving_wish" xml:space="preserve"><value>Сохраняем пожелание…</value></data>
+  <data name="webapp_status_wish_error" xml:space="preserve"><value>Не удалось обновить пожелание. Проверьте данные и попробуйте ещё раз.</value></data>
+  <data name="webapp_status_wish_image_error" xml:space="preserve"><value>Пожелание загружено, но одно из изображений не удалось показать.</value></data>
+</root>

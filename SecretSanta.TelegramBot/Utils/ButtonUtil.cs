@@ -1,6 +1,10 @@
-using SecretSanta.TelegramBot.Models.MessageStates.Base;
+using SecretSanta.Localization.Services;
 using SecretSanta.Shared.Models;
 using SecretSanta.Shared.Storage.Entities;
+using SecretSanta.TelegramBot.Models.MessageStates.Base;
+using SecretSanta.TelegramBot.Models.Queries;
+
+using Telegram.Bot.Types.ReplyMarkups;
 
 namespace SecretSanta.TelegramBot.Utils;
 
@@ -20,11 +24,22 @@ public static class ButtonUtil
             : null;
     }
 
-    public static string[] GetCommandsAsButtons(IMessageState state)
-        => [..state.ReadOnlyCommands.Keys];
+    public static string[] GetCommandsKeyboard(IMessageState state)
+        => [.. state.ReadOnlyCommands.Keys];
 
-    public static string[] GetRoomButtons(IEnumerable<PartyRoomEntity> rooms)
+    public static string[] GetRoomsKeyboard(IEnumerable<PartyRoomEntity> rooms)
         => rooms
             .Select(GenerateRoomButton)
             .ToArray()!;
+
+    public static InlineKeyboardMarkup GetLanguagesKeyboard(string? selectedLanguage)
+        => new(LanguageManager.Languages.Select(language =>
+            new[]
+            {
+                InlineKeyboardButton.WithCallbackData(
+                    language.Code == selectedLanguage
+                        ? $"✓ {language.Name}"
+                        : language.Name,
+                    $"{LanguageQuery.Query}{language.Code}")
+            }));
 }

@@ -85,6 +85,10 @@ previews; wish changes and admin room management require an authenticated
 Telegram session.
 
 Mini App text is stored in `SecretSanta.Localization/Resources/WebAppContent.resx`
-and loaded from `/api/localization`. Ukrainian is the current supported and
-default language; the API falls back to it when the requested language is not
-supported.
+and its culture-specific resource files, then loaded from `/api/localization`.
+The supported languages and their native names are loaded from `/api/languages`.
+Ukrainian is the default language; Ukrainian, English, and russian are currently
+available. The selection is saved to the user's profile and used the next time
+the Mini App loads. In Development, the test API keeps the selected language
+in memory until the API restarts; a browser preview without Telegram also keeps
+the selection in local storage.

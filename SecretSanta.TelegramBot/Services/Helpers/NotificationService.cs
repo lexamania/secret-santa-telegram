@@ -2,7 +2,6 @@ using System.Net;
 
 using SecretSanta.TelegramBot.Attributes;
 using SecretSanta.Shared.Storage.Entities;
-using SecretSanta.Localization.Localizers;
 
 using Telegram.Bot;
 using Telegram.Bot.Types;
@@ -60,6 +59,23 @@ public sealed class NotificationService(
         var safeMessage = WebUtility.HtmlEncode(message);
         var tasks = users.Select(user => SendStagedMessage(user, safeMessage)).ToArray();
         return Task.WhenAll(tasks);
+    }
+
+    /// <summary>
+    /// Answer on query selection
+    /// </summary>
+    public Task AnswerCallbackQuery(string queryId, string? message = null)
+    {
+        return Bot.AnswerCallbackQuery(queryId, text: message);
+    }
+
+    public Task EditMessage(long chatId, int messageId, string message, InlineKeyboardMarkup? buttons = null)
+    {
+        return Bot.EditMessageText(
+            chatId,
+            messageId,
+            message,
+            replyMarkup: buttons);
     }
 
 

@@ -5,9 +5,19 @@ export async function registerSession(initData) {
     return;
   }
 
-  await requestApi("/api/session", {
+  const response = await requestApi("/api/session", {
     method: "POST",
     initData,
+  });
+  return response.json();
+}
+
+export async function updateLanguage(initData, language) {
+  await requestApi("/api/session/language", {
+    method: "PUT",
+    initData,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ language }),
   });
 }
 

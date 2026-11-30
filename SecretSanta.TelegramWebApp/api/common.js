@@ -16,3 +16,16 @@ export async function getLocalization(language) {
 
   return localization;
 }
+
+export async function getLanguages() {
+  const response = await requestApi("/api/languages");
+  const languages = await response.json();
+  if (!Array.isArray(languages)
+      || languages.some(language => !language
+        || typeof language.code !== "string"
+        || typeof language.name !== "string")) {
+    throw new Error("The server returned an unexpected supported languages response.");
+  }
+
+  return languages;
+}

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="cmd_start" xml:space="preserve"><value>'/start {roomId}' перейти в комнату</value></data>
+  <data name="cmd_help" xml:space="preserve"><value>список команд</value></data>
+  <data name="cmd_stop" xml:space="preserve"><value>перейти в главное меню</value></data>
+  <data name="cmd_language" xml:space="preserve"><value>изменить язык</value></data>
+  <data name="cmd_create_room" xml:space="preserve"><value>создать новую комнату</value></data>
+  <data name="cmd_select_room" xml:space="preserve"><value>открыть комнату</value></data>
+  <data name="cmd_delete_room" xml:space="preserve"><value>удалить комнату</value></data>
+  <data name="cmd_show_rooms" xml:space="preserve"><value>список моих комнат</value></data>
+  <data name="cmd_modify_room" xml:space="preserve"><value>изменить описание комнаты</value></data>
+  <data name="cmd_leave_room" xml:space="preserve"><value>прекратить участие и покинуть комнату</value></data>
+  <data name="cmd_show_room_info" xml:space="preserve"><value>информация о комнате</value></data>
+  <data name="cmd_show_me" xml:space="preserve"><value>информация обо мне</value></data>
+  <data name="cmd_show_target" xml:space="preserve"><value>мой получатель подарка</value></data>
+  <data name="cmd_add_wishes" xml:space="preserve"><value>добавить пожелания</value></data>
+  <data name="cmd_clear_wishes" xml:space="preserve"><value>очистить список пожеланий</value></data>
+  <data name="cmd_back_to_menu" xml:space="preserve"><value>вернуться к списку комнат</value></data>
+  <data name="cmd_start_santa" xml:space="preserve"><value>начать жеребьёвку Тайного Санты</value></data>
+  <data name="cmd_notify_everyone" xml:space="preserve"><value>уведомить всех в комнате</value></data>
+  <data name="msg_err_server" xml:space="preserve"><value>❌ Что-то пошло не так. Попробуйте ещё раз! ❌</value></data>
+  <data name="msg_err_command" xml:space="preserve"><value>❌ Неизвестная команда! Попробуйте ещё раз. ❌</value></data>
+  <data name="msg_err_text" xml:space="preserve"><value>❌ Не удалось распознать текст! Попробуйте ещё раз. ❌</value></data>
+  <data name="msg_menu" xml:space="preserve"><value>☃️ Меню бота ☃️</value></data>
+  <data name="msg_enter_title" xml:space="preserve"><value>Введите название комнаты:</value></data>
+  <data name="msg_enter_description" xml:space="preserve"><value>Введите описание события:</value></data>
+  <data name="msg_enter_name" xml:space="preserve"><value>Введите своё имя:</value></data>
+  <data name="msg_room_created" xml:space="preserve"><value>Комната создана! 🥳</value></data>
+  <data name="msg_room_link" xml:space="preserve"><value>Ссылка на комнату:</value></data>
+  <data name="msg_room_admin" xml:space="preserve"><value>Администратор:</value></data>
+  <data name="msg_room_modifyed" xml:space="preserve"><value>Описание комнаты обновлено! 🥳</value></data>
+  <data name="msg_choose_room" xml:space="preserve"><value>Выберите комнату:</value></data>
+  <data name="msg_rooms_list" xml:space="preserve"><value>Список ваших комнат</value></data>
+  <data name="msg_room_deleted" xml:space="preserve"><value>Комната удалена! 🥳</value></data>
+  <data name="msg_err_zero_rooms" xml:space="preserve"><value>У вас нет комнат!</value></data>
+  <data name="msg_err_room_doesnt_exist" xml:space="preserve"><value>❌ Комната с таким кодом не найдена!</value></data>
+  <data name="msg_user_target" xml:space="preserve"><value>🎅 Ваш получатель подарка:</value></data>
+  <data name="msg_wishes_list" xml:space="preserve"><value>🎁 Список пожеланий 🎁</value></data>
+  <data name="msg_err_santa_is_still_offline" xml:space="preserve"><value>🛎 Жеребьёвка Тайного Санты ещё не началась! 🛎</value></data>
+  <data name="msg_user_add_wishes" xml:space="preserve"><value>🎁 &lt;b&gt;Начните добавлять свои пожелания.&lt;/b&gt; 🎁
+
+   &lt;b&gt;&lt;u&gt;Правила&lt;/u&gt;&lt;/b&gt;:
+1. Пожелания можно отправлять отдельными сообщениями.
+2. Разрешены текст и изображения.
+4. Чтобы закончить, отправьте /stop</value></data>
+  <data name="msg_user_wish_is_added" xml:space="preserve"><value>🎁 Пожелание добавлено! 🥳
+Продолжайте добавлять пожелания или завершите командой /stop</value></data>
+  <data name="msg_user_wishes_is_cleared" xml:space="preserve"><value>🎁 Пожелания очищены!</value></data>
+  <data name="msg_err_need_admin_rights" xml:space="preserve"><value>❌ Вы не администратор этой комнаты!</value></data>
+  <data name="msg_err_admin_cant_leave_room" xml:space="preserve"><value>Как администратор, вы не можете покинуть эту комнату!
+При необходимости удалите её из главного меню.</value></data>
+  <data name="msg_user_start_registration" xml:space="preserve"><value>🥳 Начинаем регистрацию!</value></data>
+  <data name="msg_user_registered" xml:space="preserve"><value>🥳 Вы зарегистрированы! 🥳</value></data>
+  <data name="msg_new_participant" xml:space="preserve"><value>присоединился к </value></data>
+  <data name="msg_err_room_joining" xml:space="preserve"><value>❌ К этой комнате больше нельзя присоединиться!</value></data>
+  <data name="msg_participants_list" xml:space="preserve"><value>🎅 Список участников:</value></data>
+  <data name="msg_start_santa" xml:space="preserve"><value>Начинаем жеребьёвку Тайного Санты 🎰!</value></data>
+  <data name="msg_ntf_santa_finished" xml:space="preserve"><value>🥳 Жеребьёвка Тайного Санты завершена. 🥳</value></data>
+  <data name="msg_err_santa_not_enough_participants" xml:space="preserve"><value>Недостаточно участников для жеребьёвки!</value></data>
+  <data name="msg_err_santa_was_played" xml:space="preserve"><value>❌ Жеребьёвка уже завершена!</value></data>
+  <data name="msg_user_left_room" xml:space="preserve"><value>🗿 Вы больше не участвуете! 🗿</value></data>
+  <data name="msg_ntf_user_left_room" xml:space="preserve"><value>покинул комнату! 🗿</value></data>
+  <data name="msg_err_room_leaving" xml:space="preserve"><value>❌ Покинуть эту комнату больше нельзя!</value></data>
+  <data name="msg_enter_message" xml:space="preserve"><value>Введите сообщение:</value></data>
+  <data name="msg_message_is_sent" xml:space="preserve"><value>Сообщение отправлено!</value></data>
+  <data name="msg_message_ask_confirmation" xml:space="preserve"><value>Вы уверены? (Да/Нет)</value></data>
+  <data name="msg_language_prompt" xml:space="preserve"><value>Выберите язык:</value></data>
+  <data name="msg_language_selected" xml:space="preserve"><value>Язык интерфейса изменён на {0}.</value></data>
+  <data name="msg_language_selection_error" xml:space="preserve"><value>Не удалось изменить язык. Попробуйте ещё раз.</value></data>
+  <data name="btn_yes" xml:space="preserve"><value>Да</value></data>
+  <data name="btn_no" xml:space="preserve"><value>Нет</value></data>
+</root>

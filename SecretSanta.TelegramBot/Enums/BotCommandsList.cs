@@ -4,8 +4,8 @@ public static class BotCommandsList
 {
     public const string Start = "/start";
     public const string Help = "/help";
-    public const string Back = "/back";
     public const string Stop = "/stop";
+    public const string Language = "/language";
 
     public const string CreateRoom = "/create_room";
     public const string SelectRoom = "/select_room";
@@ -21,6 +21,7 @@ public static class BotCommandsList
     public const string ModifyRoom = "/modify_room";
     public const string NotifyEveryone = "/notify_everyone";
     public const string StartSanta = "/start_santa";
+    public const string Back = "/back";
 
     public static class Descriptions
     {
@@ -30,6 +31,7 @@ public static class BotCommandsList
             Help => localizer.Commands.Help,
             Back => localizer.Commands.BackToMenu,
             Stop => localizer.Commands.Stop,
+            Language => localizer.Commands.Language,
             CreateRoom => localizer.Commands.CreateRoom,
             SelectRoom => localizer.Commands.SelectRoom,
             DeleteRoom => localizer.Commands.DeleteRoom,

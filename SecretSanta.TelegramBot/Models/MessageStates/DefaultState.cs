@@ -28,7 +28,6 @@ public class DefaultState : MessageStateBase
         Commands[BotCommandsList.ShowRooms] = new ShowRoomsBotCommand(services);
         Commands[BotCommandsList.CreateRoom] = new CreateRoomBotCommand(createRoomState);
         Commands[BotCommandsList.DeleteRoom] = new DeleteRoomBotCommand(services, deleteRoomState);
-        // Commands[BotCommandsList.SelectRoom] = new SelectRoomBotCommand(services, selectRoomState);
     }
 
     public override Task SendWelcomeMessage(Chat chat, MessageContext context)
