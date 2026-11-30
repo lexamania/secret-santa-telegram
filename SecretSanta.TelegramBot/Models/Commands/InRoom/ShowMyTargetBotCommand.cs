@@ -11,8 +11,8 @@ public class ShowMyTargetBotCommand(ServicesContext services)
 {
     public override async Task Execute(Chat chat, MessageContext context)
     {
-        var room = context.User.SelectedRoom!;
-        var me = room.GetParticipant(context.User.TelegramUserId);
+        var room = context.BotUser.SelectedRoom!;
+        var me = room.GetParticipant(context.BotUser.TelegramUserId);
 
         if (me.TargetUserId is null)
         {

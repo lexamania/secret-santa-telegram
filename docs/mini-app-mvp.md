@@ -46,8 +46,10 @@ Santa. They are not visible to other room members or room admins by default.
 ## Existing implementation to preserve and reuse
 
 - Shared room/user storage and domain code live in `SecretSanta.Shared`.
-- Persistence is accessed through `ISantaDatabase`, `IUserRepository`, and
-  `IRoomRepository`; the current implementation is LiteDB. Repository APIs use
+- Shared profile and room persistence is accessed through `ISantaDatabase`,
+  `IUserRepository`, and `IRoomRepository`; the current implementation is
+  LiteDB. Telegram-bot workflow state and selected room are kept separately in
+  the bot-only `BotUsers` collection, not in user profiles. Repository APIs use
   async methods so another provider can be substituted without changing the
   bot/API consumers. The LiteDB provider uses `LiteDB.Async` for asynchronous
   database operations.

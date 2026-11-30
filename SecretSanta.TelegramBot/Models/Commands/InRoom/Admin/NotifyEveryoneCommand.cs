@@ -16,7 +16,7 @@ public class NotifyEveryoneCommand(
 {
     public override Task Execute(Chat chat, MessageContext context)
     {
-        return context.User.IsAdmin()
+        return context.BotUser.IsAdmin()
             ? notifyEveryoneState.StartState(chat, context)
             : services.Notifications.SendNeedAdminRights(chat.Id);
     }

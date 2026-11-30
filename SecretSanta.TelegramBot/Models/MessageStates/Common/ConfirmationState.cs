@@ -18,7 +18,7 @@ public class ConfirmationState(
             Services.Localizer.Buttons.No
         };
         return Services.Notifications.SendStagedMessage(
-            context.User.TelegramUserId,
+            context.BotUser.TelegramUserId,
             Services.Localizer.Messages.MessageAskConfirmation,
             buttons!);
     }
@@ -32,19 +32,19 @@ public class ConfirmationState(
                 await callback.Invoke(chat, context);
                 await Services.GlobalHandler.ResetStateAsync(
                     chat,
-                    context.User.TelegramUserId,
+                    context.BotUser.TelegramUserId,
                     sendWelcomeMessage: false);
                 return true;
             }
 
             if (CompareButton(context.Message.TextMsg!.Text, Services.Localizer.Buttons.No))
             {
-                await Services.GlobalHandler.ResetStateAsync(chat, context.User.TelegramUserId);
+                await Services.GlobalHandler.ResetStateAsync(chat, context.BotUser.TelegramUserId);
                 return true;
             }
         }
 
-        await Services.Notifications.SendWrongText(context.User.TelegramUserId);
+        await Services.Notifications.SendWrongText(context.BotUser.TelegramUserId);
         return true;
     }
 

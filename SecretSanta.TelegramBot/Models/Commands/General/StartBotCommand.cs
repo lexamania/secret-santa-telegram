@@ -21,7 +21,7 @@ public class StartBotCommand(
 
         if (args.Length == 0)
         { 
-            await services.GlobalHandler.ResetStateAsync(chat, context.User.TelegramUserId);
+            await services.GlobalHandler.ResetStateAsync(chat, context.BotUser.TelegramUserId);
             return;
         }
 
@@ -40,7 +40,7 @@ public class StartBotCommand(
             return;
         }
 
-        if (room.HasParticipant(context.User.TelegramUserId))
+        if (room.HasParticipant(context.BotUser.TelegramUserId))
             await RedirectToRoom(chat, context, room);
         else
             await RegisterInRoom(chat, context, room);

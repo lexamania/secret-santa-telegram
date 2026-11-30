@@ -1,7 +1,7 @@
 using SecretSanta.TelegramBot.Attributes;
 using SecretSanta.TelegramBot.Services.Helpers;
 using SecretSanta.TelegramBot.Services.MessageHandlers;
-using SecretSanta.Shared.Storage;
+using SecretSanta.Shared.Storage.Interfaces;
 
 namespace SecretSanta.TelegramBot.Models;
 

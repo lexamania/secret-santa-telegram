@@ -29,7 +29,7 @@ public abstract class MessageStateBase(
     public virtual async Task PrepareState(MessageContext context)
     {
         context.State.States = StateUtil.CalculateStates(this);
-        await Services.Database.Users.SetStateAsync(context.User, context.State);
+        await Services.Database.BotUsers.SetStateAsync(context.BotUser, context.State);
     }
 
     public abstract Task SendWelcomeMessage(Chat chat, MessageContext context);

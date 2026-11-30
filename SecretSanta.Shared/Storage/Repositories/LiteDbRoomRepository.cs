@@ -4,10 +4,15 @@ using LiteDB.Async;
 using SecretSanta.Shared.Extensions;
 using SecretSanta.Shared.Models;
 using SecretSanta.Shared.Storage.Entities;
+using SecretSanta.Shared.Storage.Interfaces;
+using SecretSanta.Shared.Storage.Repositories.Base;
 
 namespace SecretSanta.Shared.Storage.Repositories;
 
-public sealed class LiteDbRoomRepository(ILiteDatabaseAsync database, IUserRepository users)
+public sealed class LiteDbRoomRepository(
+    ILiteDatabaseAsync database,
+    IUserRepository users,
+    IBotUserRepository botUsers)
     : LiteDbRepositoryBase<PartyRoomEntity>(database, "rooms"), IRoomRepository
 {
     public async Task<PartyRoomEntity?> GetByIdAsync(
@@ -138,23 +143,7 @@ public sealed class LiteDbRoomRepository(ILiteDatabaseAsync database, IUserRepos
         var room = await GetByIdAsync(roomId, cancellationToken)
             ?? throw new InvalidOperationException("The room to delete was not found.");
 
-        var participantIds = room.Participants
-            .Select(participant => participant.TelegramUserId)
-            .ToArray();
-        var roomUsers = await users.GetByIdsAsync(participantIds, cancellationToken);
-
-        foreach (var roomUser in roomUsers)
-        {
-            if (roomUser.SelectedRoom?.Id == room.Id)
-            {
-                roomUser.SelectedRoom = null;
-                roomUser.CurrentState = null;
-            }
-        }
-
         cancellationToken.ThrowIfCancellationRequested();
-        await users.UpdateAsync(roomUsers, cancellationToken);
-
         if (!await Collection.DeleteAsync(room.Id.Value))
         {
             throw new InvalidOperationException("The room could not be deleted.");
@@ -199,8 +188,6 @@ public sealed class LiteDbRoomRepository(ILiteDatabaseAsync database, IUserRepos
         {
             throw new InvalidOperationException("The room membership could not be updated.");
         }
-
-        await users.ExitRoomAsync(transactionUser, cancellationToken);
     }
 
     private async Task AddUserToRoomCoreAsync(

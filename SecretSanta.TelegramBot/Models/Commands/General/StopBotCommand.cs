@@ -11,6 +11,6 @@ public class StopBotCommand(ServicesContext services)
 {
     public override async Task Execute(Chat chat, MessageContext context)
     {
-        await services.GlobalHandler.ResetStateAsync(chat, context.User.TelegramUserId);
+        await services.GlobalHandler.ResetStateAsync(chat, context.BotUser.TelegramUserId);
     }
 }

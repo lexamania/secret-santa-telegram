@@ -27,14 +27,14 @@ public class ModifyRoomState : SequentialMessageStateBase
 
     public override async Task<bool> ProcessMessage(Chat chat, MessageContext context)
     {
-        var room = context.User.SelectedRoom!;
+        var room = context.BotUser.SelectedRoom!;
         room.Title = context.State.Arguments[StateArgsList.Title];
         room.Description = context.State.Arguments[StateArgsList.Description];
         await Services.Database.Rooms.UpdateAsync(room);
 
         await Services.Notifications.SendMessage(
-            context.User.TelegramUserId, Services.Localizer.Messages.RoomModified);
-        await Services.GlobalHandler.ResetStateAsync(chat, context.User.TelegramUserId);
+            context.BotUser.TelegramUserId, Services.Localizer.Messages.RoomModified);
+        await Services.GlobalHandler.ResetStateAsync(chat, context.BotUser.TelegramUserId);
         return true;
     }
 }

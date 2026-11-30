@@ -11,7 +11,7 @@ public class DeleteRoomBotCommand(ServicesContext services)
     public override async Task Execute(Chat chat, MessageContext context)
     {
         var rooms = await services.Database.Rooms.GetByAdminAsync(
-            context.User.TelegramUserId);
+            context.BotUser.TelegramUserId);
 
         if (rooms.Count == 0)
         {

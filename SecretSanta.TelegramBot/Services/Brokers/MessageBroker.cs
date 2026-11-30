@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 
 using SecretSanta.Localization.Services;
+using SecretSanta.Shared.Storage.Entities;
 using SecretSanta.TelegramBot.Attributes;
 
 using Telegram.Bot.Types;
@@ -23,40 +24,23 @@ public class MessageBroker(
                 msg.From.LanguageCode)
             : await services.Database.Users.GetOrCreateAsync(msg.Chat.Id, msg.Chat.Username);
 
+        var botUser = await services.Database.BotUsers.GetOrCreateAsync(user.TelegramUserId);
         var language = LanguageManager.GetSupportedLanguage(user.PrefferedLanguage);
 
         using (cultureSwitcher.UseCulture(language))
         {
             try
             {
-                if (await services.GlobalHandler.HandleMessage(msg, user))
+                if (await services.GlobalHandler.HandleMessage(msg, botUser))
                     return;
 
-                logger.LogError(
-                    "Message was not handled for chat {ChatId}. " +
-                    "Update type: {UpdateType}, message type: {MessageType}, " +
-                    "text: {MessageText}, state: {CurrentState}, " +
-                    "selected room: {SelectedRoom}.",
-                    msg.Chat.Id,
-                    type,
-                    msg.Type,
-                    msg.Text,
-                    user.CurrentState,
-                    user.SelectedRoom);
+                LogError("Message was not handled for chat {ChatId}. ",
+                    msg, type, botUser);
             }
             catch (Exception ex)
             {
-                logger.LogError(ex,
-                    "Failed to process update for chat {ChatId}. " +
-                    "Update type: {UpdateType}, message type: {MessageType}, " +
-                    "text: {MessageText}, state: {CurrentState}, " +
-                    "selected room: {SelectedRoom}.",
-                    msg.Chat.Id,
-                    type,
-                    msg.Type,
-                    msg.Text,
-                    user.CurrentState,
-                    user.SelectedRoom);
+                LogError("Failed to process update for chat {ChatId}. ",
+                    msg, type, botUser, ex);
             }
 
             await services.Notifications.SendMessage(
@@ -64,5 +48,25 @@ public class MessageBroker(
                 services.Localizer.Messages.ErrServer);
             await services.GlobalHandler.ResetStateAsync(msg.Chat, user.TelegramUserId);
         }
+    }
+
+    private void LogError(
+        string errorMessage,
+        Message msg,
+        UpdateType type,
+        BotUserEntity botUser,
+        Exception? innerException = default)
+    {
+        logger.LogError(innerException,
+            errorMessage +
+            "Update type: {UpdateType}, message type: {MessageType}, " +
+            "text: {MessageText}, state: {CurrentState}, " +
+            "selected room: {SelectedRoom}.",
+            msg.Chat.Id,
+            type,
+            msg.Type,
+            msg.Text,
+            botUser.CurrentState,
+            botUser.SelectedRoom);
     }
 }

@@ -8,9 +8,14 @@ namespace SecretSanta.TelegramBot.Models.Commands.General;
 public sealed class SetLanguageBotCommand(ServicesContext services)
     : BotCommandBase(BotCommandsList.Language)
 {
-    public override Task Execute(Chat chat, MessageContext context)
-        => services.Notifications.SendStagedMessage(
+    public override async Task Execute(Chat chat, MessageContext context)
+    {
+        var user = await services.Database.Users.GetByIdAsync(context.BotUser.TelegramUserId)
+            ?? throw new InvalidOperationException("The user was not found.");
+
+        await services.Notifications.SendStagedMessage(
             chat.Id,
             services.Localizer.Messages.LanguagePrompt,
-            KeyboardUtil.GetLanguagesKeyboard(context.User.PrefferedLanguage));
+            KeyboardUtil.GetLanguagesKeyboard(user.PrefferedLanguage));
+    }
 }

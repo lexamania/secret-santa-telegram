@@ -1,8 +1,8 @@
 using SecretSanta.Localization.Localizers;
 using SecretSanta.Shared.Extensions;
 using SecretSanta.Shared.Models;
-using SecretSanta.Shared.Storage;
 using SecretSanta.Shared.Storage.Entities;
+using SecretSanta.Shared.Storage.Interfaces;
 using SecretSanta.Shared.Utils;
 using SecretSanta.TelegramApi.Attributes;
 using SecretSanta.TelegramApi.Models;
@@ -138,7 +138,6 @@ public sealed class RoomsService(
             room.Id,
             name.Trim(),
             cancellationToken);
-        await database.Users.EnterRoomAsync(user, room, cancellationToken);
         return ServiceResult<bool>.Success(true);
     }
 
@@ -270,7 +269,7 @@ public sealed class RoomsService(
             return ServiceResult<bool>.NotFound("Room not found.");
         }
 
-        result.Value.Participant.Wishes.Add(new UserWishEntity
+        result.Value.Participant.Wishes.Add(new ParticipantWishEntity
         {
             Message = message!.Trim()
         });
@@ -327,7 +326,7 @@ public sealed class RoomsService(
             fileIds = sentMedia.Select(sentImage => GetPhotoFileId(sentImage.Photo)).ToList();
         }
 
-        result.Value.Participant.Wishes.Add(new UserWishEntity
+        result.Value.Participant.Wishes.Add(new ParticipantWishEntity
         {
             Message = string.IsNullOrWhiteSpace(message) ? null : message.Trim(),
             ImageIds = fileIds

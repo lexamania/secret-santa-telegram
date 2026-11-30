@@ -8,6 +8,6 @@ public class ParticipantEntity
     public string? Username { get; set; }
     public required string CustomName { get; set; }
 
-    public List<UserWishEntity> Wishes { get; set; } = [];
+    public List<ParticipantWishEntity> Wishes { get; set; } = [];
     public long? TargetUserId { get; set; }
 }

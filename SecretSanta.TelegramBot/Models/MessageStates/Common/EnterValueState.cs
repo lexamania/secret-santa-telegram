@@ -38,7 +38,7 @@ public class EnterValueState : MessageStateBase
 
     public override async Task SendWelcomeMessage(Chat chat, MessageContext context)
         => await Services.Notifications.SendStagedMessage(
-            context.User.TelegramUserId,
+            context.BotUser.TelegramUserId,
             _message,
             await GetButtonsAsync(context));
 
@@ -54,7 +54,7 @@ public class EnterValueState : MessageStateBase
         }
 
         context.State.Arguments[_valueKey] = context.Message.TextMsg!.Text;
-        await Services.Database.Users.SetStateAsync(context.User, context.State);
+        await Services.Database.BotUsers.SetStateAsync(context.BotUser, context.State);
 
         await _postProcess.Invoke(chat, context);
         return true;

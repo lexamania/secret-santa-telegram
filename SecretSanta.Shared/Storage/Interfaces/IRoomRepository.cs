@@ -1,7 +1,7 @@
 using SecretSanta.Shared.Storage.Entities;
 using SecretSanta.Shared.Models;
 
-namespace SecretSanta.Shared.Storage.Repositories;
+namespace SecretSanta.Shared.Storage.Interfaces;
 
 public interface IRoomRepository
 {

@@ -34,7 +34,7 @@ public class InRoomRegistrationState : SequentialMessageStateBase
         {
             await Services.Notifications.SendMessage(
                 chat.Id, Services.Localizer.Messages.ErrRoomDoesntExist);
-            await Services.GlobalHandler.ResetStateAsync(chat, context.User.TelegramUserId);
+            await Services.GlobalHandler.ResetStateAsync(chat, context.BotUser.TelegramUserId);
             return true;
         }
 
@@ -46,19 +46,19 @@ public class InRoomRegistrationState : SequentialMessageStateBase
         }
 
         await Services.Database.Rooms.AddUserToRoomAsync(
-            context.User.TelegramUserId,
+            context.BotUser.TelegramUserId,
             room.Id,
             userName);
-        await Services.Database.Users.EnterRoomAsync(context.User, room);
+        await Services.Database.BotUsers.EnterRoomAsync(context.BotUser, room);
 
-        var participant = room.GetParticipant(context.User.TelegramUserId);
+        var participant = room.GetParticipant(context.BotUser.TelegramUserId);
 
         await Services.Notifications.SendMessage(
             chat.Id, Services.Localizer.Messages.UserRegistered);
-        await Services.GlobalHandler.ResetStateAsync(chat, context.User.TelegramUserId);
+        await Services.GlobalHandler.ResetStateAsync(chat, context.BotUser.TelegramUserId);
 
         await Services.Notifications.NotifyEveryoneInRoom(
-            context.User.TelegramUserId, room,
+            context.BotUser.TelegramUserId, room,
             Services.MessageBuilder.BuildNewParticipant(room, participant));
 
         return true;

@@ -1,6 +1,7 @@
 using LiteDB;
 using LiteDB.Async;
 
+using SecretSanta.Shared.Storage.Interfaces;
 using SecretSanta.Shared.Storage.Repositories;
 using SecretSanta.Shared.Utils;
 
@@ -11,6 +12,7 @@ public sealed class LiteDbSantaDatabase : ISantaDatabase
     private readonly LiteDatabaseAsync _database;
 
     public IUserRepository Users { get; }
+    public IBotUserRepository BotUsers { get; }
     public IRoomRepository Rooms { get; }
 
     public LiteDbSantaDatabase(string dbPath)
@@ -23,8 +25,10 @@ public sealed class LiteDbSantaDatabase : ISantaDatabase
             // LiteDB.Async recommends Direct connections for its transaction support.
             Connection = ConnectionType.Direct
         });
+
         Users = new LiteDbUserRepository(_database);
-        Rooms = new LiteDbRoomRepository(_database, Users);
+        BotUsers = new LiteDbBotUserRepository(_database);
+        Rooms = new LiteDbRoomRepository(_database, Users, BotUsers);
     }
 
     public void Dispose()

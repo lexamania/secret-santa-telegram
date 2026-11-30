@@ -22,8 +22,8 @@ public class LeaveRoomState : SequentialMessageStateBase
 
     public override async Task<bool> ProcessMessage(Chat chat, MessageContext context)
     {
-        var room = context.User.SelectedRoom!;
-        var participant = room.GetParticipant(context.User.TelegramUserId);
+        var room = context.BotUser.SelectedRoom!;
+        var participant = room.GetParticipant(context.BotUser.TelegramUserId);
 
         if (room.SantaPlayed)
         {
@@ -33,14 +33,14 @@ public class LeaveRoomState : SequentialMessageStateBase
         }
 
         await Services.Database.Rooms.RemoveUserFromRoomAsync(
-            context.User.TelegramUserId,
+            context.BotUser.TelegramUserId,
             room.Id);
 
         await Services.Notifications.SendMessage(
                 chat.Id, Services.Localizer.Messages.UserLeftRoom);
-        await Services.GlobalHandler.ResetStateAsync(chat, context.User.TelegramUserId);
+        await Services.GlobalHandler.ResetStateAsync(chat, context.BotUser.TelegramUserId);
         await Services.Notifications.NotifyEveryoneInRoom(
-                context.User.TelegramUserId, room,
+                context.BotUser.TelegramUserId, room,
                 Services.MessageBuilder.BuildUserLeft(participant));
 
         return true;

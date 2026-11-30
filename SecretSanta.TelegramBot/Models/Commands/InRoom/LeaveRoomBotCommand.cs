@@ -16,7 +16,7 @@ public class LeaveRoomBotCommand(
 {
     public override Task Execute(Chat chat, MessageContext context)
     {
-        return !context.User.IsAdmin()
+        return !context.BotUser.IsAdmin()
             ? leaveRoomState.StartState(chat, context)
             : services.Notifications.SendMessage(
                 chat.Id, services.Localizer.Messages.ErrAdminCantLeaveRoom);

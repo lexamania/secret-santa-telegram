@@ -10,6 +10,7 @@ using SecretSanta.Shared.Storage;
 
 using Serilog;
 using SecretSanta.Localization.Services;
+using SecretSanta.Shared.Storage.Interfaces;
 
 CultureInfo.DefaultThreadCurrentCulture =
 CultureInfo.DefaultThreadCurrentUICulture =

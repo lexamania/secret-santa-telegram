@@ -20,7 +20,7 @@ public class NotifyEveryoneInRoomState : MessageStateBase
     public override Task SendWelcomeMessage(Chat chat, MessageContext context)
     {
         return Services.Notifications.SendStagedMessage(
-            context.User.TelegramUserId,
+            context.BotUser.TelegramUserId,
             Services.Localizer.Messages.EnterMessage,
             KeyboardUtil.GetCommandsKeyboard(this)!);
     }
@@ -37,16 +37,16 @@ public class NotifyEveryoneInRoomState : MessageStateBase
         }
 
         await Services.Notifications.NotifyEveryoneInRoom(
-            context.User.TelegramUserId,
-            context.User.SelectedRoom!,
+            context.BotUser.TelegramUserId,
+            context.BotUser.SelectedRoom!,
             context.Message.TextMsg!.Text);
         await Services.Notifications.SendMessage(
-            context.User.TelegramUserId,
+            context.BotUser.TelegramUserId,
             Services.Localizer.Messages.MessageIsSent);
 
         await Services.GlobalHandler.ResetStateAsync(
             chat,
-            context.User.TelegramUserId,
+            context.BotUser.TelegramUserId,
             sendWelcomeMessage: false);
         return true;
     }

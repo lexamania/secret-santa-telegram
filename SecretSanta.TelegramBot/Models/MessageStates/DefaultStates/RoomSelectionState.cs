@@ -19,7 +19,7 @@ public class RoomSelectionState : SequentialMessageStateBase
             ProcessMessage,
             async context => KeyboardUtil.GetRoomsKeyboard(
                 await services.Database.Rooms.GetByParticipantAsync(
-                    context.User.TelegramUserId))
+                    context.BotUser.TelegramUserId))
         );
     }
 
@@ -27,14 +27,14 @@ public class RoomSelectionState : SequentialMessageStateBase
 
     public override async Task<bool> ProcessMessage(Chat chat, MessageContext context)
     {
-        var user = context.User;
+        var telegramUserId = context.BotUser.TelegramUserId;
         var roomId = KeyboardUtil.ParseRoomIdFromAlias(
             context.State.Arguments[StateArgsList.RoomAlias]);
         var room = roomId is { }
             ? await Services.Database.Rooms.GetByIdAsync(roomId.Value)
             : null;
 
-        if (room is null || !room.HasParticipant(user.TelegramUserId))
+        if (room is null || !room.HasParticipant(telegramUserId))
         {
             await Services.Notifications.SendStagedMessage(
                 chat.Id, Services.Localizer.Messages.ErrRoomDoesntExist);
@@ -42,8 +42,8 @@ public class RoomSelectionState : SequentialMessageStateBase
         }
         else
         {
-            await Services.Database.Users.EnterRoomAsync(user, room);
-            await Services.GlobalHandler.ResetStateAsync(chat, user.TelegramUserId);
+            await Services.Database.BotUsers.EnterRoomAsync(context.BotUser, room);
+            await Services.GlobalHandler.ResetStateAsync(chat, telegramUserId);
         }
 
         return true;

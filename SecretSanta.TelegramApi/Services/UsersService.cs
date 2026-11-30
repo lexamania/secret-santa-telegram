@@ -1,5 +1,5 @@
 using SecretSanta.Localization.Services;
-using SecretSanta.Shared.Storage;
+using SecretSanta.Shared.Storage.Interfaces;
 using SecretSanta.TelegramApi.Models;
 
 namespace SecretSanta.TelegramApi.Services;
@@ -36,8 +36,7 @@ public class UsersService(ISantaDatabase database)
             telegramUser.Id,
             telegramUser.Username,
             cancellationToken: cancellationToken);
-        user.PrefferedLanguage = language;
-        await database.Users.UpdateAsync(user, cancellationToken);
+        await database.Users.UpdateLanguageAsync(user, language, cancellationToken);
 
         return ServiceResult<string>.Success(language);
     }

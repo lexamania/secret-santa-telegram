@@ -15,9 +15,9 @@ public class StartSantaCommand(ServicesContext services)
 {
     public override async Task Execute(Chat chat, MessageContext context)
     {
-        var room = context.User.SelectedRoom!;
+        var room = context.BotUser.SelectedRoom!;
 
-        if (!context.User.IsAdmin())
+        if (!context.BotUser.IsAdmin())
         {
             await services.Notifications.SendNeedAdminRights(chat.Id);
             return;

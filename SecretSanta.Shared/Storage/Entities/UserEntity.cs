@@ -7,7 +7,4 @@ public class UserEntity
     [BsonId] public long TelegramUserId { get; set; }
     public string? Username { get; set; }
     public string? PrefferedLanguage { get; set; }
-
-    public string? CurrentState { get; set; }
-    [BsonRef("rooms")] public PartyRoomEntity? SelectedRoom { get; set; }
 }

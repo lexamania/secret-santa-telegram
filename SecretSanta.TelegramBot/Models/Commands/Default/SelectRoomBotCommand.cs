@@ -14,7 +14,7 @@ public class SelectRoomBotCommand(
     public override async Task Execute(Chat chat, MessageContext context)
     {
         var rooms = await services.Database.Rooms.GetByParticipantAsync(
-            context.User.TelegramUserId);
+            context.BotUser.TelegramUserId);
 
         if (rooms.Count == 0)
         {

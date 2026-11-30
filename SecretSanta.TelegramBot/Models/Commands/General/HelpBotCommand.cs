@@ -16,7 +16,7 @@ public class HelpBotCommand(
     {
         var msg = services.MessageBuilder.BuildHelpMenu(
             state.ReadOnlyCommands.Values,
-            context.User.IsAdmin());
+            context.BotUser.IsAdmin());
         return services.Notifications.SendMessage(chat.Id, msg);
     }
 }

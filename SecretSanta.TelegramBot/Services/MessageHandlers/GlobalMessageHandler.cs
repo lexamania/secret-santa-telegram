@@ -3,12 +3,13 @@ using Microsoft.Extensions.Logging;
 
 using SecretSanta.TelegramBot.Attributes;
 using SecretSanta.Shared.Enums;
+using SecretSanta.Shared.Extensions;
 using SecretSanta.Shared.Models;
 using SecretSanta.TelegramBot.Models.MessageStates;
-using SecretSanta.Shared.Storage;
 using SecretSanta.Shared.Storage.Entities;
 
 using Telegram.Bot.Types;
+using SecretSanta.Shared.Storage.Interfaces;
 
 namespace SecretSanta.TelegramBot.Services.MessageHandlers;
 
@@ -23,9 +24,10 @@ public class GlobalMessageHandler(
 
     public GlobalState GlobalState => _globalState.Value;
 
-    public async Task<bool> HandleMessage(Message msg, UserEntity user)
+    public async Task<bool> HandleMessage(Message msg, BotUserEntity botUser)
     {
-        var userContext = new MessageContext(msg, user, await ReadStateAsync(user));
+        var state = await ReadStateAsync(botUser);
+        var userContext = new MessageContext(msg, botUser, state);
         return await GlobalState.ProcessMessage(msg.Chat, userContext);
     }
 
@@ -35,28 +37,31 @@ public class GlobalMessageHandler(
         bool sendWelcomeMessage = true,
         CancellationToken cancellationToken = default)
     {
-        var currentUser = await database.Users.GetByIdAsync(
+        var botUser = await database.BotUsers.GetOrCreateAsync(
             telegramUserId,
-            cancellationToken)
-            ?? throw new InvalidOperationException(
-                $"User {telegramUserId} was not found while resetting their state.");
-        await database.Users.ClearStateAsync(currentUser, cancellationToken);
+            cancellationToken);
+
+        await ValidateSelectedRoom(botUser);
+
+        await database.BotUsers.ClearStateAsync(botUser, cancellationToken);
 
         if (!sendWelcomeMessage)
             return;
 
         var userContext = new MessageContext(
             new() { Chat = chat },
-            currentUser,
-            CreateMenuState(currentUser));
+            botUser,
+            CreateMenuState(botUser));
         await GlobalState.SendWelcomeMessage(chat, userContext);
     }
 
-    private async Task<StateModel> ReadStateAsync(UserEntity user)
+    private async Task<StateModel> ReadStateAsync(BotUserEntity botUser)
     {
-        if (user.CurrentState is not null)
+        await ValidateSelectedRoom(botUser);
+
+        if (botUser.CurrentState is not null)
         {
-            if (StateModel.TryBuild(user.CurrentState, out var state)
+            if (StateModel.TryBuild(botUser.CurrentState, out var state)
                 && GlobalState.IsValidStatePath(state.States))
             {
                 return state;
@@ -64,15 +69,15 @@ public class GlobalMessageHandler(
 
             logger.LogWarning(
                 "Resetting invalid saved state for Telegram user {TelegramUserId}.",
-                user.TelegramUserId);
+                botUser.TelegramUserId);
 
-            await database.Users.ClearStateAsync(user);
+            await database.BotUsers.ClearStateAsync(botUser);
         }
 
-        return CreateMenuState(user);
+        return CreateMenuState(botUser);
     }
 
-    private static StateModel CreateMenuState(UserEntity user)
+    private static StateModel CreateMenuState(BotUserEntity user)
         => new()
         {
             States = [
@@ -81,4 +86,11 @@ public class GlobalMessageHandler(
                     : StatesList.InRoom
             ]
         };
+
+    private Task ValidateSelectedRoom(BotUserEntity botUser)
+    {
+        return botUser.SelectedRoom is { } room && !room.HasParticipant(botUser.TelegramUserId)
+            ? database.BotUsers.ExitRoomAsync(botUser)
+            : Task.CompletedTask;
+    }
 }

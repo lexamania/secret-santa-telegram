@@ -5,6 +5,7 @@ using SecretSanta.Localization.Localizers;
 using SecretSanta.Localization.Services;
 using SecretSanta.Shared.Configurations;
 using SecretSanta.Shared.Storage;
+using SecretSanta.Shared.Storage.Interfaces;
 using SecretSanta.TelegramApi.Endpoints;
 using SecretSanta.TelegramApi.Extensions;
 using SecretSanta.TelegramApi.Middleware;

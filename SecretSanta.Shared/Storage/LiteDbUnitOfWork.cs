@@ -8,13 +8,13 @@ internal sealed class LiteDbUnitOfWork
 {
     private LiteDbUnitOfWork(ILiteDatabaseAsync database)
     {
-        var users = new LiteDbUserRepository(database);
-
-        Users = users;
-        Rooms = new LiteDbRoomRepository(database, users);
+        Users = new LiteDbUserRepository(database);
+        BotUsers = new LiteDbBotUserRepository(database);
+        Rooms = new LiteDbRoomRepository(database, Users, BotUsers);
     }
 
     public LiteDbUserRepository Users { get; }
+    public LiteDbBotUserRepository BotUsers { get; }
     public LiteDbRoomRepository Rooms { get; }
 
     public static Task ExecuteAsync(

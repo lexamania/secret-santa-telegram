@@ -1,119 +1,64 @@
 using LiteDB.Async;
 
-using SecretSanta.Shared.Models;
-using SecretSanta.Shared.Storage.Entities;
 using SecretSanta.Localization.Services;
+using SecretSanta.Shared.Storage.Entities;
+using SecretSanta.Shared.Storage.Interfaces;
+using SecretSanta.Shared.Storage.Repositories.Base;
 
 namespace SecretSanta.Shared.Storage.Repositories;
 
 public sealed class LiteDbUserRepository(ILiteDatabaseAsync database)
     : LiteDbRepositoryBase<UserEntity>(database, "users"), IUserRepository
 {
-    private ILiteCollectionAsync<UserEntity> UsersWithSelectedRoom
-        => Collection.Include(user => user.SelectedRoom);
-
     public async Task<UserEntity?> GetByIdAsync(
-        long id,
+        long telegramUserId,
         CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        return await UsersWithSelectedRoom.FindByIdAsync(id);
+        return await Collection.FindByIdAsync(telegramUserId);
     }
 
     public Task<UserEntity> GetOrCreateAsync(
-        long id,
+        long telegramUserId,
         string? username,
         string? languageCode = null,
         CancellationToken cancellationToken = default)
         => LiteDbUnitOfWork.ExecuteAsync(
             Database,
             unitOfWork => unitOfWork.Users.GetOrCreateInUnitOfWorkAsync(
-                id,
+                telegramUserId,
                 username,
                 languageCode,
                 cancellationToken),
             cancellationToken);
 
     internal async Task<UserEntity> GetOrCreateInUnitOfWorkAsync(
-        long id,
+        long telegramUserId,
         string? username,
         string? language,
         CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        var user = await UsersWithSelectedRoom.FindByIdAsync(id);
+        var user = await Collection.FindByIdAsync(telegramUserId);
+        var languageCode = LanguageManager.ConvertLanguageToSystem(language);
 
         if (user is null)
         {
             user = new UserEntity
             {
-                TelegramUserId = id,
+                TelegramUserId = telegramUserId,
                 Username = username,
-                PrefferedLanguage = LanguageManager.ConvertLanguageToSystem(language)
+                PrefferedLanguage = languageCode
             };
 
             await Collection.InsertAsync(user);
-            return user;
         }
-
-        var changed = false;
-        if (username is not null && user.Username != username)
+        else if (HasUsernameChanged(user, username) || HasLanguageAppear(user, language))
         {
-            user.Username = username;
-            changed = true;
-        }
-
-        if (user.PrefferedLanguage is null && language is not null)
-        {
-            user.PrefferedLanguage = language;
-            changed = true;
-        }
-
-        if (changed)
-        {
-            cancellationToken.ThrowIfCancellationRequested();
-            if (!await Collection.UpdateAsync(user))
-            {
-                throw new InvalidOperationException("The user profile could not be updated.");
-            }
+            await UpdateAsync(user);
         }
 
         return user;
-    }
-
-    public async Task<IReadOnlyList<UserEntity>> GetByIdsAsync(
-        IEnumerable<long> ids,
-        CancellationToken cancellationToken = default)
-    {
-        cancellationToken.ThrowIfCancellationRequested();
-        var userIds = ids.ToArray();
-        var users = await UsersWithSelectedRoom.FindAsync(
-            user => userIds.Any(tgUserId => tgUserId == user.TelegramUserId));
-        return [.. users];
-    }
-
-    public async Task UpdateAsync(
-        UserEntity user,
-        CancellationToken cancellationToken = default)
-    {
-        cancellationToken.ThrowIfCancellationRequested();
-        if (!await Collection.UpdateAsync(user))
-        {
-            throw new InvalidOperationException("The user record could not be updated.");
-        }
-    }
-
-    public async Task UpdateAsync(
-        IEnumerable<UserEntity> users,
-        CancellationToken cancellationToken = default)
-    {
-        cancellationToken.ThrowIfCancellationRequested();
-        var usersToUpdate = users as UserEntity[] ?? [.. users];
-        var updatedCount = await Collection.UpdateAsync(usersToUpdate);
-        if (updatedCount != usersToUpdate.Length)
-        {
-            throw new InvalidOperationException("Not all affected users could be updated.");
-        }
     }
 
     public Task UpdateLanguageAsync(
@@ -125,39 +70,32 @@ public sealed class LiteDbUserRepository(ILiteDatabaseAsync database)
         return UpdateAsync(user, cancellationToken);
     }
 
-    public Task SetStateAsync(
+    private async Task UpdateAsync(
         UserEntity user,
-        StateModel state,
         CancellationToken cancellationToken = default)
     {
-        user.CurrentState = state.ToString();
-        return UpdateAsync(user, cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
+        if (!await Collection.UpdateAsync(user))
+        {
+            throw new InvalidOperationException("The user record could not be updated.");
+        }
     }
 
-    public Task ClearStateAsync(
-        UserEntity user,
-        CancellationToken cancellationToken = default)
+    private bool HasUsernameChanged(UserEntity user, string? username)
     {
-        user.CurrentState = null;
-        return UpdateAsync(user, cancellationToken);
+        if (username is null || user.Username == username)
+            return false;
+
+        user.Username = username;
+        return true;
     }
 
-    public Task EnterRoomAsync(
-        UserEntity user,
-        PartyRoomEntity room,
-        CancellationToken cancellationToken = default)
+    private bool HasLanguageAppear(UserEntity user, string? languageCode)
     {
-        user.SelectedRoom = room;
-        user.CurrentState = null;
-        return UpdateAsync(user, cancellationToken);
-    }
+        if (user.PrefferedLanguage is not null || languageCode is null)
+            return false;
 
-    public Task ExitRoomAsync(
-        UserEntity user,
-        CancellationToken cancellationToken = default)
-    {
-        user.SelectedRoom = null;
-        user.CurrentState = null;
-        return UpdateAsync(user, cancellationToken);
+        user.PrefferedLanguage = languageCode;
+        return true;
     }
 }

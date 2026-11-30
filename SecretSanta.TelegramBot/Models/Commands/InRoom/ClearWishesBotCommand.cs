@@ -11,8 +11,8 @@ public class ClearWishesBotCommand(ServicesContext services)
 {
     public override async Task Execute(Chat chat, MessageContext context)
     {
-        var room = context.User.SelectedRoom!;
-        var participant = room.GetParticipant(context.User.TelegramUserId);
+        var room = context.BotUser.SelectedRoom!;
+        var participant = room.GetParticipant(context.BotUser.TelegramUserId);
 
         participant.Wishes.Clear();
         await services.Database.Rooms.UpdateAsync(room);

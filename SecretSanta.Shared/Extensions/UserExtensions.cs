@@ -4,11 +4,10 @@ namespace SecretSanta.Shared.Extensions;
 
 public static class UserExtensions
 {
-    extension(UserEntity user)
+    extension(BotUserEntity user)
     {
-        public bool IsAdmin(PartyRoomEntity room)
-            => room.AdminTelegramUserId == user.TelegramUserId;
         public bool IsAdmin()
-            => user.SelectedRoom is { } room && user.IsAdmin(room);
+            => user.SelectedRoom is { } room
+                && room.AdminTelegramUserId == user.TelegramUserId;
     }
 }

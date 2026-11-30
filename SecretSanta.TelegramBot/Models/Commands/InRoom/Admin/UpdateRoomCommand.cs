@@ -16,7 +16,7 @@ public class UpdateRoomCommand(
 {
     public override Task Execute(Chat chat, MessageContext context)
     {
-        return context.User.IsAdmin()
+        return context.BotUser.IsAdmin()
             ? roomUpdateState.StartState(chat, context)
             : services.Notifications.SendNeedAdminRights(chat.Id);
     }

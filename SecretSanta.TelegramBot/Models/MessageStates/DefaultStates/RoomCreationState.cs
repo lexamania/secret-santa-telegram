@@ -29,22 +29,22 @@ public class RoomCreationState : SequentialMessageStateBase
 
     public override async Task<bool> ProcessMessage(Chat chat, MessageContext context)
     {
-        var user = context.User;
+        var telegramUserId = context.BotUser.TelegramUserId;
         var title = context.State.Arguments[StateArgsList.Title];
         var description = context.State.Arguments[StateArgsList.Description];
         var adminName = context.State.Arguments[StateArgsList.Name];
 
         var room = await Services.Database.Rooms.CreateAsync(
-            user.TelegramUserId,
+            telegramUserId,
             title,
             description,
             adminName);
 
         var message = Services.MessageBuilder.BuildRoomCreated(room.Id);
-        await Services.Notifications.SendMessage(user.TelegramUserId, message);
+        await Services.Notifications.SendMessage(telegramUserId, message);
 
-        await Services.Database.Users.EnterRoomAsync(user, room);
-        await Services.GlobalHandler.ResetStateAsync(chat, context.User.TelegramUserId);
+        await Services.Database.BotUsers.EnterRoomAsync(context.BotUser, room);
+        await Services.GlobalHandler.ResetStateAsync(chat, telegramUserId);
 
         return true;
     }

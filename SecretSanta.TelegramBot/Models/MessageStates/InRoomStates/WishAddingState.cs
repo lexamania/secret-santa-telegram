@@ -22,7 +22,7 @@ public class WishAddingState : MessageStateBase
     public override Task SendWelcomeMessage(Chat chat, MessageContext context)
     {
         return Services.Notifications.SendStagedMessage(
-            context.User.TelegramUserId,
+            context.BotUser.TelegramUserId,
             Services.Localizer.Messages.UserAddWishes,
             KeyboardUtil.GetCommandsKeyboard(this)!);
     }
@@ -32,8 +32,8 @@ public class WishAddingState : MessageStateBase
         if (await Services.CustomHandler.HandleCommand(this, chat, context))
             return true;
 
-        var room = context.User.SelectedRoom!;
-        var participant = room.GetParticipant(context.User.TelegramUserId);
+        var room = context.BotUser.SelectedRoom!;
+        var participant = room.GetParticipant(context.BotUser.TelegramUserId);
 
         switch (context.Message.Type)
         {
@@ -53,7 +53,7 @@ public class WishAddingState : MessageStateBase
                 }
                 else
                 {
-                    var wish = new UserWishEntity()
+                    var wish = new ParticipantWishEntity()
                     {
                         Message = imageObj.Text,
                         ImageIds = [imageObj.ImageId]
@@ -75,7 +75,7 @@ public class WishAddingState : MessageStateBase
     {
         await Services.Database.Rooms.UpdateAsync(room);
         await Services.Notifications.SendStagedMessage(
-            context.User.TelegramUserId,
+            context.BotUser.TelegramUserId,
             Services.Localizer.Messages.UserWishIsAdded);
     }
 }

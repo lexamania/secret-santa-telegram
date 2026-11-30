@@ -1,6 +1,6 @@
 using LiteDB.Async;
 
-namespace SecretSanta.Shared.Storage.Repositories;
+namespace SecretSanta.Shared.Storage.Repositories.Base;
 
 public abstract class LiteDbRepositoryBase<T>
 {
