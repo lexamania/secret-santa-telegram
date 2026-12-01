@@ -17,5 +17,6 @@ public class PartyRoomEntity
     public required string Description { get; set; }
     public long AdminTelegramUserId { get; set; }
     public List<ParticipantEntity> Participants { get; set; } = [];
+    public List<ExcludedPairEntity> ExcludedPairs { get; set; } = [];
     public bool SantaPlayed { get; set; }
 }

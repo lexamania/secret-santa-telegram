@@ -60,6 +60,25 @@ export async function startSanta(roomId, initData) {
   });
 }
 
+export async function addExcludedPair(roomId, firstParticipantId, secondParticipantId, initData) {
+  return requestApi(`/api/rooms/${encodeURIComponent(roomId)}/excluded-pairs`, {
+    method: "POST",
+    initData,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      firstParticipantId: Number(firstParticipantId),
+      secondParticipantId: Number(secondParticipantId),
+    }),
+  });
+}
+
+export async function removeExcludedPair(roomId, firstParticipantId, secondParticipantId, initData) {
+  return requestApi(
+    `/api/rooms/${encodeURIComponent(roomId)}/excluded-pairs/${encodeURIComponent(firstParticipantId)}/${encodeURIComponent(secondParticipantId)}`,
+    { method: "DELETE", initData },
+  );
+}
+
 export async function getRoom(roomId, initData) {
   const response = await requestApi(
     `/api/rooms/${encodeURIComponent(roomId)}`,

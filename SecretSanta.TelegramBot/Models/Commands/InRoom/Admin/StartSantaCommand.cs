@@ -38,22 +38,21 @@ public class StartSantaCommand(ServicesContext services)
             return;
         }
 
-        room.Participants = ShuffleTargets(room.Participants);
+        var targets = SecretSantaAssignment.TryCreate(room.Participants, room.ExcludedPairs);
+        if (targets is null)
+        {
+            await services.Notifications.SendMessage(
+                chat.Id, services.Localizer.Messages.ErrSantaNoValidAssignment);
+            return;
+        }
+
+        for (var index = 0; index < room.Participants.Count; index++)
+            room.Participants[index].TargetUserId = targets[index];
+
         room.SantaPlayed = true;
         await services.Database.Rooms.UpdateAsync(room);
 
         await NotifyEveryoneTheirTarget(room);
-    }
-
-    private List<ParticipantEntity> ShuffleTargets(List<ParticipantEntity> participants)
-    {
-        var pArray = participants.ToArray();
-        var targetListIds = RandomUtility.GetShuffledUniqueIndexRange(pArray.Length);
-
-        for (int i = 0; i < pArray.Length; ++i)
-            pArray[i].TargetUserId = pArray[targetListIds[i]].TelegramUserId;
-
-        return participants;
     }
 
     private Task NotifyEveryoneTheirTarget(PartyRoomEntity room)

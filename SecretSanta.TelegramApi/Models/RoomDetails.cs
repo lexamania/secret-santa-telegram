@@ -7,6 +7,7 @@ public sealed record RoomDetails(
     bool IsAdmin,
     bool DrawStarted,
     IReadOnlyList<RoomParticipant> Participants,
+    IReadOnlyList<RoomExcludedPair> ExcludedPairs,
     RoomProfile Me,
     RoomProfile? MyTarget,
     bool CanManageWishes);
@@ -14,7 +15,14 @@ public sealed record RoomDetails(
 public sealed record RoomParticipant(
     string Name,
     bool IsAdmin,
-    bool IsMe = false);
+    bool IsMe = false,
+    long? TelegramUserId = null);
+
+public sealed record RoomExcludedPair(
+    long FirstParticipantId,
+    string FirstParticipantName,
+    long SecondParticipantId,
+    string SecondParticipantName);
 
 public sealed record RoomProfile(
     string Name,

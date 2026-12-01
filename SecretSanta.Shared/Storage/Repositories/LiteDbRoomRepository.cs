@@ -11,8 +11,7 @@ namespace SecretSanta.Shared.Storage.Repositories;
 
 public sealed class LiteDbRoomRepository(
     ILiteDatabaseAsync database,
-    IUserRepository users,
-    IBotUserRepository botUsers)
+    IUserRepository users)
     : LiteDbRepositoryBase<PartyRoomEntity>(database, "rooms"), IRoomRepository
 {
     public async Task<PartyRoomEntity?> GetByIdAsync(
@@ -182,6 +181,9 @@ public sealed class LiteDbRoomRepository(
 
         transactionRoom.Participants.RemoveFirst(
             participant => participant.TelegramUserId == transactionUser.TelegramUserId);
+        transactionRoom.ExcludedPairs.RemoveAll(pair =>
+            pair.FirstParticipantTelegramUserId == transactionUser.TelegramUserId
+            || pair.SecondParticipantTelegramUserId == transactionUser.TelegramUserId);
 
         cancellationToken.ThrowIfCancellationRequested();
         if (!await Collection.UpdateAsync(transactionRoom))

@@ -114,8 +114,30 @@ public sealed class RoomsService(
                 .Select(candidate => new RoomParticipant(
                     candidate.CustomName,
                     candidate.TelegramUserId == room.AdminTelegramUserId,
-                    candidate.TelegramUserId == telegramUserId))
+                    candidate.TelegramUserId == telegramUserId,
+                    room.AdminTelegramUserId == telegramUserId
+                        ? candidate.TelegramUserId
+                        : null))
                 .ToList(),
+            room.AdminTelegramUserId == telegramUserId
+                ? room.ExcludedPairs
+                    .Select(pair =>
+                    {
+                        var first = room.Participants.FirstOrDefault(candidate =>
+                            candidate.TelegramUserId == pair.FirstParticipantTelegramUserId);
+                        var second = room.Participants.FirstOrDefault(candidate =>
+                            candidate.TelegramUserId == pair.SecondParticipantTelegramUserId);
+                        return first is null || second is null
+                            ? null
+                            : new RoomExcludedPair(
+                                first.TelegramUserId,
+                                first.CustomName,
+                                second.TelegramUserId,
+                                second.CustomName);
+                    })
+                    .OfType<RoomExcludedPair>()
+                    .ToList()
+                : [],
             new RoomProfile(
                 participant.CustomName,
                 participant.Username,
@@ -160,6 +182,59 @@ public sealed class RoomsService(
             room.Id,
             name!.Trim(),
             cancellationToken);
+        return ServiceResult<bool>.Success(true);
+    }
+
+    public async Task<ServiceResult<bool>> AddExcludedPairAsync(
+        Guid roomId,
+        long telegramUserId,
+        long firstParticipantId,
+        long secondParticipantId,
+        CancellationToken cancellationToken = default)
+    {
+        var room = await database.Rooms.GetByIdAsync(new RoomId(roomId), cancellationToken);
+        if (room is null || room.AdminTelegramUserId != telegramUserId)
+            return ServiceResult<bool>.NotFound("Room not found.");
+        if (room.SantaPlayed)
+            return ServiceResult<bool>.Conflict("The draw has already started.");
+        if (firstParticipantId == secondParticipantId
+            || !room.HasParticipant(firstParticipantId)
+            || !room.HasParticipant(secondParticipantId))
+        {
+            return ServiceResult<bool>.Invalid("Choose two different room participants.");
+        }
+        if (room.ExcludedPairs.Any(pair => pair.Matches(firstParticipantId, secondParticipantId)))
+            return ServiceResult<bool>.Conflict("This pair is already excluded.");
+
+        room.ExcludedPairs.Add(new ExcludedPairEntity
+        {
+            FirstParticipantTelegramUserId = Math.Min(firstParticipantId, secondParticipantId),
+            SecondParticipantTelegramUserId = Math.Max(firstParticipantId, secondParticipantId)
+        });
+        await database.Rooms.UpdateAsync(room, cancellationToken);
+        return ServiceResult<bool>.Success(true);
+    }
+
+    public async Task<ServiceResult<bool>> RemoveExcludedPairAsync(
+        Guid roomId,
+        long telegramUserId,
+        long firstParticipantId,
+        long secondParticipantId,
+        CancellationToken cancellationToken = default)
+    {
+        var room = await database.Rooms.GetByIdAsync(new RoomId(roomId), cancellationToken);
+        if (room is null || room.AdminTelegramUserId != telegramUserId)
+            return ServiceResult<bool>.NotFound("Room not found.");
+        if (room.SantaPlayed)
+            return ServiceResult<bool>.Conflict("The draw has already started.");
+
+        var pairIndex = room.ExcludedPairs.FindIndex(pair =>
+            pair.Matches(firstParticipantId, secondParticipantId));
+        if (pairIndex < 0)
+            return ServiceResult<bool>.NotFound("Excluded pair not found.");
+
+        room.ExcludedPairs.RemoveAt(pairIndex);
+        await database.Rooms.UpdateAsync(room, cancellationToken);
         return ServiceResult<bool>.Success(true);
     }
 
@@ -222,11 +297,16 @@ public sealed class RoomsService(
         }
 
         var participants = room.Participants;
-        var shuffledTargets = RandomUtility.GetShuffledUniqueIndexRange(participants.Count);
+        var targets = SecretSantaAssignment.TryCreate(participants, room.ExcludedPairs);
+        if (targets is null)
+        {
+            return ServiceResult<bool>.Invalid(
+                "The excluded pairs make a valid draw impossible.");
+        }
+
         for (var index = 0; index < participants.Count; index++)
         {
-            participants[index].TargetUserId =
-                participants[shuffledTargets[index]].TelegramUserId;
+            participants[index].TargetUserId = targets[index];
         }
 
         room.SantaPlayed = true;

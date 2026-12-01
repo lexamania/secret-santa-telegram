@@ -10,7 +10,7 @@ internal sealed class LiteDbUnitOfWork
     {
         Users = new LiteDbUserRepository(database);
         BotUsers = new LiteDbBotUserRepository(database);
-        Rooms = new LiteDbRoomRepository(database, Users, BotUsers);
+        Rooms = new LiteDbRoomRepository(database, Users);
     }
 
     public LiteDbUserRepository Users { get; }

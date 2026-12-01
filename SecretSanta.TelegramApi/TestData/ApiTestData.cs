@@ -1,4 +1,6 @@
 using SecretSanta.TelegramApi.Models;
+using SecretSanta.Shared.Storage.Entities;
+using SecretSanta.Shared.Utils;
 
 namespace SecretSanta.TelegramApi.TestData;
 
@@ -9,7 +11,8 @@ public static class ApiTestData
         Started,
         NotFound,
         AlreadyStarted,
-        NotEnoughParticipants
+        NotEnoughParticipants,
+        NoValidAssignment
     }
 
     private static readonly List<RoomListItem> Rooms =
@@ -69,7 +72,8 @@ public static class ApiTestData
                     room.Description,
                     true,
                     false,
-                    [new RoomParticipant(adminName, true, true)],
+                    [new RoomParticipant(adminName, true, true, 1)],
+                    [],
                     new RoomProfile(adminName, null, []),
                     null,
                     true));
@@ -117,6 +121,65 @@ public static class ApiTestData
         }
     }
 
+    public static bool AddExcludedPair(Guid roomId, long firstParticipantId, long secondParticipantId)
+    {
+        lock (RoomsLock)
+        {
+            var room = GetRoomCore(roomId);
+            if (room is null || !room.IsAdmin || room.DrawStarted
+                || firstParticipantId == secondParticipantId
+                || !room.Participants.Any(participant => participant.TelegramUserId == firstParticipantId)
+                || !room.Participants.Any(participant => participant.TelegramUserId == secondParticipantId)
+                || room.ExcludedPairs.Any(pair => pair.FirstParticipantId == firstParticipantId
+                    && pair.SecondParticipantId == secondParticipantId
+                    || pair.FirstParticipantId == secondParticipantId
+                    && pair.SecondParticipantId == firstParticipantId))
+            {
+                return false;
+            }
+
+            CreatedRoomDetails[roomId] = room with
+            {
+                ExcludedPairs = room.ExcludedPairs
+                    .Append(new RoomExcludedPair(
+                        firstParticipantId,
+                        room.Participants.First(participant =>
+                            participant.TelegramUserId == firstParticipantId).Name,
+                        secondParticipantId,
+                        room.Participants.First(participant =>
+                            participant.TelegramUserId == secondParticipantId).Name))
+                    .ToArray()
+            };
+            return true;
+        }
+    }
+
+    public static bool RemoveExcludedPair(Guid roomId, long firstParticipantId, long secondParticipantId)
+    {
+        lock (RoomsLock)
+        {
+            var room = GetRoomCore(roomId);
+            if (room is null || !room.IsAdmin || room.DrawStarted)
+            {
+                return false;
+            }
+
+            var excludedPairs = room.ExcludedPairs
+                .Where(pair => !(pair.FirstParticipantId == firstParticipantId
+                    && pair.SecondParticipantId == secondParticipantId)
+                    && !(pair.FirstParticipantId == secondParticipantId
+                        && pair.SecondParticipantId == firstParticipantId))
+                .ToArray();
+            if (excludedPairs.Length == room.ExcludedPairs.Count)
+            {
+                return false;
+            }
+
+            CreatedRoomDetails[roomId] = room with { ExcludedPairs = excludedPairs };
+            return true;
+        }
+    }
+
     public static StartSantaResult StartSanta(Guid roomId)
     {
         lock (RoomsLock)
@@ -138,8 +201,27 @@ public static class ApiTestData
                 return StartSantaResult.NotEnoughParticipants;
             }
 
-            Rooms[roomIndex] = room with { DrawStarted = true };
             var details = GetRoomCore(roomId)!;
+            var assignmentParticipants = details.Participants
+                .Select(participant => new ParticipantEntity
+                {
+                    TelegramUserId = participant.TelegramUserId!.Value,
+                    CustomName = participant.Name
+                })
+                .ToList();
+            var excludedPairs = details.ExcludedPairs
+                .Select(pair => new ExcludedPairEntity
+                {
+                    FirstParticipantTelegramUserId = pair.FirstParticipantId,
+                    SecondParticipantTelegramUserId = pair.SecondParticipantId
+                })
+                .ToList();
+            if (SecretSantaAssignment.TryCreate(assignmentParticipants, excludedPairs) is null)
+            {
+                return StartSantaResult.NoValidAssignment;
+            }
+
+            Rooms[roomIndex] = room with { DrawStarted = true };
             var target = details.Participants
                 .Where(participant => !participant.IsMe)
                 .Select(participant => new RoomProfile(participant.Name, null, []))
@@ -217,7 +299,7 @@ public static class ApiTestData
         }
 
         var participants = Enumerable.Range(1, room.ParticipantCount)
-            .Select(index => new RoomParticipant($"Participant {index}", index == 1))
+            .Select(index => new RoomParticipant($"Participant {index}", index == 1, false, 10_000 + index))
             .ToList();
 
         return new RoomDetails(
@@ -229,6 +311,7 @@ public static class ApiTestData
             participants
                 .Select((participant, index) => participant with { IsMe = index == 0 })
                 .ToList(),
+            [],
             new RoomProfile(
                 "Participant 1",
                 "sample_user",

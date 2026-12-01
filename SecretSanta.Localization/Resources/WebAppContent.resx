@@ -153,6 +153,12 @@
   <data name="webapp_edit_room" xml:space="preserve">
     <value>Редагувати кімнату</value>
   </data>
+  <data name="webapp_manage_excluded_pairs" xml:space="preserve">
+    <value>Керувати виключеними парами</value>
+  </data>
+  <data name="webapp_back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
   <data name="webapp_remove_room" xml:space="preserve">
     <value>Видалити</value>
   </data>
@@ -201,6 +207,9 @@
   <data name="webapp_santa_not_enough_participants" xml:space="preserve">
     <value>Для жеребкування потрібно щонайменше двоє учасників.</value>
   </data>
+  <data name="webapp_santa_impossible" xml:space="preserve">
+    <value>За таких виключень жеребкування неможливе. Видаліть одну або кілька пар і спробуйте ще раз.</value>
+  </data>
   <data name="webapp_santa_notification_intro" xml:space="preserve">
     <value>Ваш отримувач подарунка в кімнаті</value>
   </data>
@@ -218,6 +227,33 @@
   </data>
   <data name="webapp_participants_title" xml:space="preserve">
     <value>Учасники</value>
+  </data>
+  <data name="webapp_excluded_pairs_title" xml:space="preserve">
+    <value>Пари, які не можуть витягнути одне одного</value>
+  </data>
+  <data name="webapp_first_participant" xml:space="preserve">
+    <value>Перший учасник</value>
+  </data>
+  <data name="webapp_second_participant" xml:space="preserve">
+    <value>Другий учасник</value>
+  </data>
+  <data name="webapp_add_excluded_pair" xml:space="preserve">
+    <value>Додати пару</value>
+  </data>
+  <data name="webapp_remove_excluded_pair" xml:space="preserve">
+    <value>Видалити виключену пару</value>
+  </data>
+  <data name="webapp_excluded_pairs_empty" xml:space="preserve">
+    <value>Виключених пар поки немає.</value>
+  </data>
+  <data name="webapp_status_excluded_pair_added" xml:space="preserve">
+    <value>Пару додано до виключень.</value>
+  </data>
+  <data name="webapp_status_excluded_pair_removed" xml:space="preserve">
+    <value>Виключену пару видалено.</value>
+  </data>
+  <data name="webapp_choose_different_participants" xml:space="preserve">
+    <value>Виберіть двох різних учасників.</value>
   </data>
   <data name="webapp_my_profile_title" xml:space="preserve">
     <value>Моя інформація</value>

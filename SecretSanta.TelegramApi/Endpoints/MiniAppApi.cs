@@ -29,6 +29,10 @@ public static class MiniAppApi
             app.MapPost("/api/rooms/{roomId:guid}/join", JoinRoom);
             app.MapPut("/api/rooms/{roomId:guid}", UpdateRoom);
             app.MapDelete("/api/rooms/{roomId:guid}", DeleteRoom);
+            app.MapPost("/api/rooms/{roomId:guid}/excluded-pairs", AddExcludedPair);
+            app.MapDelete(
+                "/api/rooms/{roomId:guid}/excluded-pairs/{firstParticipantId:long}/{secondParticipantId:long}",
+                RemoveExcludedPair);
 
             app.MapPost("/api/rooms/{roomId:guid}/me/wishes", AddWish)
                 .DisableAntiforgery()
@@ -45,6 +49,7 @@ public static class MiniAppApi
     internal sealed record CreateRoomRequest(string? Title, string? Description, string? AdminName);
     internal sealed record JoinRoomRequest(string Name);
     internal sealed record LanguageRequest(string Language);
+    internal sealed record ExcludedPairRequest(long FirstParticipantId, long SecondParticipantId);
 
     internal static IResult HealthCheck()
         => Results.Ok(new { status = "ok" });
@@ -180,6 +185,41 @@ public static class MiniAppApi
         var result = await roomsService.DeleteRoomAsync(
             roomId,
             context.GetTelegramInitData().User.Id,
+            cancellationToken);
+
+        return ToHttpResult(result);
+    }
+
+    private static async Task<IResult> AddExcludedPair(
+        Guid roomId,
+        ExcludedPairRequest request,
+        HttpContext context,
+        RoomsService roomsService,
+        CancellationToken cancellationToken)
+    {
+        var result = await roomsService.AddExcludedPairAsync(
+            roomId,
+            context.GetTelegramInitData().User.Id,
+            request.FirstParticipantId,
+            request.SecondParticipantId,
+            cancellationToken);
+
+        return ToHttpResult(result);
+    }
+
+    private static async Task<IResult> RemoveExcludedPair(
+        Guid roomId,
+        long firstParticipantId,
+        long secondParticipantId,
+        HttpContext context,
+        RoomsService roomsService,
+        CancellationToken cancellationToken)
+    {
+        var result = await roomsService.RemoveExcludedPairAsync(
+            roomId,
+            context.GetTelegramInitData().User.Id,
+            firstParticipantId,
+            secondParticipantId,
             cancellationToken);
 
         return ToHttpResult(result);

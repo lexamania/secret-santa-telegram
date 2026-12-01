@@ -65,6 +65,7 @@ public sealed class BotLocalizer(IStringLocalizer<BotContent> localizer)
         public string NtfSantaFinished => localizer["msg_ntf_santa_finished"].Value;
         public string ErrSantaNotEnoughParticipants => localizer["msg_err_santa_not_enough_participants"].Value;
         public string ErrSantaWasPlayed => localizer["msg_err_santa_was_played"].Value;
+        public string ErrSantaNoValidAssignment => localizer["msg_err_santa_no_valid_assignment"].Value;
         public string UserLeftRoom => localizer["msg_user_left_room"].Value;
         public string NtfUserLeftRoom => localizer["msg_ntf_user_left_room"].Value;
         public string ErrRoomLeaving => localizer["msg_err_room_leaving"].Value;

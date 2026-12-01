@@ -328,6 +328,10 @@
     <value>❌ Розподілення вже було завершено!</value>
     <comment/>
   </data>
+  <data name="msg_err_santa_no_valid_assignment" xml:space="preserve">
+    <value>❌ З такими виключеннями жеребкування неможливе. Видаліть одну або кілька пар і спробуйте ще раз.</value>
+    <comment/>
+  </data>
   <data name="msg_user_left_room" xml:space="preserve">
     <value>🗿 Вас викреслено з участі! 🗿</value>
     <comment/>

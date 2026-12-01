@@ -62,6 +62,7 @@
   <data name="msg_ntf_santa_finished" xml:space="preserve"><value>🥳 Жеребьёвка Тайного Санты завершена. 🥳</value></data>
   <data name="msg_err_santa_not_enough_participants" xml:space="preserve"><value>Недостаточно участников для жеребьёвки!</value></data>
   <data name="msg_err_santa_was_played" xml:space="preserve"><value>❌ Жеребьёвка уже завершена!</value></data>
+  <data name="msg_err_santa_no_valid_assignment" xml:space="preserve"><value>❌ С такими исключениями жеребьёвка невозможна. Удалите одно или несколько исключений и попробуйте снова.</value></data>
   <data name="msg_user_left_room" xml:space="preserve"><value>🗿 Вы больше не участвуете! 🗿</value></data>
   <data name="msg_ntf_user_left_room" xml:space="preserve"><value>покинул комнату! 🗿</value></data>
   <data name="msg_err_room_leaving" xml:space="preserve"><value>❌ Покинуть эту комнату больше нельзя!</value></data>

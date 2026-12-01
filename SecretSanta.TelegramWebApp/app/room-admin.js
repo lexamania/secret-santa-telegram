@@ -1,4 +1,10 @@
-import { getRoom, updateRoom, startSanta } from "../api/rooms.js";
+import {
+    addExcludedPair,
+    getRoom,
+    removeExcludedPair,
+    startSanta,
+    updateRoom,
+} from "../api/rooms.js";
 import { renderRoomDetails } from "./room-details.js";
 import { roomErrorMessage, setStatus } from "./status.js";
 
@@ -21,6 +27,11 @@ export async function initializeRoomAdmin(roomId, telegram, localization) {
   const startConfirmation = document.querySelector("#start-santa-confirmation");
   const confirmStartButton = document.querySelector("#confirm-start-santa-button");
   const cancelStartButton = document.querySelector("#cancel-start-santa-button");
+  const exclusionsButton = document.querySelector("#manage-exclusions-button");
+  const exclusionsSection = document.querySelector("#room-admin-exclusions");
+  const backFromExclusionsButton = document.querySelector("#back-from-exclusions-button");
+  const excludedPairForm = document.querySelector("#excluded-pair-form");
+  const excludedPairsList = document.querySelector("#excluded-pairs-list");
 
   editButton.addEventListener("click", () => {
     editButton.hidden = true;
@@ -33,6 +44,62 @@ export async function initializeRoomAdmin(roomId, telegram, localization) {
     form.hidden = true;
     editButton.hidden = false;
     editButton.focus();
+  });
+
+  exclusionsButton.addEventListener("click", () => {
+    exclusionsButton.hidden = true;
+    exclusionsSection.hidden = false;
+    excludedPairForm.elements.firstParticipant.focus();
+  });
+
+  backFromExclusionsButton.addEventListener("click", () => {
+    exclusionsSection.hidden = true;
+    exclusionsButton.hidden = false;
+    exclusionsButton.focus();
+  });
+
+  excludedPairForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const addButton = excludedPairForm.querySelector('[type="submit"]');
+    const firstParticipantId = excludedPairForm.elements.firstParticipant.value;
+    const secondParticipantId = excludedPairForm.elements.secondParticipant.value;
+    if (firstParticipantId === secondParticipantId) {
+      setStatus(localization.chooseDifferentParticipants);
+      return;
+    }
+    addButton.disabled = true;
+    try {
+      await addExcludedPair(roomId, firstParticipantId, secondParticipantId, telegram?.initData);
+      await refreshRoom(roomId, telegram, localization);
+      setStatus(localization.statusExcludedPairAdded);
+    } catch (error) {
+      setStatus(manageRoomErrorMessage(error, telegram, localization, false));
+    } finally {
+      addButton.disabled = false;
+    }
+  });
+
+  excludedPairsList.addEventListener("click", async (event) => {
+    const removeButton = event.target.closest("[data-remove-excluded-pair]");
+    if (!removeButton) {
+      return;
+    }
+
+    removeButton.disabled = true;
+    try {
+      await removeExcludedPair(
+        roomId,
+        removeButton.dataset.firstParticipantId,
+        removeButton.dataset.secondParticipantId,
+        telegram?.initData,
+      );
+      await refreshRoom(roomId, telegram, localization);
+      setStatus(localization.statusExcludedPairRemoved);
+    } catch (error) {
+      setStatus(manageRoomErrorMessage(error, telegram, localization, false));
+    } finally {
+      removeButton.disabled = false;
+    }
   });
 
   form.addEventListener("submit", async (event) => {
@@ -100,7 +167,9 @@ function manageRoomErrorMessage(error, telegram, localization, isStartingSanta) 
     return localization.santaAlreadyStarted;
   }
   if (isStartingSanta && error.status === 400) {
-    return localization.santaNotEnoughParticipants;
+    return Number(document.querySelector("#room-participant-count").textContent) < 2
+      ? localization.santaNotEnoughParticipants
+      : localization.santaImpossible;
   }
   return localization.statusRoomManageError;
 }

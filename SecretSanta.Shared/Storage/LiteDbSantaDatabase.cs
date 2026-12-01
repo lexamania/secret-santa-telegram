@@ -28,7 +28,7 @@ public sealed class LiteDbSantaDatabase : ISantaDatabase
 
         Users = new LiteDbUserRepository(_database);
         BotUsers = new LiteDbBotUserRepository(_database);
-        Rooms = new LiteDbRoomRepository(_database, Users, BotUsers);
+        Rooms = new LiteDbRoomRepository(_database, Users);
     }
 
     public void Dispose()

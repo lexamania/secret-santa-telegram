@@ -88,8 +88,26 @@ public static class MiniAppApiTest
                         Results.Conflict(new { error = "The draw has already started." }),
                     ApiTestData.StartSantaResult.NotEnoughParticipants =>
                         Results.BadRequest(new { error = "At least two participants are required." }),
+                    ApiTestData.StartSantaResult.NoValidAssignment =>
+                        Results.BadRequest(new { error = "No valid draw is possible with these exclusions." }),
                     _ => throw new InvalidOperationException("Unexpected test draw result.")
                 });
+            app.MapPost("/api/rooms/{roomId:guid}/excluded-pairs", (
+                Guid roomId,
+                MiniAppApi.ExcludedPairRequest request) =>
+                ApiTestData.AddExcludedPair(
+                    roomId,
+                    request.FirstParticipantId,
+                    request.SecondParticipantId)
+                    ? Results.Ok(true)
+                    : Results.BadRequest(new { error = "The excluded pair could not be added." }));
+            app.MapDelete("/api/rooms/{roomId:guid}/excluded-pairs/{firstParticipantId:long}/{secondParticipantId:long}", (
+                Guid roomId,
+                long firstParticipantId,
+                long secondParticipantId) =>
+                ApiTestData.RemoveExcludedPair(roomId, firstParticipantId, secondParticipantId)
+                    ? Results.Ok(true)
+                    : Results.NotFound(new { error = "Excluded pair not found." }));
             app.MapPost("/api/rooms/{roomId:guid}/me/wishes", AddTextWish)
                 .DisableAntiforgery();
             app.MapDelete("/api/rooms/{roomId:guid}/me/wishes/{wishIndex:int}", (

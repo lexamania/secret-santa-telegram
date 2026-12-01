@@ -12,6 +12,20 @@
         <button class="text-button room-admin-cancel-button" id="cancel-edit-room-button" type="button" data-i18n="cancel">Скасувати</button>
       </div>
     </form>
+    <button class="primary-button room-admin-exclusions-button" id="manage-exclusions-button" type="button" data-i18n="manageExcludedPairs">Manage excluded pairs</button>
+    <section class="room-admin-exclusions" id="room-admin-exclusions" aria-labelledby="excluded-pairs-title" hidden>
+      <h3 id="excluded-pairs-title" data-i18n="excludedPairsTitle">Pairs excluded from each other</h3>
+      <form class="excluded-pair-form" id="excluded-pair-form">
+        <label for="excluded-pair-first" data-i18n="firstParticipant">First participant</label>
+        <select id="excluded-pair-first" name="firstParticipant" required></select>
+        <label for="excluded-pair-second" data-i18n="secondParticipant">Second participant</label>
+        <select id="excluded-pair-second" name="secondParticipant" required></select>
+        <button class="primary-button" type="submit" data-i18n="addExcludedPair">Add pair</button>
+      </form>
+      <p class="excluded-pairs-empty" id="excluded-pairs-empty" data-i18n="excludedPairsEmpty" hidden>No excluded pairs.</p>
+      <ul class="excluded-pairs-list" id="excluded-pairs-list"></ul>
+      <button class="text-button room-admin-cancel-button" id="back-from-exclusions-button" type="button" data-i18n="back">Back</button>
+    </section>
     <div class="room-admin-draw">
       <button class="primary-button" id="start-santa-button" type="button" data-i18n="startSanta">Розпочати жеребкування</button>
       <div class="room-admin-draw-confirmation" id="start-santa-confirmation" hidden>

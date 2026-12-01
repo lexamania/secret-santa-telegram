@@ -51,6 +51,8 @@
   <data name="webapp_admin" xml:space="preserve"><value>Администратор</value></data>
   <data name="webapp_admin_panel_title" xml:space="preserve"><value>Панель администратора</value></data>
   <data name="webapp_edit_room" xml:space="preserve"><value>Изменить комнату</value></data>
+  <data name="webapp_manage_excluded_pairs" xml:space="preserve"><value>Управление исключёнными парами</value></data>
+  <data name="webapp_back" xml:space="preserve"><value>Назад</value></data>
   <data name="webapp_remove_room" xml:space="preserve"><value>Удалить</value></data>
   <data name="webapp_room_title_label" xml:space="preserve"><value>Название комнаты</value></data>
   <data name="webapp_room_description_label" xml:space="preserve"><value>Описание комнаты</value></data>
@@ -67,12 +69,22 @@
   <data name="webapp_status_santa_started" xml:space="preserve"><value>Жеребьёвка завершена. Участники получили имена своих получателей.</value></data>
   <data name="webapp_santa_already_started" xml:space="preserve"><value>Жеребьёвка уже проведена.</value></data>
   <data name="webapp_santa_not_enough_participants" xml:space="preserve"><value>Для жеребьёвки нужно как минимум два участника.</value></data>
+  <data name="webapp_santa_impossible" xml:space="preserve"><value>С такими исключениями жеребьёвка невозможна. Удалите одну или несколько пар и попробуйте снова.</value></data>
   <data name="webapp_santa_notification_intro" xml:space="preserve"><value>Ваш получатель подарка в комнате</value></data>
   <data name="webapp_santa_notification_wishes" xml:space="preserve"><value>Пожелания получателя:</value></data>
   <data name="webapp_draw_complete" xml:space="preserve"><value>Жеребьёвка завершена</value></data>
   <data name="webapp_back_to_rooms" xml:space="preserve"><value>← К комнатам</value></data>
   <data name="webapp_room_details_eyebrow" xml:space="preserve"><value>Ваш праздник</value></data>
   <data name="webapp_participants_title" xml:space="preserve"><value>Участники</value></data>
+  <data name="webapp_excluded_pairs_title" xml:space="preserve"><value>Пары, которые не могут вытянуть друг друга</value></data>
+  <data name="webapp_first_participant" xml:space="preserve"><value>Первый участник</value></data>
+  <data name="webapp_second_participant" xml:space="preserve"><value>Второй участник</value></data>
+  <data name="webapp_add_excluded_pair" xml:space="preserve"><value>Добавить пару</value></data>
+  <data name="webapp_remove_excluded_pair" xml:space="preserve"><value>Удалить исключённую пару</value></data>
+  <data name="webapp_excluded_pairs_empty" xml:space="preserve"><value>Исключённых пар пока нет.</value></data>
+  <data name="webapp_status_excluded_pair_added" xml:space="preserve"><value>Пара добавлена в исключения.</value></data>
+  <data name="webapp_status_excluded_pair_removed" xml:space="preserve"><value>Исключённая пара удалена.</value></data>
+  <data name="webapp_choose_different_participants" xml:space="preserve"><value>Выберите двух разных участников.</value></data>
   <data name="webapp_my_profile_title" xml:space="preserve"><value>Моя информация</value></data>
   <data name="webapp_my_target_title" xml:space="preserve"><value>Мой получатель подарка</value></data>
   <data name="webapp_you" xml:space="preserve"><value>Вы</value></data>

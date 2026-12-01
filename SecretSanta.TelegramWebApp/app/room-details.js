@@ -58,7 +58,7 @@ export function showRoomDetailsView() {
 export async function renderRoomDetails(room, localization, initData) {
   revokeWishImageUrls();
   renderRoomHeader(room);
-  renderAdminPanel(room);
+  renderAdminPanel(room, localization);
   renderProfiles(room);
   renderRoomMetadata(room, localization);
   renderParticipants(room.participants, localization);
@@ -81,13 +81,19 @@ function renderRoomHeader(room) {
   document.querySelector("#room-participant-count").textContent = String(room.participants.length);
 }
 
-function renderAdminPanel(room) {
+function renderAdminPanel(room, localization) {
   const adminPanel = document.querySelector("#room-admin-panel");
   adminPanel.hidden = !room.isAdmin;
   if (!room.isAdmin) {
     return;
   }
 
+  const exclusionsButton = document.querySelector("#manage-exclusions-button");
+  const exclusionsSection = document.querySelector("#room-admin-exclusions");
+  const exclusionsSectionIsOpen = !exclusionsSection.hidden;
+  renderExcludedPairs(room, localization);
+  exclusionsSection.hidden = !exclusionsSectionIsOpen;
+  exclusionsButton.hidden = exclusionsSectionIsOpen;
   const form = document.querySelector("#room-edit-form");
   const editButton = document.querySelector("#edit-room-button");
   form.elements.title.defaultValue = room.title;
@@ -106,6 +112,56 @@ function renderAdminPanel(room) {
   startConfirmation.hidden = true;
   notEnoughParticipants.hidden = room.drawStarted || room.participants.length >= 2;
   alreadyStarted.hidden = !room.drawStarted;
+}
+
+function renderExcludedPairs(room, localization) {
+  const form = document.querySelector("#excluded-pair-form");
+  const firstSelect = form.elements.firstParticipant;
+  const secondSelect = form.elements.secondParticipant;
+  const pairsList = document.querySelector("#excluded-pairs-list");
+  const emptyMessage = document.querySelector("#excluded-pairs-empty");
+
+  for (const select of [firstSelect, secondSelect]) {
+    const previousValue = select.value;
+    select.replaceChildren();
+    for (const participant of room.participants) {
+      const option = document.createElement("option");
+      option.value = String(participant.telegramUserId);
+      option.textContent = participant.name;
+      select.append(option);
+    }
+    if (room.participants.some(participant => String(participant.telegramUserId) === previousValue)) {
+      select.value = previousValue;
+    }
+    select.disabled = room.drawStarted || room.participants.length < 2;
+  }
+
+  form.querySelector('[type="submit"]').disabled =
+    room.drawStarted || room.participants.length < 2;
+  pairsList.replaceChildren();
+  for (const pair of room.excludedPairs ?? []) {
+    const item = document.createElement("li");
+    item.className = "excluded-pair-item";
+
+    const names = document.createElement("span");
+    names.textContent = `${pair.firstParticipantName} ↔ ${pair.secondParticipantName}`;
+    item.append(names);
+
+    const removeButton = document.createElement("button");
+    removeButton.className = "excluded-pair-remove";
+    removeButton.type = "button";
+    removeButton.textContent = "×";
+    removeButton.setAttribute("aria-label", localization.removeExcludedPair);
+    removeButton.dataset.removeExcludedPair = "";
+    removeButton.dataset.firstParticipantId = String(pair.firstParticipantId);
+    removeButton.dataset.secondParticipantId = String(pair.secondParticipantId);
+    removeButton.disabled = room.drawStarted;
+    item.append(removeButton);
+    pairsList.append(item);
+  }
+
+  emptyMessage.hidden = pairsList.childElementCount > 0;
+  emptyMessage.textContent = localization.excludedPairsEmpty;
 }
 
 function renderProfiles(room) {
