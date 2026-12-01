@@ -25,6 +25,8 @@ COPY --link SecretSanta.TelegramWebApp/ SecretSanta.TelegramWebApp/
 # publish builds and publishes SecretSanta.TelegramHost
 FROM build AS publish
 WORKDIR /source/SecretSanta.TelegramHost
+# Referenced projects' settings are not the host's runtime configuration.
+RUN rm -- /source/SecretSanta.TelegramApi/appsettings.json /source/SecretSanta.TelegramBot/appsettings.json
 RUN dotnet publish --no-restore -o /app
 
 # final is the final runtime stage for running the host
