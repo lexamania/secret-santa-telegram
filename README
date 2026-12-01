@@ -7,20 +7,48 @@ selection is saved to your profile and used for future bot messages.
 
 ## Run locally
 
-Start the bot with a token from [@BotFather](https://t.me/BotFather):
+The combined host project, [`SecretSanta.TelegramHost.csproj`](./SecretSanta.TelegramHost/SecretSanta.TelegramHost.csproj),
+runs both the Telegram bot and Mini App API in one process. This is the recommended
+way to run the application because both services share one LiteDB connection.
+
+Set a token from [@BotFather](https://t.me/BotFather) and start the host:
 
 ```sh
 export TelegramBot__Token="your-bot-token"
-dotnet run --project SecretSanta.TelegramBot
+dotnet run --project SecretSanta.TelegramHost
 ```
 
-Run the Mini App and API at `http://localhost:5080` (using the bot token set
-above):
+Open the Mini App and API at `http://localhost:5080`.
+
+The bot and API can also be started separately for local development:
 
 ```sh
+dotnet run --project SecretSanta.TelegramBot
+# In another terminal:
 dotnet run --project SecretSanta.TelegramApi
 ```
+
+Run these instead of the combined host, not alongside it, since they use the
+same LiteDB database.
 
 The API project serves the vanilla-JavaScript frontend in
 [`SecretSanta.TelegramWebApp`](./SecretSanta.TelegramWebApp/). Telegram requires
 a public HTTPS URL for the deployed Mini App.
+
+## Run with Docker Compose
+
+Set `TelegramBotToken` in the environment or in a `.env` file in the repository
+root, then build and start the combined host:
+
+```sh
+export TelegramBotToken="your-bot-token"
+docker compose up --build -d
+```
+
+The Mini App and API are available at `http://localhost:5080`. Compose persists
+LiteDB data in the `secretsanta_litedb` volume. To stop the host without
+removing the database:
+
+```sh
+docker compose down
+```
