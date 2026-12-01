@@ -1,0 +1,37 @@
+# Learn about building .NET container images:
+# https://github.com/dotnet/dotnet-docker/blob/main/samples/README.md
+
+# build copies all project files and restores NuGet packages
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+ARG TARGETARCH
+WORKDIR /source
+
+# Copy project file and restore as distinct layers
+COPY --link Directory.Packages.props .
+COPY --link SecretSanta.Localization/*.csproj SecretSanta.Localization/
+COPY --link SecretSanta.Shared/*.csproj SecretSanta.Shared/
+COPY --link SecretSanta.TelegramBot/*.csproj SecretSanta.TelegramBot/
+COPY --link SecretSanta.TelegramApi/*.csproj SecretSanta.TelegramApi/
+COPY --link SecretSanta.TelegramHost/*.csproj SecretSanta.TelegramHost/
+RUN dotnet restore -a $TARGETARCH SecretSanta.TelegramHost/SecretSanta.TelegramHost.csproj
+
+# Copy source code
+COPY --link SecretSanta.Localization/ SecretSanta.Localization/
+COPY --link SecretSanta.Shared/ SecretSanta.Shared/
+COPY --link SecretSanta.TelegramBot/ SecretSanta.TelegramBot/
+COPY --link SecretSanta.TelegramApi/ SecretSanta.TelegramApi/
+COPY --link SecretSanta.TelegramHost/ SecretSanta.TelegramHost/
+COPY --link SecretSanta.TelegramWebApp/ SecretSanta.TelegramWebApp/
+
+# publish builds and publishes SecretSanta.TelegramHost
+FROM build AS publish
+WORKDIR /source/SecretSanta.TelegramHost
+RUN dotnet publish -a $TARGETARCH --no-restore -o /app
+
+# final is the final runtime stage for running the host
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+WORKDIR /app
+ENV ASPNETCORE_HTTP_PORTS=8080
+EXPOSE 8080
+COPY --link --from=publish /app .
+ENTRYPOINT ["dotnet", "SecretSanta.TelegramHost.dll"]

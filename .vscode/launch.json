@@ -16,5 +16,11 @@
             "request": "launch",
             "projectPath": "${workspaceFolder}/SecretSanta.TelegramApi/SecretSanta.TelegramApi.csproj"
         },
+        {
+            "name": "Run host app",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/SecretSanta.TelegramHost/SecretSanta.TelegramHost.csproj"
+        }
     ]
 }

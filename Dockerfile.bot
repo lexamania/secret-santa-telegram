@@ -8,14 +8,14 @@ WORKDIR /source
 
 # Copy project file and restore as distinct layers
 COPY --link Directory.Packages.props .
-COPY --link SecretSanta.Shared/*.csproj SecretSanta.Shared/
 COPY --link SecretSanta.Localization/*.csproj SecretSanta.Localization/
+COPY --link SecretSanta.Shared/*.csproj SecretSanta.Shared/
 COPY --link SecretSanta.TelegramBot/*.csproj SecretSanta.TelegramBot/
 RUN dotnet restore -a $TARGETARCH SecretSanta.TelegramBot/SecretSanta.TelegramBot.csproj
 
 # Copy source code
-COPY --link SecretSanta.Shared/ SecretSanta.Shared/
 COPY --link SecretSanta.Localization/ SecretSanta.Localization/
+COPY --link SecretSanta.Shared/ SecretSanta.Shared/
 COPY --link SecretSanta.TelegramBot/ SecretSanta.TelegramBot/
 
 # publish builds and publishes SecretSanta.TelegramBot

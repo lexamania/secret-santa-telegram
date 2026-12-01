@@ -5,7 +5,6 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
 using SecretSanta.Shared.Configurations;
-using SecretSanta.TelegramBot.Services;
 using SecretSanta.Shared.Storage;
 
 using Serilog;
@@ -33,8 +32,7 @@ builder.Services.AddSerilog();
 
 builder.Services
     .AddLocalization(options => options.ResourcesPath = "Resources")
-    .AddSingleton<CultureSwitcher>()
-    .AddSingleton<BotLocalizer>();
+    .AddSingleton<CultureSwitcher>();
 
 builder.Services
     .AddOptions<TelegramBotOptions>()
@@ -55,9 +53,7 @@ builder.Services.AddSingleton<ISantaDatabase>(provider =>
     return new LiteDbSantaDatabase(options.Value.DatabasePath);
 });
 
-builder.Services.AddRequiredServices();
-
-builder.Services.AddHostedService<HostedService>();
+builder.Services.AddTelegramBotServices();
 
 using var app = builder.Build();
 

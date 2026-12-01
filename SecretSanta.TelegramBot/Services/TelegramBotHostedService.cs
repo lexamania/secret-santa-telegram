@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 
 namespace SecretSanta.TelegramBot.Services;
 
-public sealed class HostedService(
+public sealed class TelegramBotHostedService(
     TelegramBotService telegramBot,
     ILogger<TelegramBotService> logger)
     : IHostedService

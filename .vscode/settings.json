@@ -2,5 +2,8 @@
     "dotnet.defaultSolution": "SecretSanta.slnx",
     "editor.codeActionsOnSave": {
         "source.organizeImports": "explicit"
+    },
+    "chat.tools.terminal.autoApprove": {
+        "printf": true
     }
 }

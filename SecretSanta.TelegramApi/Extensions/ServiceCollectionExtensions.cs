@@ -1,11 +1,28 @@
 using System.Reflection;
 
+using Microsoft.Extensions.Options;
+
+using SecretSanta.Localization.Localizers;
+using SecretSanta.Shared.Configurations;
 using SecretSanta.TelegramApi.Attributes;
+using Telegram.Bot;
 
 namespace SecretSanta.TelegramApi.Extensions;
 
 public static class ServiceCollectionExtensions
 {
+    public static IServiceCollection AddTelegramApiServices(this IServiceCollection services)
+    {
+        services.AddSingleton<WebAppLocalizer>();
+        services.AddSingleton<ITelegramBotClient>(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<TelegramBotOptions>>();
+            return new TelegramBotClient(options.Value.Token);
+        });
+
+        return services.AddRequiredServices();
+    }
+
     public static IServiceCollection AddRequiredServices(this IServiceCollection services)
     {
         var types = typeof(Program).Assembly.GetTypes();

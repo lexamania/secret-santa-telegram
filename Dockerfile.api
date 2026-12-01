@@ -1,3 +1,6 @@
+# Learn about building .NET container images:
+# https://github.com/dotnet/dotnet-docker/blob/main/samples/README.md
+
 # build copies all project files and restores NuGet packages
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /source

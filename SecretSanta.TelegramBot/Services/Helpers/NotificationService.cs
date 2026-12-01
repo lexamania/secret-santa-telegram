@@ -15,14 +15,14 @@ public sealed class NotificationService(
     TelegramBotService telegramService,
     BotLocalizer localizer)
 {
-    private TelegramBotClient Bot => telegramService.Bot!;
+    private TelegramBotClient TelegramBot => telegramService.Bot!;
 
     /// <summary>
     /// Send message with keyboard removing
     /// </summary>
     public Task SendMessage(long chatId, string message)
     {
-        return Bot.SendMessage(chatId,
+        return TelegramBot.SendMessage(chatId,
             message,
             parseMode: ParseMode.Html,
             replyMarkup: new ReplyKeyboardRemove());
@@ -33,7 +33,7 @@ public sealed class NotificationService(
     /// </summary>
     public Task SendStagedMessage(long chatId, string message, ReplyMarkup? buttons = null)
     {
-        return Bot.SendMessage(chatId,
+        return TelegramBot.SendMessage(chatId,
             message,
             parseMode: ParseMode.Html,
             replyMarkup: buttons);
@@ -48,7 +48,7 @@ public sealed class NotificationService(
             .Select(x => new InputMediaPhoto(x))
             .ToArray();
         fi.First().Caption = caption;
-        return Bot.SendMediaGroup(chatId, fi);
+        return TelegramBot.SendMediaGroup(chatId, fi);
     }
 
     /// <summary>
@@ -66,12 +66,12 @@ public sealed class NotificationService(
     /// </summary>
     public Task AnswerCallbackQuery(string queryId, string? message = null)
     {
-        return Bot.AnswerCallbackQuery(queryId, text: message);
+        return TelegramBot.AnswerCallbackQuery(queryId, text: message);
     }
 
     public Task EditMessage(long chatId, int messageId, string message, InlineKeyboardMarkup? buttons = null)
     {
-        return Bot.EditMessageText(
+        return TelegramBot.EditMessageText(
             chatId,
             messageId,
             message,
