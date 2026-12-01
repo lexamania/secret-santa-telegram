@@ -12,7 +12,7 @@ COPY --link SecretSanta.Shared/*.csproj SecretSanta.Shared/
 COPY --link SecretSanta.TelegramBot/*.csproj SecretSanta.TelegramBot/
 COPY --link SecretSanta.TelegramApi/*.csproj SecretSanta.TelegramApi/
 COPY --link SecretSanta.TelegramHost/*.csproj SecretSanta.TelegramHost/
-RUN dotnet restore -a SecretSanta.TelegramHost/SecretSanta.TelegramHost.csproj
+RUN dotnet restore SecretSanta.TelegramHost/SecretSanta.TelegramHost.csproj
 
 # Copy source code
 COPY --link SecretSanta.Localization/ SecretSanta.Localization/
