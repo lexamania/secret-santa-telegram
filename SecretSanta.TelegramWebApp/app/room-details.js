@@ -61,7 +61,7 @@ export async function renderRoomDetails(room, localization, initData) {
   renderAdminPanel(room, localization);
   renderProfiles(room);
   renderRoomMetadata(room, localization);
-  renderParticipants(room.participants, localization);
+  renderParticipants(room, localization);
 
   const myWishesFailed = await renderMyWishes(room, localization, initData);
   const targetWishesFailed = await renderTargetWishes(room, localization, initData);
@@ -183,23 +183,67 @@ function renderRoomMetadata(room, localization) {
   }
 }
 
-function renderParticipants(roomParticipants, localization) {
+function renderParticipants(room, localization) {
   const participants = document.querySelector("#participants-list");
   participants.replaceChildren();
-  for (const participant of roomParticipants) {
+  for (const participant of room.participants) {
     const item = document.createElement("li");
     item.className = "participant-item";
 
+    const info = document.createElement("div");
+    info.className = "participant-info";
     const name = document.createElement("span");
     name.textContent = participant.name;
-    item.append(name);
+    info.append(name);
 
     if (participant.isMe) {
-      item.append(createBadge(localization.you));
+      info.append(createBadge(localization.you));
     }
 
     if (participant.isAdmin) {
-      item.append(createBadge(localization.admin));
+      info.append(createBadge(localization.admin));
+    }
+    item.append(info);
+
+    if (room.isAdmin && !room.drawStarted && !participant.isAdmin) {
+      const removeButton = document.createElement("button");
+      removeButton.className = "participant-remove";
+      removeButton.type = "button";
+      removeButton.textContent = "×";
+      removeButton.setAttribute("aria-label", `${localization.removeParticipant}: ${participant.name}`);
+      removeButton.dataset.removeParticipant = "";
+      removeButton.dataset.participantTelegramUserId = String(participant.telegramUserId);
+      item.append(removeButton);
+
+      const confirmation = document.createElement("div");
+      confirmation.className = "participant-remove-confirmation";
+      confirmation.hidden = true;
+
+      const message = document.createElement("p");
+      message.textContent = localization.confirmRemoveParticipant.replace(
+        "{0}",
+        participant.name,
+      );
+
+      const actions = document.createElement("div");
+      actions.className = "participant-remove-actions";
+
+      const confirmButton = document.createElement("button");
+      confirmButton.className = "participant-remove-confirm-button";
+      confirmButton.type = "button";
+      confirmButton.textContent = localization.removeParticipant;
+      confirmButton.dataset.confirmRemoveParticipant = "";
+      confirmButton.dataset.participantTelegramUserId = String(participant.telegramUserId);
+
+      const cancelButton = document.createElement("button");
+      cancelButton.className = "text-button";
+      cancelButton.type = "button";
+      cancelButton.textContent = localization.cancel;
+      cancelButton.dataset.cancelRemoveParticipant = "";
+
+      actions.append(confirmButton, cancelButton);
+      confirmation.append(message, actions);
+      item.append(confirmation);
     }
 
     participants.append(item);

@@ -228,6 +228,18 @@
   <data name="webapp_participants_title" xml:space="preserve">
     <value>Учасники</value>
   </data>
+  <data name="webapp_remove_participant" xml:space="preserve">
+    <value>Видалити учасника</value>
+  </data>
+  <data name="webapp_confirm_remove_participant" xml:space="preserve">
+    <value>Видалити учасника {0} з кімнати?</value>
+  </data>
+  <data name="webapp_status_participant_removed" xml:space="preserve">
+    <value>Учасника видалено з кімнати.</value>
+  </data>
+  <data name="webapp_remove_participant_error" xml:space="preserve">
+    <value>Не вдалося видалити учасника. Спробуйте ще раз.</value>
+  </data>
   <data name="webapp_excluded_pairs_title" xml:space="preserve">
     <value>Пари, які не можуть витягнути одне одного</value>
   </data>

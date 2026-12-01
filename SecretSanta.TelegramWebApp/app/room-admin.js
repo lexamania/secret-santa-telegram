@@ -2,6 +2,7 @@ import {
     addExcludedPair,
     getRoom,
     removeExcludedPair,
+    removeParticipant,
     startSanta,
     updateRoom,
 } from "../api/rooms.js";
@@ -32,6 +33,7 @@ export async function initializeRoomAdmin(roomId, telegram, localization) {
   const backFromExclusionsButton = document.querySelector("#back-from-exclusions-button");
   const excludedPairForm = document.querySelector("#excluded-pair-form");
   const excludedPairsList = document.querySelector("#excluded-pairs-list");
+  const participantsList = document.querySelector("#participants-list");
 
   editButton.addEventListener("click", () => {
     editButton.hidden = true;
@@ -102,6 +104,52 @@ export async function initializeRoomAdmin(roomId, telegram, localization) {
     }
   });
 
+  participantsList.addEventListener("click", async (event) => {
+    const button = event.target.closest(
+      "[data-remove-participant], [data-confirm-remove-participant], [data-cancel-remove-participant]",
+    );
+    if (!button) {
+      return;
+    }
+
+    const item = button.closest(".participant-item");
+    if (button.hasAttribute("data-remove-participant")) {
+      item.classList.add("participant-item-confirming-remove");
+      item.querySelector(".participant-info").hidden = true;
+      button.hidden = true;
+      const confirmation = item.querySelector(".participant-remove-confirmation");
+      confirmation.hidden = false;
+      confirmation.querySelector("[data-confirm-remove-participant]").focus();
+      return;
+    }
+
+    if (button.hasAttribute("data-cancel-remove-participant")) {
+      item.classList.remove("participant-item-confirming-remove");
+      item.querySelector(".participant-info").hidden = false;
+      item.querySelector("[data-remove-participant]").hidden = false;
+      item.querySelector(".participant-remove-confirmation").hidden = true;
+      item.querySelector("[data-remove-participant]").focus();
+      return;
+    }
+
+    button.disabled = true;
+    try {
+      await removeParticipant(
+        roomId,
+        button.dataset.participantTelegramUserId,
+        telegram?.initData,
+      );
+      await refreshRoom(roomId, telegram, localization);
+      setStatus(localization.statusParticipantRemoved);
+    } catch (error) {
+      setStatus(error.status === 400
+        ? localization.removeParticipantError
+        : manageRoomErrorMessage(error, telegram, localization, false));
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const saveButton = form.querySelector('[type="submit"]');
@@ -163,7 +211,7 @@ function manageRoomErrorMessage(error, telegram, localization, isStartingSanta) 
   if ([401, 404, 503].includes(error.status) || error instanceof TypeError) {
     return roomErrorMessage(error, telegram, localization);
   }
-  if (isStartingSanta && error.status === 409) {
+  if (error.status === 409) {
     return localization.santaAlreadyStarted;
   }
   if (isStartingSanta && error.status === 400) {

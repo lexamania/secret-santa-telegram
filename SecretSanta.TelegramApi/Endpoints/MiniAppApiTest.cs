@@ -74,6 +74,20 @@ public static class MiniAppApiTest
             });
             app.MapPost("/api/rooms/{roomId:guid}/join", (Guid roomId, MiniAppApi.JoinRoomRequest request) =>
                 Results.Ok(new { joined = true }));
+            app.MapDelete("/api/rooms/{roomId:guid}/participants/{participantTelegramUserId:long}", (
+                Guid roomId,
+                long participantTelegramUserId) =>
+                ApiTestData.RemoveParticipant(roomId, participantTelegramUserId) switch
+                {
+                    ApiTestData.RemoveParticipantResult.Removed => Results.Ok(true),
+                    ApiTestData.RemoveParticipantResult.NotFound =>
+                        Results.NotFound(new { error = "Room or participant not found." }),
+                    ApiTestData.RemoveParticipantResult.DrawStarted =>
+                        Results.Conflict(new { error = "The draw has already started." }),
+                    ApiTestData.RemoveParticipantResult.AdministratorCannotBeRemoved =>
+                        Results.BadRequest(new { error = "The room administrator cannot be removed." }),
+                    _ => throw new InvalidOperationException("Unexpected participant removal result.")
+                });
             app.MapGet("/api/rooms/{roomId:guid}", (Guid roomId) =>
                 ApiTestData.GetRoom(roomId) is { } room
                     ? Results.Ok(room)

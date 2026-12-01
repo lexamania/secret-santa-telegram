@@ -27,6 +27,7 @@ public static class MiniAppApi
             app.MapGet("/api/rooms/search/{roomId:guid}", SearchRoom);
             app.MapGet("/api/rooms/{roomId:guid}", GetRoom);
             app.MapPost("/api/rooms/{roomId:guid}/join", JoinRoom);
+            app.MapDelete("/api/rooms/{roomId:guid}/participants/{participantTelegramUserId:long}", RemoveParticipant);
             app.MapPut("/api/rooms/{roomId:guid}", UpdateRoom);
             app.MapDelete("/api/rooms/{roomId:guid}", DeleteRoom);
             app.MapPost("/api/rooms/{roomId:guid}/excluded-pairs", AddExcludedPair);
@@ -140,6 +141,22 @@ public static class MiniAppApi
             roomId,
             context.GetTelegramInitData().User.Id,
             request.Name,
+            cancellationToken);
+
+        return ToHttpResult(result);
+    }
+
+    private static async Task<IResult> RemoveParticipant(
+        Guid roomId,
+        long participantTelegramUserId,
+        HttpContext context,
+        RoomsService roomsService,
+        CancellationToken cancellationToken)
+    {
+        var result = await roomsService.RemoveParticipantAsync(
+            roomId,
+            context.GetTelegramInitData().User.Id,
+            participantTelegramUserId,
             cancellationToken);
 
         return ToHttpResult(result);

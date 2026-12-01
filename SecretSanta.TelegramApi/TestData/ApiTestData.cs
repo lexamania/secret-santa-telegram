@@ -15,6 +15,14 @@ public static class ApiTestData
         NoValidAssignment
     }
 
+    public enum RemoveParticipantResult
+    {
+        Removed,
+        NotFound,
+        DrawStarted,
+        AdministratorCannotBeRemoved
+    }
+
     private static readonly List<RoomListItem> Rooms =
     [
         new(
@@ -177,6 +185,44 @@ public static class ApiTestData
 
             CreatedRoomDetails[roomId] = room with { ExcludedPairs = excludedPairs };
             return true;
+        }
+    }
+
+    public static RemoveParticipantResult RemoveParticipant(
+        Guid roomId,
+        long participantTelegramUserId)
+    {
+        lock (RoomsLock)
+        {
+            var roomListIndex = Rooms.FindIndex(room => room.Id == roomId && room.IsAdmin);
+            var details = GetRoomCore(roomId);
+            if (roomListIndex < 0 || details is null)
+                return RemoveParticipantResult.NotFound;
+            if (details.DrawStarted)
+                return RemoveParticipantResult.DrawStarted;
+
+            var participant = details.Participants.FirstOrDefault(candidate =>
+                candidate.TelegramUserId == participantTelegramUserId);
+            if (participant is null)
+                return RemoveParticipantResult.NotFound;
+            if (participant.IsAdmin)
+                return RemoveParticipantResult.AdministratorCannotBeRemoved;
+
+            CreatedRoomDetails[roomId] = details with
+            {
+                Participants = details.Participants
+                    .Where(candidate => candidate.TelegramUserId != participantTelegramUserId)
+                    .ToArray(),
+                ExcludedPairs = details.ExcludedPairs
+                    .Where(pair => pair.FirstParticipantId != participantTelegramUserId
+                        && pair.SecondParticipantId != participantTelegramUserId)
+                    .ToArray()
+            };
+            Rooms[roomListIndex] = Rooms[roomListIndex] with
+            {
+                ParticipantCount = details.Participants.Count - 1
+            };
+            return RemoveParticipantResult.Removed;
         }
     }
 

@@ -76,6 +76,10 @@
   <data name="webapp_back_to_rooms" xml:space="preserve"><value>← Back to rooms</value></data>
   <data name="webapp_room_details_eyebrow" xml:space="preserve"><value>Your celebration</value></data>
   <data name="webapp_participants_title" xml:space="preserve"><value>Participants</value></data>
+  <data name="webapp_remove_participant" xml:space="preserve"><value>Remove participant</value></data>
+  <data name="webapp_confirm_remove_participant" xml:space="preserve"><value>Remove {0} from the room?</value></data>
+  <data name="webapp_status_participant_removed" xml:space="preserve"><value>Participant removed from the room.</value></data>
+  <data name="webapp_remove_participant_error" xml:space="preserve"><value>Could not remove the participant. Please try again.</value></data>
   <data name="webapp_excluded_pairs_title" xml:space="preserve"><value>Pairs excluded from each other</value></data>
   <data name="webapp_first_participant" xml:space="preserve"><value>First participant</value></data>
   <data name="webapp_second_participant" xml:space="preserve"><value>Second participant</value></data>

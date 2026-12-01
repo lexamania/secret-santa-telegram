@@ -46,6 +46,13 @@ export async function joinRoom(roomId, name, initData) {
   });
 }
 
+export async function removeParticipant(roomId, participantTelegramUserId, initData) {
+  return requestApi(
+    `/api/rooms/${encodeURIComponent(roomId)}/participants/${encodeURIComponent(participantTelegramUserId)}`,
+    { method: "DELETE", initData },
+  );
+}
+
 export async function deleteRoom(roomId, initData) {
   return requestApi(`/api/rooms/${encodeURIComponent(roomId)}`, {
     method: "DELETE",

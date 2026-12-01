@@ -296,3 +296,84 @@
   font-size: 14px;
   overflow-wrap: anywhere;
 }
+
+.participant-remove {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(185 77 66 / 12%);
+  color: var(--red);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.participant-remove:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.participant-info[hidden],
+.participant-remove[hidden],
+.participant-remove-confirmation[hidden] {
+  display: none;
+}
+
+.participant-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.participant-item-confirming-remove {
+  border-color: var(--red);
+  background: color-mix(in srgb, var(--red) 7%, var(--surface));
+}
+
+.participant-remove-confirmation {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+}
+
+.participant-remove-confirmation p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.participant-remove-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.participant-remove-confirm-button {
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--red);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.participant-remove-confirm-button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.participant-remove-confirm-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}

@@ -238,6 +238,29 @@ public sealed class RoomsService(
         return ServiceResult<bool>.Success(true);
     }
 
+    public async Task<ServiceResult<bool>> RemoveParticipantAsync(
+        Guid roomId,
+        long telegramUserId,
+        long participantTelegramUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var room = await database.Rooms.GetByIdAsync(new RoomId(roomId), cancellationToken);
+        if (room is null || room.AdminTelegramUserId != telegramUserId)
+            return ServiceResult<bool>.NotFound("Room not found.");
+        if (room.SantaPlayed)
+            return ServiceResult<bool>.Conflict("The draw has already started.");
+        if (participantTelegramUserId == room.AdminTelegramUserId)
+            return ServiceResult<bool>.Invalid("The room administrator cannot be removed.");
+        if (!room.HasParticipant(participantTelegramUserId))
+            return ServiceResult<bool>.NotFound("Participant not found.");
+
+        await database.Rooms.RemoveUserFromRoomAsync(
+            participantTelegramUserId,
+            room.Id,
+            cancellationToken);
+        return ServiceResult<bool>.Success(true);
+    }
+
     public async Task<ServiceResult<bool>> UpdateRoomAsync(
         Guid roomId,
         long telegramUserId,

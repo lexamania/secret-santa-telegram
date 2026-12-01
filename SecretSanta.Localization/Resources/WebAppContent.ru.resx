@@ -76,6 +76,10 @@
   <data name="webapp_back_to_rooms" xml:space="preserve"><value>← К комнатам</value></data>
   <data name="webapp_room_details_eyebrow" xml:space="preserve"><value>Ваш праздник</value></data>
   <data name="webapp_participants_title" xml:space="preserve"><value>Участники</value></data>
+  <data name="webapp_remove_participant" xml:space="preserve"><value>Удалить участника</value></data>
+  <data name="webapp_confirm_remove_participant" xml:space="preserve"><value>Удалить участника {0} из комнаты?</value></data>
+  <data name="webapp_status_participant_removed" xml:space="preserve"><value>Участник удалён из комнаты.</value></data>
+  <data name="webapp_remove_participant_error" xml:space="preserve"><value>Не удалось удалить участника. Попробуйте ещё раз.</value></data>
   <data name="webapp_excluded_pairs_title" xml:space="preserve"><value>Пары, которые не могут вытянуть друг друга</value></data>
   <data name="webapp_first_participant" xml:space="preserve"><value>Первый участник</value></data>
   <data name="webapp_second_participant" xml:space="preserve"><value>Второй участник</value></data>
