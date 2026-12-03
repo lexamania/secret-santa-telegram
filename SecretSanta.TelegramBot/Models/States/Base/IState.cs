@@ -2,14 +2,14 @@ using SecretSanta.TelegramBot.Models.Commands.Base;
 
 using Telegram.Bot.Types;
 
-namespace SecretSanta.TelegramBot.Models.MessageStates.Base;
+namespace SecretSanta.TelegramBot.Models.States.Base;
 
-public interface IMessageState
+public interface IState
 {
     public string Title { get; }
-    public IMessageState? Parrent { get; }
+    public IState? Parrent { get; }
     public IReadOnlyDictionary<string, IBotCommand> ReadOnlyCommands { get; }
-    public IReadOnlyDictionary<string, IMessageState> ReadOnlyStates { get; }
+    public IReadOnlyDictionary<string, IState> ReadOnlyStates { get; }
 
     public Task PrepareState(MessageContext context);
     public Task SendWelcomeMessage(Chat chat, MessageContext context);

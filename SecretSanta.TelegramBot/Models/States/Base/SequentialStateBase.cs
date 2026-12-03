@@ -1,14 +1,14 @@
 using Telegram.Bot.Types;
 
-namespace SecretSanta.TelegramBot.Models.MessageStates.Base;
+namespace SecretSanta.TelegramBot.Models.States.Base;
 
-public abstract class SequentialMessageStateBase(
+public abstract class SequentialStateBase(
     string title,
-    IMessageState? parrent,
+    IState? parrent,
     ServicesContext services)
-    : MessageStateBase(title, parrent, services)
+    : StateBase(title, parrent, services)
 {
-    protected abstract IMessageState FirstState { get; }
+    protected abstract IState FirstState { get; }
 
     public sealed override Task PrepareState(MessageContext context)
         => FirstState.PrepareState(context);

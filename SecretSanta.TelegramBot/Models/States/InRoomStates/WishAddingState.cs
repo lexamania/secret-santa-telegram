@@ -2,17 +2,17 @@ using SecretSanta.TelegramBot.Enums;
 using SecretSanta.Shared.Enums;
 using SecretSanta.Shared.Extensions;
 using SecretSanta.TelegramBot.Models.Commands.General;
-using SecretSanta.TelegramBot.Models.MessageStates.Base;
+using SecretSanta.TelegramBot.Models.States.Base;
 using SecretSanta.Shared.Storage.Entities;
 
 using Telegram.Bot.Types;
 
-namespace SecretSanta.TelegramBot.Models.MessageStates.InRoomStates;
+namespace SecretSanta.TelegramBot.Models.States.InRoomStates;
 
-public class WishAddingState : MessageStateBase
+public class WishAddingState : StateBase
 {
     public WishAddingState(
-        IMessageState parrent,
+        IState parrent,
         ServicesContext services)
         : base(StatesList.AddWishes, parrent, services)
     {

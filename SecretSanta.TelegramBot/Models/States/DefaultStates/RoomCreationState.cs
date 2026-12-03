@@ -1,15 +1,15 @@
 using SecretSanta.Shared.Enums;
-using SecretSanta.TelegramBot.Models.MessageStates.Base;
-using SecretSanta.TelegramBot.Models.MessageStates.Common;
+using SecretSanta.TelegramBot.Models.States.Base;
+using SecretSanta.TelegramBot.Models.States.Common;
 
 using Telegram.Bot.Types;
 
-namespace SecretSanta.TelegramBot.Models.MessageStates.DefaultStates;
+namespace SecretSanta.TelegramBot.Models.States.DefaultStates;
 
-public class RoomCreationState : SequentialMessageStateBase
+public class RoomCreationState : SequentialStateBase
 {
     public RoomCreationState(
-        IMessageState parrent,
+        IState parrent,
         ServicesContext services)
         : base(StatesList.RoomCreation, parrent, services)
     {
@@ -25,7 +25,7 @@ public class RoomCreationState : SequentialMessageStateBase
         States[enterNameState.Title] = enterNameState;
     }
 
-    protected override IMessageState FirstState => States[StatesList.EnterTitle];
+    protected override IState FirstState => States[StatesList.EnterTitle];
 
     public override async Task<bool> ProcessMessage(Chat chat, MessageContext context)
     {

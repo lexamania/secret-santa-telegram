@@ -1,46 +1,41 @@
 using SecretSanta.TelegramBot.Enums;
-using SecretSanta.Shared.Enums;
 using SecretSanta.TelegramBot.Models.Commands.General;
-using SecretSanta.TelegramBot.Models.MessageStates.Base;
-using SecretSanta.Shared.Utils;
+using SecretSanta.TelegramBot.Models.States.Base;
 
 using Telegram.Bot.Types;
 
-namespace SecretSanta.TelegramBot.Models.MessageStates.Common;
+namespace SecretSanta.TelegramBot.Models.States.Common;
 
-public class EnterValueState : MessageStateBase
+public class EnterValueState : StateBase
 {
     public delegate Task ProcessHandler(Chat chat, MessageContext context);
-    public delegate Task<string[]> ButtonsGenerator(MessageContext context);
+    public delegate string MessageReader();
 
     public EnterValueState(
-        IMessageState parrent,
+        IState parrent,
         ServicesContext services,
         string title,
         string valueKey,
-        string message,
-        ProcessHandler handler,
-        ButtonsGenerator? buttons = default)
+        MessageReader messageReader,
+        ProcessHandler handler)
         : base(title, parrent, services)
     {
         _valueKey = valueKey;
-        _message = message;
+        _messageReader = messageReader;
         _postProcess = handler;
-        _buttons = buttons;
 
         Commands[BotCommandsList.Stop] = new StopBotCommand(services);
     }
 
     private readonly string _valueKey;
-    private readonly string _message;
+    private readonly MessageReader _messageReader;
     private readonly ProcessHandler _postProcess;
-    private readonly ButtonsGenerator? _buttons;
 
     public override async Task SendWelcomeMessage(Chat chat, MessageContext context)
         => await Services.Notifications.SendStagedMessage(
             context.BotUser.TelegramUserId,
-            _message,
-            await GetButtonsAsync(context));
+            _messageReader.Invoke(),
+            KeyboardUtil.GetCommandsKeyboard(this));
 
     public override async Task<bool> ProcessMessage(Chat chat, MessageContext context)
     {
@@ -58,14 +53,5 @@ public class EnterValueState : MessageStateBase
 
         await _postProcess.Invoke(chat, context);
         return true;
-    }
-
-    private async Task<string[]> GetButtonsAsync(MessageContext context)
-    {
-        var cmdBtns = KeyboardUtil.GetCommandsKeyboard(this);
-        var btns = _buttons is null ? [] : await _buttons(context);
-        return _buttons is null
-            ? cmdBtns
-            : [..btns, ..cmdBtns];
     }
 }

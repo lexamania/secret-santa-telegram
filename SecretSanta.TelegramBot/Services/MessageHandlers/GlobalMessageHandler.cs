@@ -5,7 +5,7 @@ using SecretSanta.TelegramBot.Attributes;
 using SecretSanta.Shared.Enums;
 using SecretSanta.Shared.Extensions;
 using SecretSanta.Shared.Models;
-using SecretSanta.TelegramBot.Models.MessageStates;
+using SecretSanta.TelegramBot.Models.States;
 using SecretSanta.Shared.Storage.Entities;
 
 using Telegram.Bot.Types;

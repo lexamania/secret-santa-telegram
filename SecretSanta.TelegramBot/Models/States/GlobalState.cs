@@ -1,14 +1,14 @@
 using SecretSanta.TelegramBot.Enums;
 using SecretSanta.Shared.Enums;
 using SecretSanta.TelegramBot.Models.Commands.General;
-using SecretSanta.TelegramBot.Models.MessageStates.Base;
+using SecretSanta.TelegramBot.Models.States.Base;
 
 using Telegram.Bot.Types;
 using System.Diagnostics.CodeAnalysis;
 
-namespace SecretSanta.TelegramBot.Models.MessageStates;
+namespace SecretSanta.TelegramBot.Models.States;
 
-public class GlobalState : MessageStateBase
+public class GlobalState : StateBase
 {
     public GlobalState(ServicesContext services)
         : base(StatesList.Global, null, services)
@@ -54,7 +54,7 @@ public class GlobalState : MessageStateBase
 
     private bool TryGetMessageState(
         string[] states,
-        [NotNullWhen(true)] out IMessageState? state)
+        [NotNullWhen(true)] out IState? state)
     {
         if (states is not { Length: > 0 })
         {

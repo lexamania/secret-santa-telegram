@@ -1,7 +1,7 @@
 using SecretSanta.Localization.Services;
 using SecretSanta.Shared.Models;
 using SecretSanta.Shared.Storage.Entities;
-using SecretSanta.TelegramBot.Models.MessageStates.Base;
+using SecretSanta.TelegramBot.Models.States.Base;
 using SecretSanta.TelegramBot.Models.Queries;
 
 using System.Text;
@@ -25,7 +25,7 @@ public static class KeyboardUtil
             : null;
     }
 
-    public static string[] GetCommandsKeyboard(IMessageState state)
+    public static string[] GetCommandsKeyboard(IState state)
         => [.. state.ReadOnlyCommands.Keys];
 
     public static string[] GetRoomsKeyboard(IEnumerable<PartyRoomEntity> rooms)

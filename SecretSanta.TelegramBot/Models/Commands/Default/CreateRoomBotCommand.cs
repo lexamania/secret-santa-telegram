@@ -1,6 +1,6 @@
 using SecretSanta.TelegramBot.Enums;
 using SecretSanta.TelegramBot.Models.Commands.Base;
-using SecretSanta.TelegramBot.Models.MessageStates.DefaultStates;
+using SecretSanta.TelegramBot.Models.States.DefaultStates;
 
 using Telegram.Bot.Types;
 

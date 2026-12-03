@@ -4,7 +4,6 @@ using System.Text;
 
 using SecretSanta.TelegramBot.Attributes;
 using SecretSanta.TelegramBot.Models.Commands.Base;
-using SecretSanta.TelegramBot.Services;
 using SecretSanta.Shared.Models;
 using SecretSanta.Shared.Storage.Entities;
 using SecretSanta.Shared.Extensions;

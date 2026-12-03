@@ -1,16 +1,16 @@
 using SecretSanta.Shared.Enums;
 using SecretSanta.Shared.Extensions;
-using SecretSanta.TelegramBot.Models.MessageStates.Base;
-using SecretSanta.TelegramBot.Models.MessageStates.Common;
+using SecretSanta.TelegramBot.Models.States.Base;
+using SecretSanta.TelegramBot.Models.States.Common;
 
 using Telegram.Bot.Types;
 
-namespace SecretSanta.TelegramBot.Models.MessageStates.InRoomStates;
+namespace SecretSanta.TelegramBot.Models.States.InRoomStates;
 
-public class LeaveRoomState : SequentialMessageStateBase
+public class LeaveRoomState : SequentialStateBase
 {
     public LeaveRoomState(
-        IMessageState parrent,
+        IState parrent,
         ServicesContext services)
         : base(StatesList.RoomLeaving, parrent, services)
     {
@@ -18,7 +18,7 @@ public class LeaveRoomState : SequentialMessageStateBase
             this, services, ProcessMessage);
     }
 
-    protected override IMessageState FirstState => States[StatesList.Confirmation];
+    protected override IState FirstState => States[StatesList.Confirmation];
 
     public override async Task<bool> ProcessMessage(Chat chat, MessageContext context)
     {

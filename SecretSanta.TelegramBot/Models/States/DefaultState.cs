@@ -2,14 +2,14 @@ using SecretSanta.TelegramBot.Enums;
 using SecretSanta.Shared.Enums;
 using SecretSanta.TelegramBot.Models.Commands.Default;
 using SecretSanta.TelegramBot.Models.Commands.General;
-using SecretSanta.TelegramBot.Models.MessageStates.Base;
-using SecretSanta.TelegramBot.Models.MessageStates.DefaultStates;
+using SecretSanta.TelegramBot.Models.States.Base;
+using SecretSanta.TelegramBot.Models.States.DefaultStates;
 
 using Telegram.Bot.Types;
 
-namespace SecretSanta.TelegramBot.Models.MessageStates;
+namespace SecretSanta.TelegramBot.Models.States;
 
-public class DefaultState : MessageStateBase
+public class DefaultState : StateBase
 {
     public DefaultState(ServicesContext services)
         : base(StatesList.Default, null, services)

@@ -3,14 +3,14 @@ using SecretSanta.Shared.Enums;
 using SecretSanta.TelegramBot.Models.Commands.General;
 using SecretSanta.TelegramBot.Models.Commands.InRoom;
 using SecretSanta.TelegramBot.Models.Commands.InRoom.Admin;
-using SecretSanta.TelegramBot.Models.MessageStates.Base;
-using SecretSanta.TelegramBot.Models.MessageStates.InRoomStates;
+using SecretSanta.TelegramBot.Models.States.Base;
+using SecretSanta.TelegramBot.Models.States.InRoomStates;
 
 using Telegram.Bot.Types;
 
-namespace SecretSanta.TelegramBot.Models.MessageStates;
+namespace SecretSanta.TelegramBot.Models.States;
 
-public class InRoomState : MessageStateBase
+public class InRoomState : StateBase
 {
     public InRoomState(ServicesContext services)
         : base(StatesList.InRoom, null, services)

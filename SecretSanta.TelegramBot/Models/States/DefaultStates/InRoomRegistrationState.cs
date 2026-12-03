@@ -1,17 +1,17 @@
 using SecretSanta.Shared.Enums;
-using SecretSanta.TelegramBot.Models.MessageStates.Base;
-using SecretSanta.TelegramBot.Models.MessageStates.Common;
+using SecretSanta.TelegramBot.Models.States.Base;
+using SecretSanta.TelegramBot.Models.States.Common;
 using SecretSanta.Shared.Models;
 
 using Telegram.Bot.Types;
 using SecretSanta.Shared.Extensions;
 
-namespace SecretSanta.TelegramBot.Models.MessageStates.DefaultStates;
+namespace SecretSanta.TelegramBot.Models.States.DefaultStates;
 
-public class InRoomRegistrationState : SequentialMessageStateBase
+public class InRoomRegistrationState : SequentialStateBase
 {
     public InRoomRegistrationState(
-        IMessageState parrent,
+        IState parrent,
         ServicesContext services)
         : base(StatesList.InRoomRegistration, parrent, services)
     {
@@ -19,7 +19,7 @@ public class InRoomRegistrationState : SequentialMessageStateBase
             this, services, ProcessMessage);
     }
 
-    protected override IMessageState FirstState => States[StatesList.EnterUserName];
+    protected override IState FirstState => States[StatesList.EnterUserName];
 
     public override async Task<bool> ProcessMessage(Chat chat, MessageContext context)
     {

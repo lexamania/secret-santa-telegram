@@ -3,22 +3,22 @@ using SecretSanta.Shared.Utils;
 
 using Telegram.Bot.Types;
 
-namespace SecretSanta.TelegramBot.Models.MessageStates.Base;
+namespace SecretSanta.TelegramBot.Models.States.Base;
 
-public abstract class MessageStateBase(
+public abstract class StateBase(
     string title,
-    IMessageState? parrent,
+    IState? parrent,
     ServicesContext services)
-    : IMessageState
+    : IState
 {
     protected ServicesContext Services { get; } = services;
     protected Dictionary<string, IBotCommand> Commands { get; } = [];
-    protected Dictionary<string, IMessageState> States { get; } = [];
+    protected Dictionary<string, IState> States { get; } = [];
 
     public string Title { get; } = title;
-    public IMessageState? Parrent { get; } = parrent;
+    public IState? Parrent { get; } = parrent;
     public IReadOnlyDictionary<string, IBotCommand> ReadOnlyCommands => Commands;
-    public IReadOnlyDictionary<string, IMessageState> ReadOnlyStates => States;
+    public IReadOnlyDictionary<string, IState> ReadOnlyStates => States;
 
     public async Task StartState(Chat chat, MessageContext context)
     {

@@ -1,5 +1,5 @@
 using SecretSanta.TelegramBot.Attributes;
-using SecretSanta.TelegramBot.Models.MessageStates.Base;
+using SecretSanta.TelegramBot.Models.States.Base;
 using SecretSanta.TelegramBot.Services.Helpers;
 
 using Telegram.Bot.Types;
@@ -10,7 +10,7 @@ namespace SecretSanta.TelegramBot.Services.MessageHandlers;
 public class CustomHandler(NotificationService notifications, BotLocalizer localizer)
 {
     public async Task<bool> HandleCommand(
-        IMessageState state,
+        IState state,
         Chat chat,
         MessageContext context)
     {

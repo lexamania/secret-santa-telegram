@@ -2,7 +2,7 @@ using SecretSanta.TelegramBot.Enums;
 using SecretSanta.Shared.Enums;
 using SecretSanta.Shared.Models;
 using SecretSanta.TelegramBot.Models.Commands.Base;
-using SecretSanta.TelegramBot.Models.MessageStates;
+using SecretSanta.TelegramBot.Models.States;
 using SecretSanta.Shared.Storage.Entities;
 
 using Telegram.Bot.Types;
