@@ -1,5 +1,3 @@
-using System.Net;
-
 using SecretSanta.TelegramBot.Attributes;
 using SecretSanta.Shared.Storage.Entities;
 
@@ -56,8 +54,7 @@ public sealed class NotificationService(
     /// </summary>
     public Task NotifyEveryone(long[] users, string message)
     {
-        var safeMessage = WebUtility.HtmlEncode(message);
-        var tasks = users.Select(user => SendStagedMessage(user, safeMessage)).ToArray();
+        var tasks = users.Select(user => SendStagedMessage(user, message)).ToArray();
         return Task.WhenAll(tasks);
     }
 

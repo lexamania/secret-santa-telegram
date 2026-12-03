@@ -1,4 +1,3 @@
-using System.Net;
 using SecretSanta.TelegramBot.Enums;
 using System.Text;
 
@@ -28,7 +27,7 @@ public class MessageBuilder(BotLocalizer localizer, TelegramBotService telegramB
     public string BuildSantaFinished(PartyRoomEntity room, ParticipantEntity target)
     {
         var strBldr = new StringBuilder();
-        strBldr.AppendLine($"<b>{Encode(room.Title)}</b>");
+        strBldr.AppendLine($"<b>{room.Title}</b>");
         strBldr.AppendLine(localizer.Messages.NtfSantaFinished);
         strBldr.AppendLine();
         strBldr.AppendLine($"{BuildTargetInfo(target)}");
@@ -49,7 +48,7 @@ public class MessageBuilder(BotLocalizer localizer, TelegramBotService telegramB
             strBldr.AppendLine($"<b>{localizer.Messages.WishesList}</b>");
 
             foreach (var wish in participant.Wishes.Where(x => x.ImageIds is not { Count: > 0 }))
-                strBldr.AppendLine($" ► {Encode(wish.Message)}");
+                strBldr.AppendLine($" ► {wish.Message}");
         }
 
         return strBldr.ToString();
@@ -61,9 +60,9 @@ public class MessageBuilder(BotLocalizer localizer, TelegramBotService telegramB
         var participants = room.Participants;
 
         var strBldr = new StringBuilder();
-        strBldr.AppendLine($"<b>\"{Encode(room.Title)}\"</b>");
+        strBldr.AppendLine($"<b>\"{room.Title}\"</b>");
         strBldr.AppendLine();
-        strBldr.AppendLine(Encode(room.Description));
+        strBldr.AppendLine(room.Description);
         strBldr.AppendLine();
         strBldr.AppendLine($"{localizer.Messages.RoomAdmin} {GetUserName(admin)}");
         strBldr.AppendLine($"<b>{localizer.Messages.RoomLink}</b> {GetJoinLink(room.Id)}");
@@ -87,10 +86,10 @@ public class MessageBuilder(BotLocalizer localizer, TelegramBotService telegramB
         {
             var adminUsername = room.GetParticipant(room.AdminTelegramUserId)?.Username;
             var admin = adminUsername is not null
-                ? $" - @{Encode(adminUsername)}"
+                ? $" - @{adminUsername}"
                 : string.Empty;
 
-            strBldr.AppendLine($" ► <b>{Encode(room.Title)}</b>{admin}");
+            strBldr.AppendLine($" ► <b>{room.Title}</b>{admin}");
             strBldr.AppendLine($"{localizer.Messages.RoomLink} {GetJoinLink(room.Id)}");
             strBldr.AppendLine();
         }
@@ -105,10 +104,10 @@ public class MessageBuilder(BotLocalizer localizer, TelegramBotService telegramB
         => $"{GetUserName(p)} {localizer.Messages.NtfUserLeftRoom}";
 
     public string BuildRoomDeleted(PartyRoomEntity room)
-        => $"<b>{Encode(room.Title)}</b> {localizer.Messages.RoomDeleted}";
+        => $"<b>{room.Title}</b> {localizer.Messages.RoomDeleted}";
 
     public string BuildNewParticipant(PartyRoomEntity room, ParticipantEntity participant)
-        => $"{GetUserName(participant)} {localizer.Messages.NewParticipant} <b>{Encode(room.Title)}</b>";
+        => $"{GetUserName(participant)} {localizer.Messages.NewParticipant} <b>{room.Title}</b>";
 
     public string BuildErrLeavingRestricted()
         => $"{localizer.Messages.ErrRoomLeaving}\n{localizer.Messages.ErrSantaWasPlayed}";
@@ -123,9 +122,6 @@ public class MessageBuilder(BotLocalizer localizer, TelegramBotService telegramB
 
     private string GetUserName(ParticipantEntity p)
         => p.Username is not null
-            ? $"{Encode(p.CustomName)} (@{Encode(p.Username)})"
-            : Encode(p.CustomName);
-
-    private static string Encode(string? value)
-        => value is null ? string.Empty : WebUtility.HtmlEncode(value);
+            ? $"{p.CustomName} (@{p.Username})"
+            : p.CustomName;
 }
