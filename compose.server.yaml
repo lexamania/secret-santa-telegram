@@ -1,0 +1,17 @@
+services:
+  host:
+    image: secret-santa:latest
+    container_name: secret-santa
+    network_mode: host
+    environment:
+      DOTNET_ENVIRONMENT: Production
+      TelegramBot__Token: ${TelegramBotToken:?Set TelegramBotToken in .env}
+      LiteDb__DatabasePath: /data/secretsanta.db
+    volumes:
+      - secret_santa_data:/data
+    restart: unless-stopped
+
+
+volumes:
+  secret_santa_data:
+    name: secretsanta_litedb

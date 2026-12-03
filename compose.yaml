@@ -1,6 +1,6 @@
 services:
   host:
-    container_name: telegram-host
+    container_name: secret-santa
     build:
       context: .
       dockerfile: Dockerfile.host

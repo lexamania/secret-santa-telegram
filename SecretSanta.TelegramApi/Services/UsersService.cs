@@ -1,9 +1,11 @@
 using SecretSanta.Localization.Services;
 using SecretSanta.Shared.Storage.Interfaces;
+using SecretSanta.TelegramApi.Attributes;
 using SecretSanta.TelegramApi.Models;
 
 namespace SecretSanta.TelegramApi.Services;
 
+[RequiredService(InjectionType.Singleton)]
 public class UsersService(ISantaDatabase database)
 {
     public async Task<ServiceResult<UserSession>> RegisterSession(
