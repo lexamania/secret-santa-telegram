@@ -18,7 +18,7 @@ public class MessageBuilder(BotLocalizer localizer, TelegramBotService telegramB
         strBldr.AppendLine($"<b>{localizer.Messages.Menu}</b>");
         strBldr.AppendLine();
 
-        foreach (var command in commands.Where(x => x.Access.HasAccess(isAdmin)))
+        foreach (var command in commands.Where(x => x.HasAccess(isAdmin)))
             strBldr.AppendLine($"{command.Command} - {BotCommandsList.Descriptions.Get(command.Command, localizer)!}");
 
         return strBldr.ToString();
@@ -118,7 +118,10 @@ public class MessageBuilder(BotLocalizer localizer, TelegramBotService telegramB
 
 
     private string GetJoinLink(RoomId roomId)
-        => $"https://t.me/{telegramBot.BotName}?start={roomId}";
+    {
+        var link = $"https://t.me/{telegramBot.BotName}?start={roomId}";
+        return $"<a href=\"{link}\">{link}</a>";
+    }
 
     private string GetUserName(ParticipantEntity p)
         => p.Username is not null

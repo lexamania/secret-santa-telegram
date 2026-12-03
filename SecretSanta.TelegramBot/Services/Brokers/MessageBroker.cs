@@ -31,22 +31,31 @@ public class MessageBroker(
         {
             try
             {
-                if (await services.GlobalHandler.HandleMessage(msg, botUser))
-                    return;
-
-                LogError("Message was not handled for chat {ChatId}. ",
-                    msg, type, botUser);
+                if (!await services.GlobalHandler.HandleMessage(msg, botUser))
+                {
+                    LogError("Message was not handled for chat {ChatId}. ",
+                        msg, type, botUser);
+                    await services.Notifications.SendMessage(
+                        msg.Chat.Id,
+                        services.Localizer.Messages.ErrServer);
+                    await services.GlobalHandler.ResetStateAsync(msg.Chat, user.TelegramUserId);
+                }
             }
             catch (Exception ex)
             {
                 LogError("Failed to process update for chat {ChatId}. ",
                     msg, type, botUser, ex);
+
+                await services.Notifications.SendMessage(
+                    msg.Chat.Id,
+                    services.Localizer.Messages.ErrServer);
+                await services.GlobalHandler.ResetStateAsync(msg.Chat, user.TelegramUserId);
             }
 
-            await services.Notifications.SendMessage(
-                msg.Chat.Id,
-                services.Localizer.Messages.ErrServer);
-            await services.GlobalHandler.ResetStateAsync(msg.Chat, user.TelegramUserId);
+            await services.GlobalHandler.UpdateCommandsAsync(
+                msg.Chat,
+                user.TelegramUserId,
+                language);
         }
     }
 

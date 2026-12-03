@@ -23,12 +23,18 @@ public class GlobalState : StateBase
     }
 
     public override Task SendWelcomeMessage(Chat chat, MessageContext context)
-        => TryGetMessageState(context.State.States, out var state)
-            ? state.SendWelcomeMessage(chat, context)
-            : throw new InvalidOperationException("The saved message state path is invalid.");
+    {
+        var state = GetMessageState(context.State.States);
+        return state.SendWelcomeMessage(chat, context);
+    }
 
     public bool IsValidStatePath(string[] states)
         => TryGetMessageState(states, out _);
+
+    public IState GetMessageState(string[] states)
+        => TryGetMessageState(states, out var state)
+            ? state
+            : throw new InvalidOperationException("The saved message state path is invalid.");
 
     public override async Task<bool> ProcessMessage(Chat chat, MessageContext context)
     {

@@ -23,9 +23,10 @@ public sealed class DeleteRoomQuery(
             query.From.Id,
             query.From.Username,
             query.From.LanguageCode);
+        var telegramUserId = user.TelegramUserId;
 
         using (cultureSwitcher.UseCulture(
-            LanguageManager.GetSupportedLanguage(user.PrefferedLanguage)))
+                    LanguageManager.GetSupportedLanguage(user.PrefferedLanguage)))
         {
             if (query.Message is not { } message)
             {
@@ -40,7 +41,7 @@ public sealed class DeleteRoomQuery(
                 await SelectRoomAsync(
                     query,
                     message,
-                    user.TelegramUserId,
+                    telegramUserId,
                     data[Select.Length..]);
                 return;
             }
@@ -50,7 +51,7 @@ public sealed class DeleteRoomQuery(
                 await ConfirmDeletionAsync(
                     query,
                     message,
-                    user.TelegramUserId,
+                    telegramUserId,
                     data[Confirmation.Length..]);
                 return;
             }
@@ -129,7 +130,7 @@ public sealed class DeleteRoomQuery(
         => services.Notifications.AnswerCallbackQuery(
             query.Id,
             services.Localizer.Messages.ErrRoomDoesntExist);
-    
+
     private async Task<(bool successed, PartyRoomEntity? result)> ValidateRoom(
         long telegramUserId,
         string roomIdValue)

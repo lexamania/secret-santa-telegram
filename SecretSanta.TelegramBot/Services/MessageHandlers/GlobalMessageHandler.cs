@@ -17,12 +17,38 @@ namespace SecretSanta.TelegramBot.Services.MessageHandlers;
 public class GlobalMessageHandler(
     IServiceProvider provider,
     ISantaDatabase database,
+    TelegramBotService telegramBot,
     ILogger<GlobalMessageHandler> logger)
 {
     private readonly Lazy<GlobalState> _globalState = new(() =>
         new(provider.GetRequiredService<ServicesContext>()));
 
     public GlobalState GlobalState => _globalState.Value;
+
+    public async Task UpdateCommandsAsync(
+        Chat chat,
+        long telegramUserId,
+        string languageCode,
+        CancellationToken cancellationToken = default)
+    {
+        var botUser = await database.BotUsers.GetOrCreateAsync(
+            telegramUserId,
+            cancellationToken);
+        var state = await ReadStateAsync(botUser);
+        var activeState = GlobalState.GetMessageState(state.States);
+        var commands = GlobalState.ReadOnlyCommands.Values
+            .Concat(activeState.ReadOnlyCommands.Values)
+            .Where(command => command.HasAccess(botUser.IsAdmin()))
+            .DistinctBy(command => command.Command)
+            .ToArray();
+
+        await telegramBot.UpdateCommandsAsync(
+            chat,
+            botUser.TelegramUserId,
+            commands,
+            languageCode,
+            cancellationToken);
+    }
 
     public async Task<bool> HandleMessage(Message msg, BotUserEntity botUser)
     {

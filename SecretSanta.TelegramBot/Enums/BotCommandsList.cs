@@ -45,7 +45,7 @@ public static class BotCommandsList
             ModifyRoom => localizer.Commands.ModifyRoom,
             NotifyEveryone => localizer.Commands.NotifyEveryone,
             StartSanta => localizer.Commands.StartSanta,
-            _ => default
+            _ => string.Empty
         };
     }
 }

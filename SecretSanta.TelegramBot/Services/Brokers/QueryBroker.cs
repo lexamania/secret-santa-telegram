@@ -24,13 +24,30 @@ public class QueryBroker(
         if (query?.Data is not { } data)
             return;
 
-        foreach(var q in _queries)
+        foreach (var q in _queries)
         {
             if (!data.StartsWith(q.Key, StringComparison.Ordinal))
                 continue;
 
             await q.Value.ExecuteAsync(query, data[q.Key.Length..]);
             break;
+        }
+
+        var user = await services.Database.Users.GetOrCreateAsync(
+            query.From.Id,
+            query.From.Username,
+            query.From.LanguageCode);
+        var language = LanguageManager.GetSupportedLanguage(user.PrefferedLanguage);
+
+        using (cultureSwitcher.UseCulture(language))
+        {
+            if (query.Message is { } message)
+            {
+                await services.GlobalHandler.UpdateCommandsAsync(
+                    message.Chat,
+                    query.From.Id,
+                    language);
+            }
         }
     }
 }
