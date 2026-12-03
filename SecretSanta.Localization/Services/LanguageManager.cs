@@ -2,7 +2,7 @@ namespace SecretSanta.Localization.Services;
 
 public static class LanguageManager
 {
-    public const string Default = "uk";
+    public const string Default = "en";
 
     public static IReadOnlyList<SupportedLanguage> Languages { get; } = [
         new("uk", "Українська"),
@@ -11,7 +11,7 @@ public static class LanguageManager
     ];
 
     public static IReadOnlyCollection<string> Supported { get; } =
-        Languages.Select(language => language.Code).ToArray();
+        [.. Languages.Select(language => language.Code)];
 
     public static string GetSupportedLanguage(string? languageCode)
     {

@@ -1,399 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!--
-    Microsoft ResX Schema
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="cmd_start" xml:space="preserve"><value>'/start {roomId}' join a room</value></data>
+  <data name="cmd_help" xml:space="preserve"><value>list of commands</value></data>
+  <data name="cmd_stop" xml:space="preserve"><value>return to the main menu</value></data>
+  <data name="cmd_language" xml:space="preserve"><value>change language</value></data>
+  <data name="cmd_create_room" xml:space="preserve"><value>create a new room</value></data>
+  <data name="cmd_select_room" xml:space="preserve"><value>open a room</value></data>
+  <data name="cmd_delete_room" xml:space="preserve"><value>delete a room</value></data>
+  <data name="cmd_show_rooms" xml:space="preserve"><value>list my rooms</value></data>
+  <data name="cmd_modify_room" xml:space="preserve"><value>edit room details</value></data>
+  <data name="cmd_leave_room" xml:space="preserve"><value>stop participating and leave the room</value></data>
+  <data name="cmd_show_room_info" xml:space="preserve"><value>room information</value></data>
+  <data name="cmd_show_me" xml:space="preserve"><value>my information</value></data>
+  <data name="cmd_show_target" xml:space="preserve"><value>my Secret Santa recipient</value></data>
+  <data name="cmd_add_wishes" xml:space="preserve"><value>add wishes</value></data>
+  <data name="cmd_clear_wishes" xml:space="preserve"><value>clear the wish list</value></data>
+  <data name="cmd_back_to_menu" xml:space="preserve"><value>return to the room list</value></data>
+  <data name="cmd_start_santa" xml:space="preserve"><value>start the Secret Santa draw</value></data>
+  <data name="cmd_notify_everyone" xml:space="preserve"><value>notify everyone in the room</value></data>
+  <data name="msg_err_server" xml:space="preserve"><value>❌ Something went wrong. Please try again! ❌</value></data>
+  <data name="msg_err_command" xml:space="preserve"><value>❌ Unknown command! Please try again. ❌</value></data>
+  <data name="msg_err_text" xml:space="preserve"><value>❌ Unrecognized text! Please try again. ❌</value></data>
+  <data name="msg_menu" xml:space="preserve"><value>☃️ Bot menu ☃️</value></data>
+  <data name="msg_enter_title" xml:space="preserve"><value>Enter the room name:</value></data>
+  <data name="msg_enter_description" xml:space="preserve"><value>Enter an event description:</value></data>
+  <data name="msg_enter_name" xml:space="preserve"><value>Enter your name:</value></data>
+  <data name="msg_room_created" xml:space="preserve"><value>Room created! 🥳</value></data>
+  <data name="msg_room_link" xml:space="preserve"><value>Room link:</value></data>
+  <data name="msg_room_admin" xml:space="preserve"><value>Administrator:</value></data>
+  <data name="msg_room_modifyed" xml:space="preserve"><value>Room description updated! 🥳</value></data>
+  <data name="msg_choose_room" xml:space="preserve"><value>Choose a room:</value></data>
+  <data name="msg_rooms_list" xml:space="preserve"><value>Your rooms</value></data>
+  <data name="msg_room_deleted" xml:space="preserve"><value>Room deleted! 🥳</value></data>
+  <data name="msg_err_zero_rooms" xml:space="preserve"><value>You don't have any rooms!</value></data>
+  <data name="msg_err_room_doesnt_exist" xml:space="preserve"><value>❌ No room was found with that code!</value></data>
+  <data name="msg_user_target" xml:space="preserve"><value>🎅 Your recipient:</value></data>
+  <data name="msg_wishes_list" xml:space="preserve"><value>🎁 Wish list 🎁</value></data>
+  <data name="msg_err_santa_is_still_offline" xml:space="preserve"><value>🛎 The Secret Santa draw has not started yet! 🛎</value></data>
+  <data name="msg_user_add_wishes" xml:space="preserve"><value>🎁 &lt;b&gt;Start adding your wishes.&lt;/b&gt; 🎁
 
-    Version 2.0
-
-    The primary goals of this format is to allow a simple XML format
-    that is mostly human readable. The generation and parsing of the
-    various data types are done through the TypeConverter classes
-    associated with the data types.
-
-    Example:
-
-    ... ado.net/XML headers & schema ...
-    <resheader name="resmimetype">text/microsoft-resx</resheader>
-    <resheader name="version">2.0</resheader>
-    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
-    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
-    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
-    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
-    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
-        <value>[base64 mime encoded serialized .NET Framework object]</value>
-    </data>
-    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
-        <comment>This is a comment</comment>
-    </data>
-
-    There are any number of "resheader" rows that contain simple
-    name/value pairs.
-
-    Each data row contains a name, and value. The row also contains a
-    type or mimetype. Type corresponds to a .NET class that support
-    text/value conversion through the TypeConverter architecture.
-    Classes that don't support this are serialized and stored with the
-    mimetype set.
-
-    The mimetype is used for serialized objects, and tells the
-    ResXResourceReader how to depersist the object. This is currently not
-    extensible. For a given mimetype the value must be set accordingly:
-
-    Note - application/x-microsoft.net.object.binary.base64 is the format
-    that the ResXResourceWriter will generate, however the reader can
-    read any of the formats listed below.
-
-    mimetype: application/x-microsoft.net.object.binary.base64
-    value   : The object must be serialized with
-            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
-            : and then encoded with base64 encoding.
-
-    mimetype: application/x-microsoft.net.object.soap.base64
-    value   : The object must be serialized with
-            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
-            : and then encoded with base64 encoding.
-
-    mimetype: application/x-microsoft.net.object.bytearray.base64
-    value   : The object must be serialized into a byte array
-            : using a System.ComponentModel.TypeConverter
-            : and then encoded with base64 encoding.
-    -->
-  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-    <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
-    <xsd:element name="root" msdata:IsDataSet="true">
-      <xsd:complexType>
-        <xsd:choice maxOccurs="unbounded">
-          <xsd:element name="metadata">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
-              </xsd:sequence>
-              <xsd:attribute name="name" use="required" type="xsd:string"/>
-              <xsd:attribute name="type" type="xsd:string"/>
-              <xsd:attribute name="mimetype" type="xsd:string"/>
-              <xsd:attribute ref="xml:space"/>
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="assembly">
-            <xsd:complexType>
-              <xsd:attribute name="alias" type="xsd:string"/>
-              <xsd:attribute name="name" type="xsd:string"/>
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="data">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
-                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2"/>
-              </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1"/>
-              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3"/>
-              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4"/>
-              <xsd:attribute ref="xml:space"/>
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="resheader">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
-              </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required"/>
-            </xsd:complexType>
-          </xsd:element>
-        </xsd:choice>
-      </xsd:complexType>
-    </xsd:element>
-  </xsd:schema>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <data name="cmd_start" xml:space="preserve">
-    <value>'/start {roomId}' перейти до кімнати</value>
-    <comment/>
-  </data>
-  <data name="cmd_help" xml:space="preserve">
-    <value>список команд</value>
-    <comment/>
-  </data>
-  <data name="cmd_stop" xml:space="preserve">
-    <value>перейти до головного меню</value>
-    <comment/>
-  </data>
-  <data name="cmd_language" xml:space="preserve">
-    <value>змінити мову</value>
-    <comment/>
-  </data>
-  <data name="cmd_create_room" xml:space="preserve">
-    <value>створити нову кімнату</value>
-    <comment/>
-  </data>
-  <data name="cmd_select_room" xml:space="preserve">
-    <value>перейти до кімнати</value>
-    <comment/>
-  </data>
-  <data name="cmd_delete_room" xml:space="preserve">
-    <value>видалити кімнату</value>
-    <comment/>
-  </data>
-  <data name="cmd_show_rooms" xml:space="preserve">
-    <value>список моїх кімнат</value>
-    <comment/>
-  </data>
-  <data name="cmd_modify_room" xml:space="preserve">
-    <value>змінити опис кімнати</value>
-    <comment/>
-  </data>
-  <data name="cmd_leave_room" xml:space="preserve">
-    <value>зупинити участь і покинути кімнату</value>
-    <comment/>
-  </data>
-  <data name="cmd_show_room_info" xml:space="preserve">
-    <value>інформація по кімнаті</value>
-    <comment/>
-  </data>
-  <data name="cmd_show_me" xml:space="preserve">
-    <value>інформація про мене</value>
-    <comment/>
-  </data>
-  <data name="cmd_show_target" xml:space="preserve">
-    <value>моя ціль на Таємного Санту</value>
-    <comment/>
-  </data>
-  <data name="cmd_add_wishes" xml:space="preserve">
-    <value>додати бажання</value>
-    <comment/>
-  </data>
-  <data name="cmd_clear_wishes" xml:space="preserve">
-    <value>очистити список бажань</value>
-    <comment/>
-  </data>
-  <data name="cmd_back_to_menu" xml:space="preserve">
-    <value>повернутися до списку кімнат</value>
-    <comment/>
-  </data>
-  <data name="cmd_start_santa" xml:space="preserve">
-    <value>крутити барабан на Санту</value>
-    <comment/>
-  </data>
-  <data name="cmd_notify_everyone" xml:space="preserve">
-    <value>оповістити кожного в кімнаті</value>
-    <comment/>
-  </data>
-  <data name="msg_err_server" xml:space="preserve">
-    <value>❌ Щось пішло не так... Спробуйте знову! ❌</value>
-    <comment/>
-  </data>
-  <data name="msg_err_command" xml:space="preserve">
-    <value>❌ Не роспізнана команда! Спробуйте знову! ❌</value>
-    <comment/>
-  </data>
-  <data name="msg_err_text" xml:space="preserve">
-    <value>❌ Не роспізнаний текст! Спробуйте знову! ❌</value>
-    <comment/>
-  </data>
-  <data name="msg_menu" xml:space="preserve">
-    <value>☃️ Меню Бота ☃️</value>
-    <comment/>
-  </data>
-  <data name="msg_enter_title" xml:space="preserve">
-    <value>Введіть назву кімнати:</value>
-    <comment/>
-  </data>
-  <data name="msg_enter_description" xml:space="preserve">
-    <value>Введіть опис івенту:</value>
-    <comment/>
-  </data>
-  <data name="msg_enter_name" xml:space="preserve">
-    <value>Введіть ваше ім'я:</value>
-    <comment/>
-  </data>
-  <data name="msg_room_created" xml:space="preserve">
-    <value>Кімната створена! 🥳</value>
-    <comment/>
-  </data>
-  <data name="msg_room_link" xml:space="preserve">
-    <value>Посилання до кімнати:</value>
-    <comment/>
-  </data>
-  <data name="msg_room_admin" xml:space="preserve">
-    <value>Адміністратор:</value>
-    <comment/>
-  </data>
-  <data name="msg_room_modifyed" xml:space="preserve">
-    <value>Опис кімнати оновлено! 🥳</value>
-    <comment/>
-  </data>
-  <data name="msg_choose_room" xml:space="preserve">
-    <value>Виберіть кімнату:</value>
-    <comment/>
-  </data>
-  <data name="msg_rooms_list" xml:space="preserve">
-    <value>Список твоїх кімнат</value>
-    <comment/>
-  </data>
-  <data name="msg_room_deleted" xml:space="preserve">
-    <value>Кімнату видалено! 🥳</value>
-    <comment/>
-  </data>
-  <data name="msg_err_zero_rooms" xml:space="preserve">
-    <value>В тебе немає кімнат!</value>
-    <comment/>
-  </data>
-  <data name="msg_err_room_doesnt_exist" xml:space="preserve">
-    <value>❌ Кімнати з таким кодом не знайдено!</value>
-    <comment/>
-  </data>
-  <data name="msg_user_target" xml:space="preserve">
-    <value>🎅 Ваша ціль:</value>
-    <comment/>
-  </data>
-  <data name="msg_wishes_list" xml:space="preserve">
-    <value>🎁 Список бажань 🎁</value>
-    <comment/>
-  </data>
-  <data name="msg_err_santa_is_still_offline" xml:space="preserve">
-    <value>🛎 Розподілення Санти ще не розпочалося! 🛎</value>
-    <comment/>
-  </data>
-  <data name="msg_user_add_wishes" xml:space="preserve">
-    <value>🎁 &lt;b&gt;Почніть додавати ваші побажання.&lt;/b&gt; 🎁
-    
-   &lt;b&gt;&lt;u&gt;Правила&lt;/u&gt;&lt;/b&gt;:
-1. Відправляти побажання можна різними повідомленнями.
-2. Дозволено: текст, картинки.
-4. Для завершення напишіть /stop</value>
-    <comment/>
-  </data>
-  <data name="msg_user_wish_is_added" xml:space="preserve">
-    <value>🎁 Побажання додано! 🥳
-Продовжіть додавати побажання чи завершіть зараз /stop</value>
-    <comment/>
-  </data>
-  <data name="msg_user_wishes_is_cleared" xml:space="preserve">
-    <value>🎁 Побажання очищено!</value>
-    <comment/>
-  </data>
-  <data name="msg_err_need_admin_rights" xml:space="preserve">
-    <value>❌ Ви не адміністратор кімнати!</value>
-    <comment/>
-  </data>
-  <data name="msg_err_admin_cant_leave_room" xml:space="preserve">
-    <value>Ви як адміністратор не можете покинути цю кімнату!
-За необхідності ви можете видалити її з основного меню.</value>
-    <comment/>
-  </data>
-  <data name="msg_user_start_registration" xml:space="preserve">
-    <value>🥳 Розпочинаємо реєстрацію!</value>
-    <comment/>
-  </data>
-  <data name="msg_user_registered" xml:space="preserve">
-    <value>🥳 Вас зареєстровано! 🥳</value>
-    <comment/>
-  </data>
-  <data name="msg_new_participant" xml:space="preserve">
-    <value>доєднався до </value>
-    <comment/>
-  </data>
-  <data name="msg_err_room_joining" xml:space="preserve">
-    <value>❌ Доєднатися до кімнати більше не можливо!</value>
-    <comment/>
-  </data>
-  <data name="msg_participants_list" xml:space="preserve">
-    <value>🎅 Список учасників:</value>
-    <comment/>
-  </data>
-  <data name="msg_start_santa" xml:space="preserve">
-    <value>Розпочинаємо крутити барабан на Санту🎰!</value>
-    <comment/>
-  </data>
-  <data name="msg_ntf_santa_finished" xml:space="preserve">
-    <value>🥳 Вибір Санти завершився. 🥳</value>
-    <comment/>
-  </data>
-  <data name="msg_err_santa_not_enough_participants" xml:space="preserve">
-    <value>Недостатньо участників для розподілення!</value>
-    <comment/>
-  </data>
-  <data name="msg_err_santa_was_played" xml:space="preserve">
-    <value>❌ Розподілення вже було завершено!</value>
-    <comment/>
-  </data>
-  <data name="msg_err_santa_no_valid_assignment" xml:space="preserve">
-    <value>❌ З такими виключеннями жеребкування неможливе. Видаліть одну або кілька пар і спробуйте ще раз.</value>
-    <comment/>
-  </data>
-  <data name="msg_user_left_room" xml:space="preserve">
-    <value>🗿 Вас викреслено з участі! 🗿</value>
-    <comment/>
-  </data>
-  <data name="msg_ntf_user_left_room" xml:space="preserve">
-    <value>покинув кімнату! 🗿</value>
-    <comment/>
-  </data>
-  <data name="msg_err_room_leaving" xml:space="preserve">
-    <value>❌ Покинути кімнату більше не можливо!</value>
-    <comment/>
-  </data>
-  <data name="msg_enter_message" xml:space="preserve">
-    <value>Введіть повідомлення:</value>
-    <comment/>
-  </data>
-  <data name="msg_message_is_sent" xml:space="preserve">
-    <value>Повідомлення відправлено!</value>
-    <comment/>
-  </data>
-  <data name="msg_message_ask_confirmation" xml:space="preserve">
-    <value>Ви впевнені? (Так/Ні)</value>
-    <comment/>
-  </data>
-  <data name="msg_language_prompt" xml:space="preserve">
-    <value>Оберіть мову:</value>
-    <comment/>
-  </data>
-  <data name="msg_language_selected" xml:space="preserve">
-    <value>Мову інтерфейсу змінено на {0}.</value>
-    <comment/>
-  </data>
-  <data name="msg_language_selection_error" xml:space="preserve">
-    <value>Не вдалося змінити мову. Спробуйте ще раз.</value>
-    <comment/>
-  </data>
-  <data name="msg_choose_room_to_delete" xml:space="preserve">
-    <value>Оберіть кімнату для видалення:</value>
-    <comment/>
-  </data>
-  <data name="msg_confirm_room_deletion" xml:space="preserve">
-    <value>Ви впевнені, що хочете видалити кімнату «{0}»? Цю дію не можна скасувати.</value>
-    <comment/>
-  </data>
-  <data name="msg_room_deletion_cancelled" xml:space="preserve">
-    <value>Видалення кімнати скасовано.</value>
-    <comment/>
-  </data>
-  <data name="btn_yes" xml:space="preserve">
-    <value>Так</value>
-    <comment/>
-  </data>
-  <data name="btn_no" xml:space="preserve">
-    <value>Ні</value>
-    <comment/>
-  </data>
-  <data name="btn_delete" xml:space="preserve">
-    <value>Видалити</value>
-    <comment/>
-  </data>
-  <data name="btn_cancel" xml:space="preserve">
-    <value>Скасувати</value>
-    <comment/>
-  </data>
+   &lt;b&gt;&lt;u&gt;Rules&lt;/u&gt;&lt;/b&gt;:
+1. You can send wishes in separate messages.
+2. Allowed: text and pictures.
+4. To finish, send /stop</value></data>
+  <data name="msg_user_wish_is_added" xml:space="preserve"><value>🎁 Wish added! 🥳
+Keep adding wishes or finish now with /stop</value></data>
+  <data name="msg_user_wishes_is_cleared" xml:space="preserve"><value>🎁 Wishes cleared!</value></data>
+  <data name="msg_err_need_admin_rights" xml:space="preserve"><value>❌ You are not an administrator of this room!</value></data>
+  <data name="msg_err_admin_cant_leave_room" xml:space="preserve"><value>As the administrator, you cannot leave this room!
+If needed, you can delete it from the main menu.</value></data>
+  <data name="msg_user_start_registration" xml:space="preserve"><value>🥳 Registration is starting!</value></data>
+  <data name="msg_user_registered" xml:space="preserve"><value>🥳 You are registered! 🥳</value></data>
+  <data name="msg_new_participant" xml:space="preserve"><value>joined </value></data>
+  <data name="msg_err_room_joining" xml:space="preserve"><value>❌ It is no longer possible to join this room!</value></data>
+  <data name="msg_participants_list" xml:space="preserve"><value>🎅 Participants:</value></data>
+  <data name="msg_start_santa" xml:space="preserve"><value>Starting the Secret Santa draw 🎰!</value></data>
+  <data name="msg_ntf_santa_finished" xml:space="preserve"><value>🥳 The Secret Santa draw is complete. 🥳</value></data>
+  <data name="msg_err_santa_not_enough_participants" xml:space="preserve"><value>There are not enough participants for the draw!</value></data>
+  <data name="msg_err_santa_was_played" xml:space="preserve"><value>❌ The draw has already been completed!</value></data>
+  <data name="msg_err_santa_no_valid_assignment" xml:space="preserve"><value>❌ No valid draw is possible with these excluded pairs. Remove one or more exclusions and try again.</value></data>
+  <data name="msg_user_left_room" xml:space="preserve"><value>🗿 You have left the room! 🗿</value></data>
+  <data name="msg_ntf_user_left_room" xml:space="preserve"><value>left the room! 🗿</value></data>
+  <data name="msg_err_room_leaving" xml:space="preserve"><value>❌ It is no longer possible to leave this room!</value></data>
+  <data name="msg_enter_message" xml:space="preserve"><value>Enter a message:</value></data>
+  <data name="msg_message_is_sent" xml:space="preserve"><value>Message sent!</value></data>
+  <data name="msg_message_ask_confirmation" xml:space="preserve"><value>Are you sure? (Yes/No)</value></data>
+  <data name="msg_language_prompt" xml:space="preserve"><value>Choose a language:</value></data>
+  <data name="msg_language_selected" xml:space="preserve"><value>Interface language changed to {0}.</value></data>
+  <data name="msg_language_selection_error" xml:space="preserve"><value>Could not change the language. Please try again.</value></data>
+  <data name="msg_choose_room_to_delete" xml:space="preserve"><value>Choose a room to delete:</value></data>
+  <data name="msg_confirm_room_deletion" xml:space="preserve"><value>Are you sure you want to delete room “{0}”? This action cannot be undone.</value></data>
+  <data name="msg_room_deletion_cancelled" xml:space="preserve"><value>Room deletion cancelled.</value></data>
+  <data name="btn_yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="btn_no" xml:space="preserve"><value>No</value></data>
+  <data name="btn_delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="btn_cancel" xml:space="preserve"><value>Cancel</value></data>
 </root>
