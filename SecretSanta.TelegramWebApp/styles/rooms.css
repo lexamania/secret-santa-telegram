@@ -228,6 +228,10 @@
   box-shadow: 0 12px 30px rgb(32 44 39 / 3%);
 }
 
+.empty-card[hidden] {
+  display: none;
+}
+
 .room-card {
   display: flex;
   align-items: stretch;

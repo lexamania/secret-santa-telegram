@@ -3,15 +3,14 @@ export function renderRooms(rooms, localization) {
   const roomCount = document.querySelector("#room-count");
   const emptyRooms = document.querySelector("#empty-rooms");
 
-  roomsList.replaceChildren();
+  roomsList.replaceChildren(emptyRooms);
+  emptyRooms.hidden = rooms.length > 0;
   roomCount.textContent = String(rooms.length);
   roomCount.setAttribute(
     "aria-label",
     `${rooms.length} ${getCountLabel(rooms.length, localization, "roomsCount")}`,
   );
-
   if (rooms.length === 0) {
-    roomsList.append(emptyRooms);
     return;
   }
 

@@ -236,8 +236,10 @@ function extractRoomId(query) {
 
 function renderSearchRoom(room, telegram, localization) {
   const roomsList = document.querySelector("#rooms-list");
+  const emptyRooms = document.querySelector("#empty-rooms");
   const roomCount = document.querySelector("#room-count");
-  roomsList.replaceChildren();
+  roomsList.replaceChildren(emptyRooms);
+  emptyRooms.hidden = true;
   roomCount.textContent = "1";
   roomCount.setAttribute("aria-label", `1 ${localization.roomsCountOne}`);
 
