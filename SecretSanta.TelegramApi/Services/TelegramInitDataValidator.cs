@@ -21,24 +21,38 @@ public sealed class TelegramInitDataValidator(IOptions<TelegramBotOptions> optio
 
     public bool TryValidate(
         string? initData,
-        [NotNullWhen(true)] out TelegramInitData? validatedData)
+        [NotNullWhen(true)] out TelegramInitData? validatedData,
+        out string? failureReason)
     {
         validatedData = null;
+        failureReason = null;
 
         if (string.IsNullOrWhiteSpace(initData))
         {
-            return false;
+            return Fail("missing", out failureReason);
         }
 
         var parameters = QueryHelpers.ParseQuery(initData);
-        if (parameters.Any(parameter => parameter.Value.Count != 1)
-            || !TryGetSingleValue(parameters, "hash", out var receivedHash)
-            || !TryGetSingleValue(parameters, "auth_date", out var authDateValue)
-            || !TryGetSingleValue(parameters, "user", out var userJson)
-            || receivedHash.Length != 64
+        if (parameters.Any(parameter => parameter.Value.Count != 1))
+        {
+            return Fail("duplicate_parameter", out failureReason);
+        }
+
+        if (!TryGetSingleValue(parameters, "hash", out var receivedHash)
+            || receivedHash.Length != 64)
+        {
+            return Fail("missing_or_invalid_hash", out failureReason);
+        }
+
+        if (!TryGetSingleValue(parameters, "auth_date", out var authDateValue)
             || !long.TryParse(authDateValue, NumberStyles.None, CultureInfo.InvariantCulture, out var authDate))
         {
-            return false;
+            return Fail("missing_or_invalid_auth_date", out failureReason);
+        }
+
+        if (!TryGetSingleValue(parameters, "user", out var userJson))
+        {
+            return Fail("missing_user", out failureReason);
         }
 
         byte[] receivedHashBytes;
@@ -48,14 +62,19 @@ public sealed class TelegramInitDataValidator(IOptions<TelegramBotOptions> optio
         }
         catch (FormatException)
         {
-            return false;
+            return Fail("invalid_hash_encoding", out failureReason);
         }
 
         var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
         var maxAgeSeconds = (long)MaxAge.TotalSeconds;
-        if (authDate > now + 60 || now - authDate > maxAgeSeconds)
+        if (authDate > now + 60)
         {
-            return false;
+            return Fail("auth_date_in_future", out failureReason);
+        }
+
+        if (now - authDate > maxAgeSeconds)
+        {
+            return Fail("auth_date_expired", out failureReason);
         }
 
         var dataCheckString = string.Join(
@@ -74,7 +93,7 @@ public sealed class TelegramInitDataValidator(IOptions<TelegramBotOptions> optio
 
         if (!CryptographicOperations.FixedTimeEquals(receivedHashBytes, expectedHash))
         {
-            return false;
+            return Fail("hash_mismatch", out failureReason);
         }
 
         try
@@ -82,7 +101,7 @@ public sealed class TelegramInitDataValidator(IOptions<TelegramBotOptions> optio
             var user = JsonSerializer.Deserialize<TelegramUser>(userJson);
             if (user is null || user.Id <= 0 || string.IsNullOrWhiteSpace(user.FirstName))
             {
-                return false;
+                return Fail("invalid_user", out failureReason);
             }
 
             DateTimeOffset authDateTime;
@@ -92,7 +111,7 @@ public sealed class TelegramInitDataValidator(IOptions<TelegramBotOptions> optio
             }
             catch (ArgumentOutOfRangeException)
             {
-                return false;
+                return Fail("auth_date_out_of_range", out failureReason);
             }
 
             validatedData = new TelegramInitData(
@@ -106,8 +125,14 @@ public sealed class TelegramInitDataValidator(IOptions<TelegramBotOptions> optio
         }
         catch (JsonException)
         {
-            return false;
+            return Fail("invalid_user_json", out failureReason);
         }
+    }
+
+    private static bool Fail(string reason, out string? failureReason)
+    {
+        failureReason = reason;
+        return false;
     }
 
     private static bool TryGetSingleValue(
