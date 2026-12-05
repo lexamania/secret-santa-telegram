@@ -53,7 +53,7 @@ builder.Services.AddSingleton<ISantaDatabase>(provider =>
     return new LiteDbSantaDatabase(options.Value.DatabasePath);
 });
 
-builder.Services.AddTelegramApiServices();
+builder.Services.AddTelegramApiServices(builder.Environment.IsDevelopment());
 builder.Services.AddTelegramBotServices();
 
 var app = builder.Build();

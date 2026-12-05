@@ -1,3 +1,5 @@
+using Serilog;
+
 using Microsoft.Extensions.Options;
 
 using SecretSanta.Localization.Services;
@@ -7,6 +9,19 @@ using SecretSanta.Shared.Storage.Interfaces;
 using SecretSanta.TelegramApi.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
+
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Information()
+    .WriteTo.File(
+        "logs/secret-santa-api-.log",
+        rollingInterval: RollingInterval.Day,
+        retainedFileCountLimit: 30,
+        outputTemplate:
+            "{Timestamp:yyyy-MM-dd HH:mm:ss.fff} " +
+            "[{Level:u3}] {SourceContext} {Message:lj}{NewLine}{Exception}")
+    .CreateLogger();
+
+builder.Services.AddSerilog();
 
 builder.Services
     .AddLocalization(options => options.ResourcesPath = "Resources")
@@ -31,7 +46,7 @@ builder.Services.AddSingleton<ISantaDatabase>(provider =>
     return new LiteDbSantaDatabase(options.Value.DatabasePath);
 });
 
-builder.Services.AddTelegramApiServices();
+builder.Services.AddTelegramApiServices(builder.Environment.IsDevelopment());
 
 var app = builder.Build();
 app.UseTelegramApi();

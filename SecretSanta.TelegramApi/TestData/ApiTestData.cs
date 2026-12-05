@@ -58,6 +58,16 @@ public static class ApiTestData
     private static readonly Dictionary<Guid, RoomDetails> CreatedRoomDetails = [];
     private static readonly Lock RoomsLock = new();
 
+    public static readonly TelegramUser TelegramUser = new(
+        1,
+        "Test",
+        null,
+        "test_user",
+        null,
+        false,
+        null
+    );
+
     public static IReadOnlyList<RoomListItem> GetRooms()
     {
         lock (RoomsLock)

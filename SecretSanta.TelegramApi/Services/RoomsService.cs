@@ -6,17 +6,18 @@ using SecretSanta.Shared.Storage.Interfaces;
 using SecretSanta.Shared.Utils;
 using SecretSanta.TelegramApi.Attributes;
 using SecretSanta.TelegramApi.Models;
+using SecretSanta.TelegramApi.Services.Interfaces;
 
 using Telegram.Bot;
-using Telegram.Bot.Types;
 
 namespace SecretSanta.TelegramApi.Services;
 
-[RequiredService(InjectionType.Singleton)]
+[RequiredService(InjectionType.Singleton, typeof(IRoomsService), ServiceEnvironment.Production)]
 public sealed class RoomsService(
     ISantaDatabase database,
     ITelegramBotClient telegramBot,
-    WebAppLocalizer localizer)
+    IImageService imageService,
+    WebAppLocalizer localizer) : IRoomsService
 {
     private const int MaxWishMessageLength = 1000;
 
@@ -422,50 +423,21 @@ public sealed class RoomsService(
         }
 
         var caption = string.IsNullOrWhiteSpace(message) ? null : message.Trim();
-        List<string> fileIds;
-        if (images.Count == 1)
-        {
-            var sentPhoto = await telegramBot.SendPhoto(
-                telegramUserId,
-                ToInputFile(images[0]),
-                caption: caption,
-                cancellationToken: cancellationToken);
-            fileIds = [GetPhotoFileId(sentPhoto.Photo)];
-        }
-        else
-        {
-            var media = images
-                .Select(image => new InputMediaPhoto(ToInputFile(image)))
-                .ToArray();
-            media[0].Caption = caption;
-            var sentMedia = await telegramBot.SendMediaGroup(
-                telegramUserId,
-                media,
-                cancellationToken: cancellationToken);
-            fileIds = sentMedia.Select(sentImage => GetPhotoFileId(sentImage.Photo)).ToList();
-        }
+        var fileIds = await imageService.UploadAsync(
+            telegramUserId,
+            images,
+            caption,
+            cancellationToken);
 
         result.Value.Participant.Wishes.Add(new ParticipantWishEntity
         {
-            Message = string.IsNullOrWhiteSpace(message) ? null : message.Trim(),
-            ImageIds = fileIds
+            Message = caption,
+            ImageIds = [.. fileIds]
         });
         await database.Rooms.UpdateAsync(result.Value.Room, cancellationToken);
 
         return ServiceResult<bool>.Success(true);
     }
-
-    private static InputFile ToInputFile((Stream Image, string FileName) image)
-    {
-        var safeFileName = Path.GetFileName(image.FileName);
-        return InputFile.FromStream(
-            image.Image,
-            string.IsNullOrWhiteSpace(safeFileName) ? "wish-image" : safeFileName);
-    }
-
-    private static string GetPhotoFileId(IReadOnlyList<PhotoSize>? photoSizes)
-        => photoSizes?.LastOrDefault()?.FileId
-            ?? throw new InvalidOperationException("Telegram did not return a file ID for the uploaded image.");
 
     public async Task<ServiceResult<bool>> RemoveWishAsync(
         Guid roomId,

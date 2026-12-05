@@ -80,8 +80,13 @@ export async function addExcludedPair(roomId, firstParticipantId, secondParticip
 }
 
 export async function removeExcludedPair(roomId, firstParticipantId, secondParticipantId, initData) {
+  const query = new URLSearchParams({
+    firstParticipantId: String(firstParticipantId),
+    secondParticipantId: String(secondParticipantId),
+  });
+
   return requestApi(
-    `/api/rooms/${encodeURIComponent(roomId)}/excluded-pairs/${encodeURIComponent(firstParticipantId)}/${encodeURIComponent(secondParticipantId)}`,
+    `/api/rooms/${encodeURIComponent(roomId)}/excluded-pairs?${query}`,
     { method: "DELETE", initData },
   );
 }

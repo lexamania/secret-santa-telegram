@@ -4,6 +4,10 @@
         "source.organizeImports": "explicit"
     },
     "chat.tools.terminal.autoApprove": {
-        "printf": true
+        "printf": true,
+        "/^dotnet build SecretSanta\\.TelegramApi/SecretSanta\\.TelegramApi\\.csproj --no-restore && dotnet build SecretSanta\\.TelegramHost/SecretSanta\\.TelegramHost\\.csproj --no-restore$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
     }
 }

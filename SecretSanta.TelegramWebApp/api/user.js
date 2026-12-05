@@ -52,6 +52,6 @@ export async function removeWish(roomId, initData, wishIndex) {
 
 export async function getImage(fileId, initData) {
   const query = new URLSearchParams({ fileId });
-  const response = await requestApi(`/api/images?${query}`, { initData });
+  const response = await requestApi(`/api/session/image?${query}`, { initData });
   return response.blob();
 }
