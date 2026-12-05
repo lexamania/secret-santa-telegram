@@ -80,7 +80,7 @@ public sealed class TelegramInitDataValidator(IOptions<TelegramBotOptions> optio
         var dataCheckString = string.Join(
             '\n',
             parameters
-                .Where(parameter => parameter.Key is not ("hash" or "signature"))
+                .Where(parameter => parameter.Key != "hash")
                 .OrderBy(parameter => parameter.Key, StringComparer.Ordinal)
                 .Select(parameter => $"{parameter.Key}={parameter.Value}"));
 
