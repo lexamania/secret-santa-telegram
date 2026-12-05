@@ -83,7 +83,7 @@ public sealed class LiteDbRoomRepository(
                 cancellationToken),
             cancellationToken);
 
-    public Task AddUserToRoomAsync(
+    public Task<PartyRoomEntity> AddUserToRoomAsync(
         long userTelegramId,
         RoomId roomId,
         string userInRoomName,
@@ -97,7 +97,7 @@ public sealed class LiteDbRoomRepository(
                 cancellationToken),
             cancellationToken);
 
-    public Task RemoveUserFromRoomAsync(
+    public Task<PartyRoomEntity> RemoveUserFromRoomAsync(
         long userTelegramId,
         RoomId roomId,
         CancellationToken cancellationToken = default)
@@ -151,7 +151,7 @@ public sealed class LiteDbRoomRepository(
         return room;
     }
 
-    internal async Task AddUserToRoomInUnitOfWorkAsync(
+    internal async Task<PartyRoomEntity> AddUserToRoomInUnitOfWorkAsync(
         long userTelegramId,
         RoomId roomId,
         string userInRoomName,
@@ -167,9 +167,10 @@ public sealed class LiteDbRoomRepository(
             transactionUser,
             userInRoomName,
             cancellationToken);
+        return transactionRoom;
     }
 
-    internal async Task RemoveUserFromRoomInUnitOfWorkAsync(
+    internal async Task<PartyRoomEntity> RemoveUserFromRoomInUnitOfWorkAsync(
         long userTelegramId,
         RoomId roomId,
         CancellationToken cancellationToken)
@@ -190,6 +191,8 @@ public sealed class LiteDbRoomRepository(
         {
             throw new InvalidOperationException("The room membership could not be updated.");
         }
+
+        return transactionRoom;
     }
 
     private async Task AddUserToRoomCoreAsync(

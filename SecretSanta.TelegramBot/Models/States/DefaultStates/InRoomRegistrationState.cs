@@ -45,7 +45,7 @@ public class InRoomRegistrationState : SequentialStateBase
             return true;
         }
 
-        await Services.Database.Rooms.AddUserToRoomAsync(
+        room = await Services.Database.Rooms.AddUserToRoomAsync(
             context.BotUser.TelegramUserId,
             room.Id,
             userName);

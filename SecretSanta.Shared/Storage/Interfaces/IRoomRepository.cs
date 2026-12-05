@@ -85,11 +85,11 @@ public interface IRoomRepository
     /// <param name="roomId">ID of the room to join.</param>
     /// <param name="userInRoomName">The participant's display name in the room.</param>
     /// <param name="cancellationToken">Token used to cancel the operation.</param>
-    /// <returns>A task that completes when the membership has been saved.</returns>
+    /// <returns>The updated room.</returns>
     /// <exception cref="InvalidOperationException">The user or room does not exist, or either record could not be updated.</exception>
     /// <exception cref="OperationCanceledException">The operation was canceled; the transaction is rolled back.</exception>
     /// <exception cref="AggregateException">The operation failed and the transaction could not be rolled back.</exception>
-    Task AddUserToRoomAsync(
+    Task<PartyRoomEntity> AddUserToRoomAsync(
         long userTelegramId,
         RoomId roomId,
         string userInRoomName,
@@ -101,11 +101,11 @@ public interface IRoomRepository
     /// <param name="userTelegramId">Telegram ID of the user to remove.</param>
     /// <param name="roomId">ID of the room to leave.</param>
     /// <param name="cancellationToken">Token used to cancel the operation.</param>
-    /// <returns>A task that completes when membership has been removed.</returns>
+    /// <returns>The updated room.</returns>
     /// <exception cref="InvalidOperationException">The user or room does not exist, or either record could not be updated.</exception>
     /// <exception cref="OperationCanceledException">The operation was canceled; the transaction is rolled back.</exception>
     /// <exception cref="AggregateException">The operation failed and the transaction could not be rolled back.</exception>
-    Task RemoveUserFromRoomAsync(
+    Task<PartyRoomEntity> RemoveUserFromRoomAsync(
         long userTelegramId,
         RoomId roomId,
         CancellationToken cancellationToken = default);

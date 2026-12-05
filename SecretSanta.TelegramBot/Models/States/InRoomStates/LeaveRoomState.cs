@@ -32,7 +32,7 @@ public class LeaveRoomState : SequentialStateBase
             return true;
         }
 
-        await Services.Database.Rooms.RemoveUserFromRoomAsync(
+        room = await Services.Database.Rooms.RemoveUserFromRoomAsync(
             context.BotUser.TelegramUserId,
             room.Id);
 
